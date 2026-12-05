@@ -1,3 +1,4 @@
+import '../../../../core/widgets/load_more_footer_widget.dart';
 import 'explore_featured_bloc_builder.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -72,79 +73,97 @@ class ExploreListBlocBuilder extends StatelessWidget {
               BlocBuilder<FavoriteToggleCubit, FavoriteToggleState>(
                 builder: (context, _) {
                   final favorites = context.read<FavoriteToggleCubit>();
+                  final cubit = context.read<ExploreListCubit>();
                   return BallRefreshIndicator(
-                    onRefresh: context.read<ExploreListCubit>().fetchVenues,
-                    child: ListView.separated(
-                      physics: const AlwaysScrollableScrollPhysics(
-                        parent: BouncingScrollPhysics(),
-                      ),
-                      padding: EdgeInsets.fromLTRB(
-                        16.w,
-                        16.h,
-                        16.w,
-                        16.h + MediaQuery.paddingOf(context).bottom,
-                      ),
-                      // Promoted venues lead the list (they hide when there are none).
-                      itemCount: result.items.length + 1,
-                      separatorBuilder: (_, index) =>
-                          index == 0 ? const SizedBox.shrink() : hSpace(12),
-                      itemBuilder: (context, index) {
-                        if (index == 0) {
-                          return const ExploreFeaturedBlocBuilder();
+                    onRefresh: cubit.fetchVenues,
+                    // Near the end of the list, the next 10 venues load.
+                    child: NotificationListener<ScrollNotification>(
+                      onNotification: (scroll) {
+                        if (result.hasMore &&
+                            scroll.metrics.extentAfter < 300) {
+                          cubit.loadMore();
                         }
-                        final item = result.items[index - 1];
-                        final next = item.nextAvailableStartUtc;
-                        final offer = item.offer;
-                        final after = offer?.fromHourlyPriceAfter;
-                        String egp(double v) => 'common.price_egp'.tr(
-                          context: context,
-                          args: [v.round().toLocalizedDigits(lang)],
-                        );
-                        return FadeSlideInWidget(
-                          index: index - 1,
-                          child: PitchCardWidget(
-                            name: item.name,
-                            specs: specs(item),
-                            pricePerHour: item.fromHourlyPrice == null
-                                ? ''
-                                : egp(after ?? item.fromHourlyPrice!),
-                            oldPricePerHour:
-                                after != null &&
-                                    item.fromHourlyPrice != null &&
-                                    after < item.fromHourlyPrice!
-                                ? egp(item.fromHourlyPrice!)
-                                : null,
-                            offerLabel: offer?.label(context),
-                            noPriceText: 'explore.offer.price_on_booking'.tr(
-                              context: context,
-                            ),
-                            imageUrl: item.coverPhotoUrl,
-                            isFavorite: favorites.isFavorite(
-                              item.venueId,
-                              loaded: item.isFavorite,
-                            ),
-                            onFavoriteTap: () {
-                              HapticFeedback.lightImpact();
-                              favorites.toggle(
+                        return false;
+                      },
+                      child: ListView.separated(
+                        physics: const AlwaysScrollableScrollPhysics(
+                          parent: BouncingScrollPhysics(),
+                        ),
+                        padding: EdgeInsets.fromLTRB(
+                          16.w,
+                          16.h,
+                          16.w,
+                          16.h + MediaQuery.paddingOf(context).bottom,
+                        ),
+                        // Promoted venues lead the list (they hide when there are
+                        // none); a spinner closes it while more are on the way.
+                        itemCount:
+                            result.items.length + 1 + (result.hasMore ? 1 : 0),
+                        separatorBuilder: (_, index) =>
+                            index == 0 ? const SizedBox.shrink() : hSpace(12),
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            return const ExploreFeaturedBlocBuilder();
+                          }
+                          if (index > result.items.length) {
+                            return LoadMoreFooterWidget(
+                              onVisible: cubit.loadMore,
+                            );
+                          }
+                          final item = result.items[index - 1];
+                          final next = item.nextAvailableStartUtc;
+                          final offer = item.offer;
+                          final after = offer?.fromHourlyPriceAfter;
+                          String egp(double v) => 'common.price_egp'.tr(
+                            context: context,
+                            args: [v.round().toLocalizedDigits(lang)],
+                          );
+                          return FadeSlideInWidget(
+                            index: index - 1,
+                            child: PitchCardWidget(
+                              name: item.name,
+                              specs: specs(item),
+                              pricePerHour: item.fromHourlyPrice == null
+                                  ? ''
+                                  : egp(after ?? item.fromHourlyPrice!),
+                              oldPricePerHour:
+                                  after != null &&
+                                      item.fromHourlyPrice != null &&
+                                      after < item.fromHourlyPrice!
+                                  ? egp(item.fromHourlyPrice!)
+                                  : null,
+                              offerLabel: offer?.label(context),
+                              noPriceText: 'explore.offer.price_on_booking'.tr(
+                                context: context,
+                              ),
+                              imageUrl: item.coverPhotoUrl,
+                              isFavorite: favorites.isFavorite(
                                 item.venueId,
                                 loaded: item.isFavorite,
-                              );
-                            },
-                            availableSlots: [
-                              if (next != null)
-                                CairoTime.dayAndTime(
-                                  CairoTime.parseUtc(next),
-                                  lang,
-                                ),
-                            ],
-                            onTap: () => Navigator.of(context).pushNamed(
-                              AppRoutes.venueProfile,
-                              arguments: item.venueId,
+                              ),
+                              onFavoriteTap: () {
+                                HapticFeedback.lightImpact();
+                                favorites.toggle(
+                                  item.venueId,
+                                  loaded: item.isFavorite,
+                                );
+                              },
+                              availableSlots: [
+                                if (next != null)
+                                  CairoTime.dayAndTime(
+                                    CairoTime.parseUtc(next),
+                                    lang,
+                                  ),
+                              ],
+                              onTap: () => Navigator.of(context).pushNamed(
+                                AppRoutes.venueProfile,
+                                arguments: item.venueId,
+                              ),
+                              onSlotTap: (_) => onSlotTap(item),
                             ),
-                            onSlotTap: (_) => onSlotTap(item),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
                   );
                 },

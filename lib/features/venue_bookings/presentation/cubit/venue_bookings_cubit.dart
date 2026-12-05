@@ -18,7 +18,7 @@ class VenueBookingsCubit extends Cubit<VenueBookingsState>
   final VenueBookingsRepo venueBookingsRepo;
   final Duration searchDebounce;
 
-  static const int pageSize = 20;
+  static const int pageSize = 10;
 
   String? _venueId;
   Timer? _debounce;

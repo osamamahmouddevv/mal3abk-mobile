@@ -3,6 +3,8 @@ import 'package:mal3abk/core/location/location_service.dart';
 import 'package:mal3abk/core/network/api_result.dart';
 import 'package:mal3abk/features/explore/data/models/explore_filter_model.dart';
 import 'package:mal3abk/features/explore/data/models/explore_result_model.dart';
+import 'package:mal3abk/features/explore/data/models/explore_venue_card_model.dart';
+import 'package:mal3abk/features/explore/presentation/cubit/explore_list_state.dart';
 import 'package:mal3abk/features/explore/domain/use_cases/explore_venues_use_case.dart';
 import 'package:mal3abk/features/explore/presentation/cubit/explore_list_cubit.dart';
 import 'package:mocktail/mocktail.dart';
@@ -108,6 +110,91 @@ void main() {
       );
       expect(cubit.filter.timeWindow, ExploreTimeWindow.night);
       expect(cubit.filter.startHour, isNull);
+    });
+  });
+
+  group('loading more as the player scrolls', () {
+    ExploreVenueCardModel venue(int i) => ExploreVenueCardModel(
+      venueId: 'v$i',
+      name: 'Venue $i',
+      slug: 'v$i',
+      city: 'Cairo',
+      area: 'Helwan',
+    );
+
+    ExploreResultModel page(int number, List<int> ids, {required int total}) =>
+        ExploreResultModel(
+          items: ids.map(venue).toList(),
+          page: number,
+          pageSize: ExploreListCubit.pageSize,
+          totalCount: total,
+          hasMore: number * ExploreListCubit.pageSize < total,
+        );
+
+    void answer(int number, ExploreResultModel result) => when(
+      () => explore(
+        near: any(named: 'near'),
+        city: any(named: 'city'),
+        area: any(named: 'area'),
+        filter: any(named: 'filter'),
+        page: number,
+        pageSize: any(named: 'pageSize'),
+      ),
+    ).thenAnswer((_) async => ApiResult.success(result));
+
+    List<String> shown() => (cubit.state as ExploreListSuccess).result.items
+        .map((v) => v.venueId)
+        .toList();
+
+    test('the first page is 10 venues, and the next 10 are appended', () async {
+      answer(1, page(1, List.generate(10, (i) => i), total: 15));
+      answer(2, page(2, [9, ...List.generate(5, (i) => 10 + i)], total: 15));
+
+      await cubit.fetchVenues();
+      expect(shown(), hasLength(10));
+      verify(
+        () => explore(
+          near: any(named: 'near'),
+          city: any(named: 'city'),
+          area: any(named: 'area'),
+          filter: any(named: 'filter'),
+          page: 1,
+          pageSize: 10,
+        ),
+      ).called(1);
+
+      await cubit.loadMore();
+      expect(
+        shown(),
+        hasLength(15),
+        reason: 'v9 came again and is not shown twice',
+      );
+      expect((cubit.state as ExploreListSuccess).result.hasMore, isFalse);
+
+      await cubit.loadMore();
+      verifyNever(
+        () => explore(
+          near: any(named: 'near'),
+          city: any(named: 'city'),
+          area: any(named: 'area'),
+          filter: any(named: 'filter'),
+          page: 3,
+          pageSize: any(named: 'pageSize'),
+        ),
+      );
+    });
+
+    test('a page that arrives after the search changed is dropped', () async {
+      answer(1, page(1, List.generate(10, (i) => i), total: 30));
+      await cubit.fetchVenues();
+      answer(2, page(2, List.generate(10, (i) => 10 + i), total: 30));
+
+      final more = cubit.loadMore();
+      answer(1, page(1, [100], total: 1));
+      await cubit.applyFilter(const ExploreFilterModel());
+      await more;
+
+      expect(shown(), ['v100']);
     });
   });
 }

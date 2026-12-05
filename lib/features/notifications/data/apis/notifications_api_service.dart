@@ -21,7 +21,7 @@ abstract class NotificationsApiService {
   @GET(ApiConstants.notifications)
   Future<NotificationPageModel> getNotifications({
     @Query('page') int page = 1,
-    @Query('pageSize') int pageSize = 20,
+    @Query('pageSize') int pageSize = 10,
     @Query('surface') int surface = playerNotificationSurface,
   });
 

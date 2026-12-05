@@ -34,7 +34,7 @@ abstract class TeamsApiService {
     @Query('isRecruiting') bool? isRecruiting,
     @Query('isOpenForChallenges') bool? isOpenForChallenges,
     @Query('page') int page = 1,
-    @Query('pageSize') int pageSize = 20,
+    @Query('pageSize') int pageSize = 10,
   });
 
   @GET(ApiConstants.teamDetail)
@@ -116,6 +116,6 @@ abstract class TeamsApiService {
   Future<TeamLeaderboardPageModel> getLeaderboard({
     @Query('governorate') String? governorate,
     @Query('page') int page = 1,
-    @Query('pageSize') int pageSize = 20,
+    @Query('pageSize') int pageSize = 10,
   });
 }

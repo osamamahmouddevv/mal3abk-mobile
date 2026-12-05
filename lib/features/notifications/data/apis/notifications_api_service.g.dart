@@ -23,7 +23,7 @@ class _NotificationsApiService implements NotificationsApiService {
   @override
   Future<NotificationPageModel> getNotifications({
     int page = 1,
-    int pageSize = 20,
+    int pageSize = 10,
     int surface = playerNotificationSurface,
   }) async {
     final _extra = <String, dynamic>{};

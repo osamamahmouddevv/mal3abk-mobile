@@ -1,3 +1,4 @@
+import '../../../../core/widgets/load_more_footer_widget.dart';
 import 'dart:convert';
 
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
@@ -95,85 +96,64 @@ class VenueCustomersScreen extends StatelessWidget {
                         ? const ShimmerListSkeletonWidget(itemHeight: 76)
                         : RefreshIndicator(
                             onRefresh: cubit.load,
-                            child: ListView(
-                              padding: EdgeInsets.fromLTRB(
-                                16.w,
-                                12.h,
-                                16.w,
-                                32.h,
-                              ),
-                              children: [
-                                if (state.error case final e?)
-                                  AlertBannerWidget(
-                                    type: AlertBannerType.error,
-                                    message: e.tr(context: context),
-                                    actionText: 'common.retry'.tr(
-                                      context: context,
+                            // Near the end of the list, the next 10 load.
+                            child: NotificationListener<ScrollNotification>(
+                              onNotification: (scroll) {
+                                if (state.hasMore &&
+                                    scroll.metrics.extentAfter < 300) {
+                                  cubit.loadMore();
+                                }
+                                return false;
+                              },
+                              child: ListView(
+                                padding: EdgeInsets.fromLTRB(
+                                  16.w,
+                                  12.h,
+                                  16.w,
+                                  32.h,
+                                ),
+                                children: [
+                                  if (state.error case final e?)
+                                    AlertBannerWidget(
+                                      type: AlertBannerType.error,
+                                      message: e.tr(context: context),
+                                      actionText: 'common.retry'.tr(
+                                        context: context,
+                                      ),
+                                      onActionTap: cubit.load,
                                     ),
-                                    onActionTap: cubit.load,
-                                  ),
-                                if (state.visible.isEmpty &&
-                                    state.error == null)
-                                  Padding(
-                                    padding: EdgeInsets.all(24.r),
-                                    child: Text(
-                                      state.search.isEmpty
-                                          ? t('empty')
-                                          : t('no_match'),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
-                                for (final c in state.visible) ...[
-                                  _CustomerTile(
-                                    customer: c,
-                                    onTap: () => openVenuePage<void>(
-                                      context,
-                                      name: '/venue/customer',
-                                      builder: (_) => VenueCustomerDetailScreen(
-                                        customer: c,
+                                  if (state.visible.isEmpty &&
+                                      state.error == null)
+                                    Padding(
+                                      padding: EdgeInsets.all(24.r),
+                                      child: Text(
+                                        state.search.isEmpty
+                                            ? t('empty')
+                                            : t('no_match'),
+                                        textAlign: TextAlign.center,
                                       ),
                                     ),
-                                  ),
-                                  hSpace(8),
+                                  for (final c in state.visible) ...[
+                                    _CustomerTile(
+                                      customer: c,
+                                      onTap: () => openVenuePage<void>(
+                                        context,
+                                        name: '/venue/customer',
+                                        builder: (_) =>
+                                            VenueCustomerDetailScreen(
+                                              customer: c,
+                                            ),
+                                      ),
+                                    ),
+                                    hSpace(8),
+                                  ],
+                                  if (state.hasMore)
+                                    LoadMoreFooterWidget(
+                                      key: ValueKey(state.items.length),
+                                      onVisible: cubit.loadMore,
+                                    ),
                                 ],
-                                if (state.pages > 1)
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      TextButton(
-                                        onPressed: state.page > 1
-                                            ? () => cubit.load(
-                                                page: state.page - 1,
-                                              )
-                                            : null,
-                                        child: Text(t('previous')),
-                                      ),
-                                      Text(
-                                        'venue.customers.page_of'.tr(
-                                          context: context,
-                                          args: [
-                                            VenueFormat.number(
-                                              context,
-                                              state.page,
-                                            ),
-                                            VenueFormat.number(
-                                              context,
-                                              state.pages,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      TextButton(
-                                        onPressed: state.page < state.pages
-                                            ? () => cubit.load(
-                                                page: state.page + 1,
-                                              )
-                                            : null,
-                                        child: Text(t('next')),
-                                      ),
-                                    ],
-                                  ),
-                              ],
+                              ),
                             ),
                           ),
                   ),

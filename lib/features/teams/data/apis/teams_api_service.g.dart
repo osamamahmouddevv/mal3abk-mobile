@@ -58,7 +58,7 @@ class _TeamsApiService implements TeamsApiService {
     bool? isRecruiting,
     bool? isOpenForChallenges,
     int page = 1,
-    int pageSize = 20,
+    int pageSize = 10,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -480,7 +480,7 @@ class _TeamsApiService implements TeamsApiService {
   Future<TeamLeaderboardPageModel> getLeaderboard({
     String? governorate,
     int page = 1,
-    int pageSize = 20,
+    int pageSize = 10,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
