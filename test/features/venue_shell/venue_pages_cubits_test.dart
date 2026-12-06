@@ -885,7 +885,7 @@ void main() {
         debounce: Duration.zero,
       );
       await cubit.load();
-      expect(cubit.state.pages, 3);
+      expect(cubit.state.hasMore, isTrue, reason: '3 of 60 loaded');
       cubit.setFilter(VenueCustomersFilter.regular);
       expect(cubit.state.visible.map((c) => c.customerKey), ['a']);
       cubit.setFilter(VenueCustomersFilter.noShow);
@@ -893,7 +893,7 @@ void main() {
       cubit.setSearch(' ali ');
       await Future<void>.delayed(const Duration(milliseconds: 10));
       verify(
-        () => repo.getCustomers('v1', search: 'ali', page: 1, pageSize: 25),
+        () => repo.getCustomers('v1', search: 'ali', page: 1, pageSize: 10),
       ).called(1);
       await cubit.close();
 

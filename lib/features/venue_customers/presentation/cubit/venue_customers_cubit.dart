@@ -36,8 +36,8 @@ extension VenueCustomersStateX on VenueCustomersState {
         c,
   ];
 
-  int get pages =>
-      (totalCount / VenueCustomersCubit.pageSize).ceil().clamp(1, 1 << 30);
+  /// More customers on the server than loaded: scrolling near the end loads them.
+  bool get hasMore => items.length < totalCount;
 }
 
 /// Customers who booked at this venue, only theirs.
@@ -52,19 +52,22 @@ class VenueCustomersCubit extends Cubit<VenueCustomersState>
   final VenueCustomersRepo venueCustomersRepo;
   final String venueId;
   final Duration debounce;
-  static const int pageSize = 25;
+
+  /// Customers per page: 10, then the next 10 as the list is scrolled.
+  static const int pageSize = 10;
   Timer? _timer;
   int _generation = 0;
+  bool _loadingMore = false;
 
-  Future<void> load({int? page}) async {
+  /// The first page for the current search (a new search starts over).
+  Future<void> load() async {
     final generation = ++_generation;
-    emitIfOpen(
-      state.copyWith(loading: true, error: null, page: page ?? state.page),
-    );
+    _loadingMore = false;
+    emitIfOpen(state.copyWith(loading: true, error: null, page: 1));
     final result = await venueCustomersRepo.getCustomers(
       venueId,
       search: state.search,
-      page: state.page,
+      page: 1,
       pageSize: pageSize,
     );
     if (generation != _generation) return;
@@ -81,11 +84,45 @@ class VenueCustomersCubit extends Cubit<VenueCustomersState>
     );
   }
 
+  /// The next page, appended. Ignored while one loads, when all are loaded,
+  /// or if the search changed meanwhile; a failure keeps what is shown.
+  Future<void> loadMore() async {
+    if (_loadingMore || state.loading || !state.hasMore) return;
+    _loadingMore = true;
+    final generation = _generation;
+    final next = state.page + 1;
+    final result = await venueCustomersRepo.getCustomers(
+      venueId,
+      search: state.search,
+      page: next,
+      pageSize: pageSize,
+    );
+    _loadingMore = false;
+    if (generation != _generation) return;
+    result.when(
+      success: (p) {
+        final seen = state.items.map((c) => c.customerKey).toSet();
+        emitIfOpen(
+          state.copyWith(
+            items: [
+              ...state.items,
+              ...p.items.where((c) => seen.add(c.customerKey)),
+            ],
+            // An empty page means the count moved: stop asking for more.
+            totalCount: p.items.isEmpty ? state.items.length : p.totalCount,
+            page: next,
+          ),
+        );
+      },
+      failure: (_) {},
+    );
+  }
+
   void setSearch(String text) {
     _timer?.cancel();
     _timer = Timer(debounce, () {
       emitIfOpen(state.copyWith(search: text.trim()));
-      load(page: 1);
+      load();
     });
   }
 
