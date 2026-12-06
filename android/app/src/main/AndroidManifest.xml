@@ -36,8 +36,12 @@
             </intent-filter>
             <!-- Phone recovery link texted to the old phone:
                  https://malabak.app/recover-phone?token=…
-                 Verification needs /.well-known/assetlinks.json on malabak.app. -->
-            <intent-filter android:autoVerify="true">
+                 Not auto-verified: malabak.app has no DNS yet, so it cannot serve
+                 /.well-known/assetlinks.json and Google Play flags the domain as
+                 not associated. Add android:autoVerify="true" back once that
+                 domain is live and serves the file. Until then Android asks
+                 whether to open the link in the app or a browser. -->
+            <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
@@ -56,16 +60,20 @@
                       android:host="app"
                       android:pathPrefix="/join/"/>
             </intent-filter>
-            <!-- Shared team invite link: https://mal3abk.runasp.net/join/<CODE>.
+            <!-- Shared team invite link: mal3abk.runasp.net/join/<CODE>.
                  Verified by /.well-known/assetlinks.json on that host, so
-                 Android opens the app directly instead of a browser. -->
+                 Android opens the app directly instead of a browser.
+                 Android only verifies over https, but http is listed too: the
+                 app shares links on the API's scheme (http today), and once the
+                 host is verified both open the app. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https"
-                      android:host="mal3abk.runasp.net"
-                      android:pathPrefix="/join/"/>
+                <data android:scheme="https"/>
+                <data android:scheme="http"/>
+                <data android:host="mal3abk.runasp.net"/>
+                <data android:pathPrefix="/join/"/>
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
