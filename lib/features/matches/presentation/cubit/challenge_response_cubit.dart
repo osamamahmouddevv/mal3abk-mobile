@@ -4,6 +4,7 @@ import '../../../../core/network/api_result.dart';
 import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../data/models/respond_to_challenge_request_body.dart';
 import '../../data/models/team_challenge_model.dart';
+import '../../domain/challenge_venue_choice.dart';
 import '../../domain/use_cases/respond_to_challenge_use_case.dart';
 import 'challenge_response_state.dart';
 
@@ -29,6 +30,7 @@ class ChallengeResponseCubit extends Cubit<ChallengeResponseState>
     String teamId, {
     required DateTime proposedUtc,
     required int durationMinutes,
+    ChallengeVenueChoice? venue,
   }) => _run(
     ChallengeResponseAction.counterPropose,
     () => respondToChallengeUseCase.counterPropose(
@@ -36,6 +38,7 @@ class ChallengeResponseCubit extends Cubit<ChallengeResponseState>
       teamId,
       proposedUtc: proposedUtc,
       durationMinutes: durationMinutes,
+      venue: venue,
     ),
   );
 

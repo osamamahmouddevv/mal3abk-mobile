@@ -1,5 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import 'external_venue_model.dart';
+
 part 'team_challenge_model.g.dart';
 
 enum ChallengeStatus {
@@ -27,7 +29,9 @@ class TeamChallengeModel {
     this.challengedTeamName,
     required this.proposedDateUtc,
     required this.proposedDurationMinutes,
+    this.proposedVenueId,
     this.proposedVenueName,
+    this.proposedExternalVenue,
     this.notes,
     required this.status,
     required this.currentTurnTeamId,
@@ -43,7 +47,9 @@ class TeamChallengeModel {
   final String? challengedTeamName;
   final DateTime proposedDateUtc;
   final int proposedDurationMinutes;
+  final String? proposedVenueId;
   final String? proposedVenueName;
+  final ExternalVenueModel? proposedExternalVenue;
   final String? notes;
   final ChallengeStatus status;
   final String currentTurnTeamId;

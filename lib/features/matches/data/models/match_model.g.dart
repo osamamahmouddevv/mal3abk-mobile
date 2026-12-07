@@ -26,6 +26,17 @@ MatchModel _$MatchModelFromJson(Map<String, dynamic> json) => MatchModel(
   resultSubmittedByTeamId: json['resultSubmittedByTeamId'] as String?,
   disputeReason: json['disputeReason'] as String?,
   notes: json['notes'] as String?,
+  isExternalVenue: json['isExternalVenue'] as bool? ?? false,
+  externalVenue: json['externalVenue'] == null
+      ? null
+      : ExternalVenueModel.fromJson(
+          json['externalVenue'] as Map<String, dynamic>,
+        ),
+  venueBookingStatus: json['venueBookingStatus'] as String? ?? 'NotRequired',
+  venueBookedByTeamId: json['venueBookedByTeamId'] as String?,
+  venueBookedAtUtc: json['venueBookedAtUtc'] == null
+      ? null
+      : DateTime.parse(json['venueBookedAtUtc'] as String),
 );
 
 Map<String, dynamic> _$MatchModelToJson(MatchModel instance) =>
@@ -49,4 +60,9 @@ Map<String, dynamic> _$MatchModelToJson(MatchModel instance) =>
       'resultSubmittedByTeamId': instance.resultSubmittedByTeamId,
       'disputeReason': instance.disputeReason,
       'notes': instance.notes,
+      'isExternalVenue': instance.isExternalVenue,
+      'externalVenue': instance.externalVenue,
+      'venueBookingStatus': instance.venueBookingStatus,
+      'venueBookedByTeamId': instance.venueBookedByTeamId,
+      'venueBookedAtUtc': instance.venueBookedAtUtc?.toIso8601String(),
     };

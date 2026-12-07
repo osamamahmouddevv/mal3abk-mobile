@@ -64,6 +64,17 @@ class MatchResultCubit extends Cubit<MatchResultState>
     );
   }
 
+  /// Any member of either team marks the outside pitch as booked after
+  /// calling it, or as no longer booked.
+  Future<void> setVenueBooked(
+    String matchId, {
+    required String teamId,
+    required bool booked,
+  }) => _run(
+    booked ? MatchResultAction.venueBooked : MatchResultAction.venueReopened,
+    () => matchesRepo.setVenueBooked(matchId, teamId: teamId, booked: booked),
+  );
+
   Future<void> _run(
     MatchResultAction action,
     Future<ApiResult<MatchModel>> Function() call,

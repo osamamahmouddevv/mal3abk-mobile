@@ -15,6 +15,13 @@ RespondToChallengeRequestBody _$RespondToChallengeRequestBodyFromJson(
       ? null
       : DateTime.parse(json['newProposedDateUtc'] as String),
   newDurationMinutes: (json['newDurationMinutes'] as num?)?.toInt(),
+  newProposedVenueId: json['newProposedVenueId'] as String?,
+  newProposedVenueName: json['newProposedVenueName'] as String?,
+  newExternalVenue: json['newExternalVenue'] == null
+      ? null
+      : ExternalVenueModel.fromJson(
+          json['newExternalVenue'] as Map<String, dynamic>,
+        ),
   declineReason: json['declineReason'] as String?,
 );
 
@@ -25,6 +32,9 @@ Map<String, dynamic> _$RespondToChallengeRequestBodyToJson(
   'action': _$ChallengeResponseActionEnumMap[instance.action]!,
   'newProposedDateUtc': ?instance.newProposedDateUtc?.toIso8601String(),
   'newDurationMinutes': ?instance.newDurationMinutes,
+  'newProposedVenueId': ?instance.newProposedVenueId,
+  'newProposedVenueName': ?instance.newProposedVenueName,
+  'newExternalVenue': ?instance.newExternalVenue,
   'declineReason': ?instance.declineReason,
 };
 

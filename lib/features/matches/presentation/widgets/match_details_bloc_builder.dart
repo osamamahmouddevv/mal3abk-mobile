@@ -12,6 +12,7 @@ import '../../../../core/widgets/custom_state_widget.dart';
 import '../cubit/match_details_cubit.dart';
 import '../cubit/match_details_state.dart';
 import 'match_details_skeleton_widget.dart';
+import 'match_venue_card_widget.dart';
 import 'match_status_badge_widget.dart';
 import 'match_status_banner_widget.dart';
 import 'team_matchup_header_widget.dart';
@@ -95,6 +96,10 @@ class MatchDetailsBlocBuilder extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (match.isExternalVenue) ...[
+                    hSpace(14),
+                    MatchVenueCardWidget(details: details),
+                  ],
                 ],
               ),
             );

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
 import '../../../../core/network/api_constants.dart';
+import '../models/external_venue_suggestion_model.dart';
 import '../models/match_model.dart';
 import '../models/match_page_model.dart';
 import '../models/respond_to_challenge_request_body.dart';
@@ -49,6 +50,26 @@ abstract class MatchesApiService {
 
   @GET(ApiConstants.matchDetails)
   Future<MatchModel> getMatch(@Path('id') String matchId);
+
+  @POST(ApiConstants.confirmVenueBooking)
+  Future<MatchModel> confirmVenueBooking(
+    @Path('id') String matchId,
+    @Query('teamId') String teamId,
+  );
+
+  @POST(ApiConstants.reopenVenueBooking)
+  Future<MatchModel> reopenVenueBooking(
+    @Path('id') String matchId,
+    @Query('teamId') String teamId,
+  );
+
+  @GET(ApiConstants.externalVenueSuggestions)
+  Future<List<ExternalVenueSuggestionModel>> suggestExternalVenues({
+    @Query('q') String? query,
+    @Query('lat') double? lat,
+    @Query('lng') double? lng,
+    @Query('limit') int? limit,
+  });
 
   @POST(ApiConstants.matchResults)
   Future<MatchModel> submitResult(

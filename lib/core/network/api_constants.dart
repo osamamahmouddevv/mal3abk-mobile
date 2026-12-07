@@ -230,6 +230,12 @@ class ApiConstants {
   static const String upcomingMatches = '/api/v1/matches/upcoming';
   static const String matchHistory = '/api/v1/matches/history';
   static const String matchDetails = '/api/v1/matches/{id}';
+  static const String confirmVenueBooking =
+      '/api/v1/matches/{id}/venue-booking/confirm';
+  static const String reopenVenueBooking =
+      '/api/v1/matches/{id}/venue-booking/reopen';
+  static const String externalVenueSuggestions =
+      '/api/v1/matches/external-venues/suggestions';
   static const String matchResults = '/api/v1/matches/{id}/results';
   static const String verifyMatchResult = '/api/v1/matches/{id}/results/verify';
 }
