@@ -1047,7 +1047,7 @@
       "locate_failed": "Couldn't find your location. Move the map yourself.",
       "use_this_pitch": "Use this pitch",
       "name_required": "Enter the pitch name (at least 2 characters).",
-      "phone_required": "Enter a valid pitch phone number.",
+      "phone_required": "Enter a valid Egyptian number for the pitch: a mobile (010/011/012/015) or a landline.",
       "pin_required": "Set the pitch location on the map.",
       "call": "Call pitch",
       "directions": "Map",

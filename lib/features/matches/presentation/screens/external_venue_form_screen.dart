@@ -13,6 +13,7 @@ import '../../../../core/di/service_locator.dart';
 import '../../../../core/location/location_service.dart';
 import '../../../../core/location/map_link.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/utils/egyptian_phone_input_formatter.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/bottom_action_bar_widget.dart';
@@ -204,6 +205,7 @@ class ExternalVenueFormScreen extends HookWidget {
               hintText: '010 1234 5678',
               keyboardType: TextInputType.phone,
               textDirection: TextDirection.ltr,
+              inputFormatters: const [EgyptianPhoneInputFormatter()],
             ),
             hSpace(18),
             Text(t('location'), style: AppTextStyles.font15Bold),

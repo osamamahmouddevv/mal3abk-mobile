@@ -47,22 +47,35 @@ void main() {
   setUp(() => repo = MockMatchesRepo());
 
   group('ExternalVenueModel.normalizePhone', () {
-    test('keeps digits and a leading plus like the server', () {
-      expect(
-        ExternalVenueModel.normalizePhone(' 0100 123-4567 '),
-        '01001234567',
-      );
-      expect(
-        ExternalVenueModel.normalizePhone('+20 (2) 2555.1234'),
-        '+20225551234',
+    test('keeps Egyptian mobiles and landlines in national form', () {
+      final cases = {
+        ' 0115 072-1902 ': '01150721902',
+        '+20 100 123 4567': '01001234567',
+        '00201201234567': '01201234567',
+        '٠١٥٥٥٥١٢٣٤٥': '01555512345',
+        '+20 (2) 2555.1234': '0225551234',
+        '03 4567890': '034567890',
+        '040 1234567': '0401234567',
+      };
+      cases.forEach(
+        (raw, expected) => expect(
+          ExternalVenueModel.normalizePhone(raw),
+          expected,
+          reason: raw,
+        ),
       );
     });
 
-    test('rejects letters and numbers too short or too long', () {
-      expect(ExternalVenueModel.normalizePhone('0100abc4567'), isNull);
-      expect(ExternalVenueModel.normalizePhone('12345'), isNull);
-      expect(ExternalVenueModel.normalizePhone('1234567890123456'), isNull);
-      expect(ExternalVenueModel.normalizePhone('  '), isNull);
+    test('rejects numbers that are not Egyptian', () {
+      for (final raw in [
+        '01301234567',
+        '0100123456',
+        '+966501234567',
+        '0100abc4567',
+        '  ',
+      ]) {
+        expect(ExternalVenueModel.normalizePhone(raw), isNull, reason: raw);
+      }
     });
   });
 

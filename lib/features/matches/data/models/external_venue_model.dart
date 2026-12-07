@@ -1,5 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../../../core/extensions/app_display_extensions.dart';
+
 part 'external_venue_model.g.dart';
 
 /// A pitch that is not on Mal3abk: the teams call it to book. Only the two
@@ -15,27 +17,35 @@ class ExternalVenueModel {
 
   static const int minNameLength = 2;
   static const int maxNameLength = 120;
-  static const int minPhoneDigits = 7;
-  static const int maxPhoneDigits = 15;
+
+  /// An Egyptian number in national form: a mobile (01[0125] + 8 digits) or
+  /// a landline (02 + 8 digits for Cairo and Giza, 03 + 7 for Alexandria,
+  /// 0 + a two-digit area code + 7 elsewhere).
+  static final RegExp _egyptianNumber = RegExp(
+    r'^0(?:1[0125]\d{8}|2\d{8}|3\d{7}|[4-9]\d{8})$',
+  );
 
   final String name;
   final double latitude;
   final double longitude;
   final String phoneNumber;
 
-  /// Digits with an optional leading `+`, as the server stores it; null when
-  /// it can't be a phone number.
+  /// The number in national form ("01001234567", "0225551234"), whatever
+  /// way it was typed (+20, 0020, spaces, Arabic digits); null when it is not
+  /// an Egyptian mobile or landline number.
   static String? normalizePhone(String raw) {
-    final trimmed = raw.trim();
-    if (trimmed.isEmpty) return null;
-    final plus = trimmed.startsWith('+');
-    final body = plus ? trimmed.substring(1) : trimmed;
-    if (RegExp(r'[^0-9 \-.()]').hasMatch(body)) return null;
-    final digits = body.replaceAll(RegExp(r'[^0-9]'), '');
-    if (digits.length < minPhoneDigits || digits.length > maxPhoneDigits) {
-      return null;
+    var digits = raw.trim().toLatinDigits().replaceAll(
+      RegExp(r'[\s\-.()]'),
+      '',
+    );
+    if (digits.startsWith('+20')) {
+      digits = '0${digits.substring(3)}';
+    } else if (digits.startsWith('0020')) {
+      digits = '0${digits.substring(4)}';
+    } else if (digits.startsWith('20') && digits.length >= 11) {
+      digits = '0${digits.substring(2)}';
     }
-    return plus ? '+$digits' : digits;
+    return _egyptianNumber.hasMatch(digits) ? digits : null;
   }
 
   Uri get callUri => Uri(scheme: 'tel', path: phoneNumber);
