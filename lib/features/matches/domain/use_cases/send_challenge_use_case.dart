@@ -27,6 +27,9 @@ class SendChallengeUseCase {
         challengedTeamId: body.challengedTeamId,
         proposedDateUtc: body.proposedDateUtc.toUtc(),
         durationMinutes: body.durationMinutes,
+        proposedVenueId: body.proposedVenueId,
+        proposedVenueName: body.proposedVenueName,
+        externalVenue: body.externalVenue,
         notes: notes == null || notes.isEmpty ? null : notes,
       ),
     );

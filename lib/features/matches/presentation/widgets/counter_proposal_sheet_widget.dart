@@ -10,7 +10,9 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_button.dart';
+import '../../domain/challenge_venue_choice.dart';
 import '../cubit/challenge_response_cubit.dart';
+import 'challenge_venue_field_widget.dart';
 import 'challenge_schedule_picker_widget.dart';
 
 class CounterProposalSheetWidget extends HookWidget {
@@ -18,6 +20,7 @@ class CounterProposalSheetWidget extends HookWidget {
     required this.challengeId,
     required this.teamId,
     required this.durationMinutes,
+    this.currentVenueName,
     super.key,
   });
 
@@ -25,11 +28,15 @@ class CounterProposalSheetWidget extends HookWidget {
   final String teamId;
   final int durationMinutes;
 
+  /// The pitch on the table now; it stays unless another one is picked.
+  final String? currentVenueName;
+
   @override
   Widget build(BuildContext context) {
     final initial = useMemoized(ChallengeSchedulePickerWidget.firstAvailable);
     final day = useState(initial.$1);
     final hour = useState(initial.$2);
+    final venue = useState<ChallengeVenueChoice?>(null);
     final duration = useState(
       ChallengeSchedulePickerWidget.durations.contains(durationMinutes)
           ? durationMinutes
@@ -69,6 +76,17 @@ class CounterProposalSheetWidget extends HookWidget {
                 onHourChanged: (value) => hour.value = value,
                 onDurationChanged: (value) => duration.value = value,
               ),
+              hSpace(14),
+              ChallengeVenueFieldWidget(
+                choice: venue.value,
+                onChanged: (value) => venue.value = value,
+                keepLabel: currentVenueName == null
+                    ? null
+                    : 'matches.venue.keep'.tr(
+                        context: context,
+                        args: [currentVenueName!],
+                      ),
+              ),
               hSpace(20),
               CustomButton(
                 text: 'matches.challenge.counter_send'.tr(context: context),
@@ -84,6 +102,7 @@ class CounterProposalSheetWidget extends HookWidget {
                     teamId,
                     proposedUtc: CairoTime.toUtc(day.value, hour.value),
                     durationMinutes: duration.value,
+                    venue: venue.value,
                   );
                   Navigator.of(context).pop();
                 },

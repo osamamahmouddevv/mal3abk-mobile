@@ -1,4 +1,6 @@
+import '../../../../core/location/location_service.dart';
 import '../../../../core/network/api_result.dart';
+import '../../data/models/external_venue_suggestion_model.dart';
 import '../../data/models/match_model.dart';
 import '../../data/models/match_page_model.dart';
 import '../../data/models/respond_to_challenge_request_body.dart';
@@ -28,6 +30,19 @@ abstract class MatchesRepo {
   });
 
   Future<ApiResult<MatchModel>> getMatch(String matchId);
+
+  /// A member of [teamId] says the pitch outside Mal3abk is booked, or that
+  /// the booking fell through when [booked] is false.
+  Future<ApiResult<MatchModel>> setVenueBooked(
+    String matchId, {
+    required String teamId,
+    required bool booked,
+  });
+
+  Future<ApiResult<List<ExternalVenueSuggestionModel>>> suggestExternalVenues({
+    String? query,
+    GeoPoint? near,
+  });
 
   Future<ApiResult<MatchModel>> submitResult(
     String matchId, {

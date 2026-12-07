@@ -106,6 +106,7 @@ class ChallengeResponseActionsBlocBuilder extends StatelessWidget {
                     challengeId: challengeId,
                     teamId: teamId,
                     durationMinutes: details.challenge.proposedDurationMinutes,
+                    currentVenueName: details.challenge.proposedVenueName,
                   ),
                 ),
               ),

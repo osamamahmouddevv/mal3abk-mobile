@@ -15,7 +15,13 @@ TeamChallengeModel _$TeamChallengeModelFromJson(Map<String, dynamic> json) =>
       challengedTeamName: json['challengedTeamName'] as String?,
       proposedDateUtc: DateTime.parse(json['proposedDateUtc'] as String),
       proposedDurationMinutes: (json['proposedDurationMinutes'] as num).toInt(),
+      proposedVenueId: json['proposedVenueId'] as String?,
       proposedVenueName: json['proposedVenueName'] as String?,
+      proposedExternalVenue: json['proposedExternalVenue'] == null
+          ? null
+          : ExternalVenueModel.fromJson(
+              json['proposedExternalVenue'] as Map<String, dynamic>,
+            ),
       notes: json['notes'] as String?,
       status: $enumDecode(_$ChallengeStatusEnumMap, json['status']),
       currentTurnTeamId: json['currentTurnTeamId'] as String,
@@ -33,7 +39,9 @@ Map<String, dynamic> _$TeamChallengeModelToJson(TeamChallengeModel instance) =>
       'challengedTeamName': instance.challengedTeamName,
       'proposedDateUtc': instance.proposedDateUtc.toIso8601String(),
       'proposedDurationMinutes': instance.proposedDurationMinutes,
+      'proposedVenueId': instance.proposedVenueId,
       'proposedVenueName': instance.proposedVenueName,
+      'proposedExternalVenue': instance.proposedExternalVenue,
       'notes': instance.notes,
       'status': _$ChallengeStatusEnumMap[instance.status]!,
       'currentTurnTeamId': instance.currentTurnTeamId,

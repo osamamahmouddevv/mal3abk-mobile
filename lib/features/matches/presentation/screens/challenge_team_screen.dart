@@ -14,9 +14,11 @@ import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
 import '../../../teams/data/models/team_profile_model.dart';
 import '../../data/models/send_challenge_request_body.dart';
+import '../../domain/challenge_venue_choice.dart';
 import '../cubit/send_challenge_cubit.dart';
 import '../widgets/challenge_schedule_picker_widget.dart';
 import '../widgets/challenge_team_picker_bloc_builder.dart';
+import '../widgets/challenge_venue_field_widget.dart';
 import '../widgets/send_challenge_bloc_listener.dart';
 import '../widgets/send_challenge_submit_bloc_builder.dart';
 import '../widgets/team_matchup_header_widget.dart';
@@ -35,6 +37,7 @@ class ChallengeTeamScreen extends HookWidget {
     final hour = useState(initial.$2);
     final duration = useState(90);
     final notes = useTextEditingController();
+    final venue = useState<ChallengeVenueChoice?>(null);
 
     final kickOffUtc = CairoTime.toUtc(day.value, hour.value);
     final rank = opponent.stats.rank;
@@ -57,6 +60,9 @@ class ChallengeTeamScreen extends HookWidget {
           challengedTeamId: opponent.id,
           proposedDateUtc: kickOffUtc,
           durationMinutes: duration.value,
+          proposedVenueId: venue.value?.venueId,
+          proposedVenueName: venue.value?.venueName,
+          externalVenue: venue.value?.externalVenue,
           notes: notes.text,
         ),
       );
@@ -113,6 +119,16 @@ class ChallengeTeamScreen extends HookWidget {
                 },
                 onHourChanged: (value) => hour.value = value,
                 onDurationChanged: (value) => duration.value = value,
+              ),
+              hSpace(18),
+              Text(
+                'matches.venue.section'.tr(context: context),
+                style: AppTextStyles.font15Bold,
+              ),
+              hSpace(10),
+              ChallengeVenueFieldWidget(
+                choice: venue.value,
+                onChanged: (value) => venue.value = value,
               ),
               hSpace(18),
               Text(

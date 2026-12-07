@@ -1,7 +1,9 @@
+import '../../../../core/location/location_service.dart';
 import '../../../../core/network/api_failure_mapper.dart';
 import '../../../../core/network/api_result.dart';
 import '../../domain/repos/matches_repo.dart';
 import '../apis/matches_api_service.dart';
+import '../models/external_venue_suggestion_model.dart';
 import '../models/match_model.dart';
 import '../models/match_page_model.dart';
 import '../models/respond_to_challenge_request_body.dart';
@@ -58,6 +60,29 @@ class MatchesRepoImpl implements MatchesRepo {
   @override
   Future<ApiResult<MatchModel>> getMatch(String matchId) =>
       _guard(() => matchesApiService.getMatch(matchId));
+
+  @override
+  Future<ApiResult<MatchModel>> setVenueBooked(
+    String matchId, {
+    required String teamId,
+    required bool booked,
+  }) => _guard(
+    () => booked
+        ? matchesApiService.confirmVenueBooking(matchId, teamId)
+        : matchesApiService.reopenVenueBooking(matchId, teamId),
+  );
+
+  @override
+  Future<ApiResult<List<ExternalVenueSuggestionModel>>> suggestExternalVenues({
+    String? query,
+    GeoPoint? near,
+  }) => _guard(
+    () => matchesApiService.suggestExternalVenues(
+      query: query == null || query.trim().isEmpty ? null : query.trim(),
+      lat: near?.latitude,
+      lng: near?.longitude,
+    ),
+  );
 
   @override
   Future<ApiResult<MatchModel>> submitResult(

@@ -1,5 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import 'external_venue_model.dart';
+
 part 'match_model.g.dart';
 
 enum MatchResultForTeam { win, draw, loss, pending }
@@ -26,6 +28,11 @@ class MatchModel {
     this.resultSubmittedByTeamId,
     this.disputeReason,
     this.notes,
+    this.isExternalVenue = false,
+    this.externalVenue,
+    this.venueBookingStatus = venueBookingNotRequired,
+    this.venueBookedByTeamId,
+    this.venueBookedAtUtc,
   });
 
   static const String scheduled = 'Scheduled';
@@ -36,6 +43,9 @@ class MatchModel {
   static const String resultNone = 'None';
   static const String resultPending = 'PendingVerification';
   static const String resultDisputed = 'Disputed';
+  static const String venueBookingNotRequired = 'NotRequired';
+  static const String venueBookingPending = 'Pending';
+  static const String venueBookingConfirmed = 'Confirmed';
 
   final String id;
   final String? challengeId;
@@ -56,6 +66,19 @@ class MatchModel {
   final String? resultSubmittedByTeamId;
   final String? disputeReason;
   final String? notes;
+
+  /// The pitch is outside Mal3abk and booked by phone. Its location and
+  /// number ([externalVenue]) come only to members of the two teams.
+  @JsonKey(defaultValue: false)
+  final bool isExternalVenue;
+  final ExternalVenueModel? externalVenue;
+  @JsonKey(defaultValue: venueBookingNotRequired)
+  final String venueBookingStatus;
+  final String? venueBookedByTeamId;
+  final DateTime? venueBookedAtUtc;
+
+  bool get isVenueBooked => venueBookingStatus == venueBookingConfirmed;
+  bool get isVenueBookingPending => venueBookingStatus == venueBookingPending;
 
   bool get isClosed => status == completed || status == cancelled;
   bool get isAwaitingResult => !isClosed && resultStatus == resultNone;

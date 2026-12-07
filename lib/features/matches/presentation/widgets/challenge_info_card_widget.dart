@@ -8,6 +8,7 @@ import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../data/models/team_challenge_model.dart';
 import 'challenge_status_badge_widget.dart';
+import 'external_venue_contact_widget.dart';
 
 class ChallengeInfoCardWidget extends StatelessWidget {
   const ChallengeInfoCardWidget({required this.challenge, super.key});
@@ -56,6 +57,10 @@ class ChallengeInfoCardWidget extends StatelessWidget {
             ),
           ),
           row(t('venue'), challenge.proposedVenueName ?? t('venue_tbd')),
+          if (challenge.proposedExternalVenue case final venue?) ...[
+            hSpace(10),
+            ExternalVenueContactWidget(venue: venue),
+          ],
           if (challenge.notes case final notes? when notes.isNotEmpty)
             row(t('notes_label'), notes),
           if (challenge.declinedReason case final reason?

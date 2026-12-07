@@ -1,5 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import 'external_venue_model.dart';
+
 part 'send_challenge_request_body.g.dart';
 
 @JsonSerializable(includeIfNull: false)
@@ -9,7 +11,9 @@ class SendChallengeRequestBody {
     required this.challengedTeamId,
     required this.proposedDateUtc,
     required this.durationMinutes,
+    this.proposedVenueId,
     this.proposedVenueName,
+    this.externalVenue,
     this.notes,
   });
 
@@ -17,7 +21,9 @@ class SendChallengeRequestBody {
   final String challengedTeamId;
   final DateTime proposedDateUtc;
   final int durationMinutes;
+  final String? proposedVenueId;
   final String? proposedVenueName;
+  final ExternalVenueModel? externalVenue;
   final String? notes;
 
   factory SendChallengeRequestBody.fromJson(Map<String, dynamic> json) =>

@@ -1,6 +1,7 @@
 import '../../../../core/network/api_result.dart';
 import '../../data/models/respond_to_challenge_request_body.dart';
 import '../../data/models/team_challenge_model.dart';
+import '../challenge_venue_choice.dart';
 import '../repos/matches_repo.dart';
 import 'challenge_schedule_rules.dart';
 
@@ -40,6 +41,7 @@ class RespondToChallengeUseCase {
     String teamId, {
     required DateTime proposedUtc,
     required int durationMinutes,
+    ChallengeVenueChoice? venue,
   }) async {
     final failure = ChallengeScheduleRules.check(
       proposedUtc: proposedUtc,
@@ -55,6 +57,9 @@ class RespondToChallengeUseCase {
         action: ChallengeResponseAction.counterPropose,
         newProposedDateUtc: proposedUtc.toUtc(),
         newDurationMinutes: durationMinutes,
+        newProposedVenueId: venue?.venueId,
+        newProposedVenueName: venue?.venueName,
+        newExternalVenue: venue?.externalVenue,
       ),
     );
   }
