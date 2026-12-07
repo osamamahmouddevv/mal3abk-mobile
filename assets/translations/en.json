@@ -1041,7 +1041,7 @@
       "name_hint": "e.g. Helwan Youth Centre pitch",
       "phone": "Pitch phone number",
       "location": "Pitch location",
-      "pin_hint": "Move the map until the pin is on the pitch, or tap My location.",
+      "pin_hint": "Search for the place or paste the link, or move the map until the pin is on the pitch.",
       "pin_set": "Got it, location set.",
       "my_location": "My location",
       "locate_failed": "Couldn't find your location. Move the map yourself.",
@@ -1061,7 +1061,14 @@
       "confirm_booked_title": "Booked the pitch?",
       "confirm_booked_desc": "Make sure you called the pitch and the slot is booked. The other captain will be notified.",
       "confirm_reopen_title": "Booking cancelled?",
-      "confirm_reopen_desc": "The match goes back to needing a booking and the other captain will be notified."
+      "confirm_reopen_desc": "The match goes back to needing a booking and the other captain will be notified.",
+      "search_place_hint": "Search for the place or paste a location link from WhatsApp",
+      "paste_link": "Paste link",
+      "search_ok": "Found it — adjust the pin if needed.",
+      "search_none": "Couldn't find that place. Try another name or move the map yourself.",
+      "link_ok": "Got it, location set from the link.",
+      "link_bad": "That link has no location. Share a Google Maps location or move the map yourself.",
+      "clipboard_empty": "Nothing copied. Copy the link from WhatsApp first."
     },
     "progress": {
       "title": "Where's this match at?",

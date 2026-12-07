@@ -5,11 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:geocoding/geocoding.dart' as geocoding;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/location/location_service.dart';
+import '../../../../core/location/map_link.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
@@ -49,6 +51,9 @@ class ExternalVenueFormScreen extends HookWidget {
     final pinned = useState(false);
     final touching = useRef(false);
     final locating = useState(false);
+    final search = useTextEditingController();
+    final searching = useState(false);
+    final searchNote = useState<(bool, String)?>(null);
     useListenable(Listenable.merge([name, phone]));
 
     useEffect(() {
@@ -79,6 +84,64 @@ class ExternalVenueFormScreen extends HookWidget {
       center.value = target;
       pinned.value = true;
       await map.value?.animateCamera(CameraUpdate.newLatLngZoom(target, 17));
+    }
+
+    Future<void> moveTo(GeoPoint point) async {
+      final target = LatLng(point.latitude, point.longitude);
+      center.value = target;
+      pinned.value = true;
+      await map.value?.animateCamera(CameraUpdate.newLatLngZoom(target, 17));
+    }
+
+    // A pasted map link (WhatsApp shares short maps.app.goo.gl ones) or a
+    // place to look up with the phone's own geocoder.
+    Future<void> findPlace([String? pasted]) async {
+      final text = (pasted ?? search.text).trim();
+      if (text.isEmpty || searching.value) return;
+      FocusScope.of(context).unfocus();
+      searching.value = true;
+      searchNote.value = null;
+      final isLink = MapLink.looksLikeLink(text);
+      GeoPoint? point;
+      String? placeName;
+      if (isLink) {
+        final found = await MapLink.resolve(text);
+        point = found?.point;
+        placeName = found?.placeName;
+      } else {
+        try {
+          final results = await geocoding.Geocoding().locationFromAddress(text);
+          if (results.isNotEmpty) {
+            point = GeoPoint(
+              latitude: results.first.latitude,
+              longitude: results.first.longitude,
+            );
+          }
+        } catch (_) {}
+      }
+      searching.value = false;
+      if (!context.mounted) return;
+      if (point == null) {
+        HapticFeedback.heavyImpact();
+        searchNote.value = (false, t(isLink ? 'link_bad' : 'search_none'));
+        return;
+      }
+      HapticFeedback.selectionClick();
+      if (placeName != null && name.text.trim().isEmpty) name.text = placeName;
+      searchNote.value = (true, t(isLink ? 'link_ok' : 'search_ok'));
+      await moveTo(point);
+    }
+
+    Future<void> pasteLink() async {
+      final data = await Clipboard.getData(Clipboard.kTextPlain);
+      final text = data?.text?.trim() ?? '';
+      if (!context.mounted) return;
+      if (text.isEmpty) {
+        searchNote.value = (false, t('clipboard_empty'));
+        return;
+      }
+      search.text = text;
+      await findPlace(text);
     }
 
     void save() {
@@ -153,6 +216,36 @@ class ExternalVenueFormScreen extends HookWidget {
                     : AppColors.textSecondary,
               ),
             ),
+            hSpace(10),
+            CustomTextFormField(
+              controller: search,
+              hintText: t('search_place_hint'),
+              prefixIcon: const Icon(Icons.search_rounded),
+              suffixIcon: searching.value
+                  ? Padding(
+                      padding: EdgeInsets.all(14.r),
+                      child: SizedBox.square(
+                        dimension: 18.r,
+                        child: const CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    )
+                  : IconButton(
+                      tooltip: t('paste_link'),
+                      icon: const Icon(Icons.content_paste_rounded),
+                      onPressed: pasteLink,
+                    ),
+              textInputAction: TextInputAction.search,
+              onFieldSubmitted: (_) => findPlace(),
+            ),
+            if (searchNote.value case (final ok, final message)) ...[
+              hSpace(6),
+              Text(
+                message,
+                style: AppTextStyles.font12Regular.copyWith(
+                  color: ok ? AppColors.successGreen : AppColors.redText,
+                ),
+              ),
+            ],
             hSpace(10),
             ClipRRect(
               borderRadius: BorderRadius.circular(16.r),
