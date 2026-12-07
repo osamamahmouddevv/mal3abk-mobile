@@ -11,7 +11,9 @@ import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../cubit/match_details_cubit.dart';
 import '../cubit/match_details_state.dart';
+import '../../domain/match_progress.dart';
 import 'match_details_skeleton_widget.dart';
+import 'match_progress_widget.dart';
 import 'match_venue_card_widget.dart';
 import 'match_status_badge_widget.dart';
 import 'match_status_banner_widget.dart';
@@ -62,6 +64,14 @@ class MatchDetailsBlocBuilder extends StatelessWidget {
                   MatchStatusBannerWidget(
                     details: details,
                     nowUtc: DateTime.now().toUtc(),
+                  ),
+                  hSpace(14),
+                  MatchProgressWidget(
+                    steps: MatchProgress.forMatch(
+                      match,
+                      isMember: details.myTeam != null,
+                      nowUtc: DateTime.now().toUtc(),
+                    ),
                   ),
                   hSpace(14),
                   CustomCardWidget(

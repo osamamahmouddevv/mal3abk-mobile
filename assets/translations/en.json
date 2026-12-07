@@ -796,7 +796,9 @@
       "tactics": "Line-up board",
       "unranked": "Not ranked yet — needs confirmed matches",
       "upcoming": "Upcoming matches",
-      "vs": "vs {}"
+      "vs": "vs {}",
+      "pitch_booked": "Pitch booked",
+      "pitch_needs_booking": "Needs booking"
     },
     "positions": {
       "gk": "GK",
@@ -926,7 +928,9 @@
     "challenges": {
       "title": "Open challenges ({})",
       "your_turn": "Your turn",
-      "waiting": "Waiting for them"
+      "waiting": "Waiting for them",
+      "new_time_your_turn": "New time — your turn",
+      "new_time_waiting": "You proposed a new time"
     }
   },
   "matches": {
@@ -977,7 +981,7 @@
         "expired": "Expired"
       },
       "responses": {
-        "accept": "Challenge accepted — match scheduled",
+        "accept": "Time confirmed ✓ — next: book the pitch",
         "decline": "Challenge declined",
         "counterPropose": "Your suggestion was sent"
       }
@@ -1058,6 +1062,28 @@
       "confirm_booked_desc": "Make sure you called the pitch and the slot is booked. The other captain will be notified.",
       "confirm_reopen_title": "Booking cancelled?",
       "confirm_reopen_desc": "The match goes back to needing a booking and the other captain will be notified."
+    },
+    "progress": {
+      "title": "Where's this match at?",
+      "steps": {
+        "sent": "Challenge sent",
+        "agreed": "Both teams agreed on the time",
+        "pitch": "Pitch booked",
+        "result": "Result"
+      },
+      "note_your_turn": "Your turn: accept or propose another time",
+      "note_countered_your_turn": "The other team proposed a new time — your turn to reply",
+      "note_waiting": "Waiting for {} to reply",
+      "note_declined": "The challenge was declined",
+      "note_cancelled": "The challenge was cancelled",
+      "note_expired": "The time passed without a reply",
+      "note_follow_in_match": "Open the match: someone calls the pitch, books it and taps \"Booked\"",
+      "note_book_pitch": "Call the pitch to book, then tap \"Booked\" below",
+      "note_pitch_pending": "Waiting for someone from either team to book the pitch",
+      "note_enter_result": "The match has started — the captain enters the result when it ends",
+      "note_verifying": "The result is waiting for the other team to confirm",
+      "note_disputed": "The result is disputed and under admin review",
+      "note_match_cancelled": "The match was cancelled"
     }
   },
   "profile": {

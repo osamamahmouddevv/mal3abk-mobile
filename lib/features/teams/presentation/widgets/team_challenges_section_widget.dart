@@ -5,6 +5,7 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/routes/routes.dart';
 import '../../../../core/utils/cairo_time.dart';
+import '../../../../core/widgets/app_badge_widget.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/section_header_widget.dart';
 import '../../../matches/data/models/team_challenge_model.dart';
@@ -57,12 +58,23 @@ class TeamChallengesSectionWidget extends StatelessWidget {
                   ),
                   meta: [
                     CairoTime.dayAndTime(challenge.proposedDateUtc, lang),
-                    (challenge.isMyTurn
-                            ? 'teams.challenges.your_turn'
-                            : 'teams.challenges.waiting')
-                        .tr(context: context),
+                    ?challenge.proposedVenueName,
                   ].join(' · '),
                   score: '',
+                  trailing: AppBadgeWidget(
+                    text: (switch ((
+                      challenge.isMyTurn,
+                      challenge.status == ChallengeStatus.counterProposed,
+                    )) {
+                      (true, true) => 'teams.challenges.new_time_your_turn',
+                      (true, false) => 'teams.challenges.your_turn',
+                      (false, true) => 'teams.challenges.new_time_waiting',
+                      (false, false) => 'teams.challenges.waiting',
+                    }).tr(context: context),
+                    type: challenge.isMyTurn
+                        ? AppBadgeType.error
+                        : AppBadgeType.warning,
+                  ),
                   showDivider: i < challenges.length - 1,
                   onTap: () async {
                     await Navigator.of(context).pushNamed(
