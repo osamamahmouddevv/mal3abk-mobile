@@ -25,6 +25,8 @@ class ExploreVenueCardModel {
     this.nextAvailableStartUtc,
     this.isFavorite = false,
     this.offer,
+    this.ratingAverage,
+    this.ratingCount = 0,
   });
 
   final String venueId;
@@ -45,6 +47,8 @@ class ExploreVenueCardModel {
   final String? nextAvailableStartUtc;
   final bool isFavorite;
   final VenueOfferModel? offer;
+  final double? ratingAverage;
+  final int ratingCount;
 
   factory ExploreVenueCardModel.fromJson(Map<String, dynamic> json) =>
       _$ExploreVenueCardModelFromJson(json);

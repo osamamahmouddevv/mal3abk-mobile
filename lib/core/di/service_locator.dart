@@ -130,6 +130,9 @@ import '../../features/explore/presentation/cubit/venue_profile_cubit.dart';
 import '../../features/booking/domain/use_cases/get_booking_detail_use_case.dart';
 import '../../features/booking/domain/use_cases/submit_booking_proof_use_case.dart';
 import '../../features/booking/presentation/cubit/proof_upload_cubit.dart';
+import '../../features/reviews/data/apis/reviews_api_service.dart';
+import '../../features/reviews/data/repos/reviews_repo.dart';
+import '../../features/reviews/presentation/cubit/reviews_cubit.dart';
 import '../../features/explore/domain/use_cases/get_venue_availability_use_case.dart';
 import '../../features/explore/presentation/cubit/pitch_booking_cubit.dart';
 import '../../features/home/data/apis/home_api_service.dart';
@@ -443,6 +446,15 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   );
 
   // Explore Feature
+  sl.registerLazySingleton<ReviewsApiService>(
+    () => ReviewsApiService(sl<Dio>()),
+  );
+  sl.registerLazySingleton<ReviewsRepo>(
+    () => ReviewsRepo(sl<ReviewsApiService>()),
+  );
+  sl.registerFactory<VenueReviewsCubit>(
+    () => VenueReviewsCubit(sl<ReviewsRepo>()),
+  );
   sl.registerLazySingleton<ExploreApiService>(
     () => ExploreApiService(sl<Dio>()),
   );

@@ -24,6 +24,9 @@ import '../../features/explore/presentation/screens/filters_and_sort_screen.dart
 import '../../features/explore/presentation/screens/photo_gallery_screen.dart';
 import '../../features/explore/presentation/screens/pitch_and_time_screen.dart';
 import '../../features/explore/presentation/screens/venue_profile_screen.dart';
+import '../../features/reviews/data/repos/reviews_repo.dart';
+import '../../features/reviews/presentation/cubit/reviews_cubit.dart';
+import '../../features/reviews/presentation/screens/submit_venue_review_screen.dart';
 import '../../features/home/presentation/cubit/home_feed_cubit.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/main_shell/presentation/screens/main_shell_screen.dart';
@@ -331,8 +334,27 @@ class AppRouter {
               BlocProvider<FavoriteToggleCubit>(
                 create: (_) => sl<FavoriteToggleCubit>(),
               ),
+              BlocProvider<VenueReviewsCubit>(
+                create: (_) => sl<VenueReviewsCubit>()..load(venueId),
+              ),
             ],
             child: VenueProfileScreen(venueId: venueId),
+          ),
+        );
+
+      case AppRoutes.submitVenueReview:
+        final args = settings.arguments;
+        if (args is! Map<String, String>) {
+          return _errorRoute('Missing review details');
+        }
+        return MaterialPageRoute(
+          builder: (_) => RepositoryProvider.value(
+            value: sl<ReviewsRepo>(),
+            child: SubmitVenueReviewScreen(
+              venueId: args['venueId']!,
+              bookingId: args['bookingId']!,
+              venueName: args['venueName']!,
+            ),
           ),
         );
 

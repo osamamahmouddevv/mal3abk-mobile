@@ -16,6 +16,7 @@ import 'booking_pass_payment_card_widget.dart';
 import 'booking_pass_qr_card_widget.dart';
 import 'booking_pass_timeline_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import '../../../../core/routes/routes.dart';
 
 class BookingDetailsBlocBuilder extends StatelessWidget {
   const BookingDetailsBlocBuilder({required this.bookingId, super.key});
@@ -36,6 +37,21 @@ class BookingDetailsBlocBuilder extends StatelessWidget {
             padding: EdgeInsets.all(16.r),
             children: [
               BookingPassHeroWidget(booking: booking),
+              if (booking.status.hasPass && booking.endAt.isBefore(DateTime.now().toUtc())) ...[
+                hSpace(12),
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).pushNamed(
+                    AppRoutes.submitVenueReview,
+                    arguments: <String, String>{
+                      'venueId': booking.venueId,
+                      'bookingId': booking.id,
+                      'venueName': booking.venue?.name ?? 'الملعب',
+                    },
+                  ),
+                  icon: const Icon(Icons.star_border),
+                  label: const Text('قيّم الملعب'),
+                ),
+              ],
               hSpace(12),
               if (booking.status.hasPass) ...[
                 BookingPassQrCardWidget(reference: booking.reference),
