@@ -8,23 +8,63 @@ class ChatReactionPickerWidget extends StatelessWidget {
 
   static const reactions = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 
+  static Future<String?> show(BuildContext context) =>
+      showGeneralDialog<String>(
+        context: context,
+        barrierDismissible: true,
+        barrierLabel: 'اختيار التفاعل',
+        barrierColor: Colors.transparent,
+        transitionDuration: const Duration(milliseconds: 240),
+        pageBuilder: (_, _, _) => const SafeArea(
+          child: Align(
+            alignment: AlignmentDirectional.center,
+            child: ChatReactionPickerWidget(),
+          ),
+        ),
+        transitionBuilder: (_, animation, _, child) => FadeTransition(
+          opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+          child: ScaleTransition(
+            scale: Tween<double>(begin: .72, end: 1).animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+            ),
+            child: child,
+          ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) => SafeArea(
-    child: Padding(
-      padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 18.h),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          for (final reaction in reactions)
-            InkWell(
-              borderRadius: BorderRadius.circular(24.r),
-              onTap: () => Navigator.of(context).pop(reaction),
-              child: Padding(
-                padding: EdgeInsets.all(8.w),
-                child: Text(reaction, style: TextStyle(fontSize: 25.sp)),
+    child: Material(
+      color: Colors.white,
+      elevation: 18,
+      shadowColor: AppColors.brandNavy.withValues(alpha: .25),
+      borderRadius: BorderRadius.circular(28.r),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var index = 0; index < reactions.length; index++)
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: 1),
+                duration: Duration(milliseconds: 180 + index * 45),
+                curve: Curves.easeOutBack,
+                builder: (_, value, child) =>
+                    Transform.scale(scale: value, child: child),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(24.r),
+                  onTap: () => Navigator.of(context).pop(reactions[index]),
+                  child: Padding(
+                    padding: EdgeInsets.all(8.w),
+                    child: Text(
+                      reactions[index],
+                      style: TextStyle(fontSize: 25.sp),
+                    ),
+                  ),
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     ),
   );

@@ -151,10 +151,8 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
                     ),
                     child: GestureDetector(
                       onLongPress: () async {
-                        final reaction = await showModalBottomSheet<String>(
-                          context: context,
-                          showDragHandle: true,
-                          builder: (_) => const ChatReactionPickerWidget(),
+                        final reaction = await ChatReactionPickerWidget.show(
+                          context,
                         );
                         if (reaction != null && context.mounted) {
                           await context.read<GlobalChatCubit>().toggleReaction(
