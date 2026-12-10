@@ -12,7 +12,8 @@ class SponsoredItemModel {
   const SponsoredItemModel({
     required this.label,
     required this.title,
-    required this.venue,
+    this.venue,
+    this.imageUrl,
   });
 
   /// Always `sponsored` today; kept so the server can name other kinds later.
@@ -21,7 +22,8 @@ class SponsoredItemModel {
   /// The promotional line set by the admin (e.g. «خصم ٢٠٪ للصبح»), or the
   /// venue's name when none was set.
   final String title;
-  final ExploreVenueCardModel venue;
+  final ExploreVenueCardModel? venue;
+  final String? imageUrl;
 
   factory SponsoredItemModel.fromJson(Map<String, dynamic> json) =>
       _$SponsoredItemModelFromJson(json);

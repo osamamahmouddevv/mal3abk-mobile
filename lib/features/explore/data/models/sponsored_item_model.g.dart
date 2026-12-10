@@ -10,9 +10,12 @@ SponsoredItemModel _$SponsoredItemModelFromJson(Map<String, dynamic> json) =>
     SponsoredItemModel(
       label: json['label'] as String,
       title: json['title'] as String,
-      venue: ExploreVenueCardModel.fromJson(
-        json['venue'] as Map<String, dynamic>,
-      ),
+      venue: json['venue'] == null
+          ? null
+          : ExploreVenueCardModel.fromJson(
+              json['venue'] as Map<String, dynamic>,
+            ),
+      imageUrl: json['imageUrl'] as String?,
     );
 
 Map<String, dynamic> _$SponsoredItemModelToJson(SponsoredItemModel instance) =>
@@ -20,6 +23,7 @@ Map<String, dynamic> _$SponsoredItemModelToJson(SponsoredItemModel instance) =>
       'label': instance.label,
       'title': instance.title,
       'venue': instance.venue,
+      'imageUrl': instance.imageUrl,
     };
 
 SponsoredSectionModel _$SponsoredSectionModelFromJson(

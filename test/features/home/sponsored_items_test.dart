@@ -66,7 +66,7 @@ void main() {
       final ad = feed.sponsored!.items.single;
       expect(ad.label, 'sponsored');
       expect(ad.title, 'خصم ٢٠٪ للصبح');
-      expect(ad.venue.name, 'ملعب ولاد البلد');
+      expect(ad.venue!.name, 'ملعب ولاد البلد');
     });
 
     test(
@@ -98,7 +98,7 @@ void main() {
 
       await cubit.load();
 
-      expect(cubit.state.single.venue.venueId, 'v1');
+      expect(cubit.state.single.venue!.venueId, 'v1');
     });
 
     test(
