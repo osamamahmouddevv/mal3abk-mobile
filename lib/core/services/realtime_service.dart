@@ -83,6 +83,7 @@ class ChatMessageUpdate {
     required this.roomId,
     required this.senderUserId,
     this.senderName,
+    this.isMine = false,
     required this.body,
     required this.createdAtUtc,
     this.isGlobal = false,
@@ -110,6 +111,7 @@ class ChatMessageUpdate {
       roomId: roomId,
       senderUserId: senderUserId,
       senderName: payload['senderName'] as String?,
+      isMine: payload['isMine'] as bool? ?? false,
       body: body,
       createdAtUtc: createdAt.toUtc(),
       isGlobal: payload['isGlobal'] as bool? ?? false,
@@ -134,6 +136,7 @@ class ChatMessageUpdate {
   final String roomId;
   final String senderUserId;
   final String? senderName;
+  final bool isMine;
   final String body;
   final DateTime createdAtUtc;
   final bool isGlobal;

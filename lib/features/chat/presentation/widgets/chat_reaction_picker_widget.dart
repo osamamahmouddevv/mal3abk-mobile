@@ -16,6 +16,7 @@ class ChatReactionPickerWidget extends StatelessWidget {
 
     return showGeneralDialog<String>(
       context: anchorContext,
+      useRootNavigator: true,
       barrierDismissible: true,
       barrierLabel: 'اختيار التفاعل',
       barrierColor: Colors.transparent,
@@ -76,7 +77,10 @@ class ChatReactionPickerWidget extends StatelessWidget {
                     Transform.scale(scale: value, child: child),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(24.r),
-                  onTap: () => Navigator.of(context).pop(reactions[index]),
+                  onTap: () => Navigator.of(
+                    context,
+                    rootNavigator: true,
+                  ).pop(reactions[index]),
                   child: Padding(
                     padding: EdgeInsets.all(8.w),
                     child: Text(

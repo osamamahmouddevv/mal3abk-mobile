@@ -200,6 +200,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                       ),
                     ),
                     child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
                       onLongPress: () async {
                         final reaction = await ChatReactionPickerWidget.show(
                           messageContext,
@@ -212,7 +213,9 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                         }
                       },
                       child: Align(
-                        alignment: AlignmentDirectional.centerStart,
+                        alignment: message.isMine
+                            ? AlignmentDirectional.centerEnd
+                            : AlignmentDirectional.centerStart,
                         child: Container(
                           constraints: BoxConstraints(maxWidth: 300.w),
                           margin: EdgeInsets.only(bottom: 10.h),
@@ -221,7 +224,9 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                             vertical: 12.h,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.white,
+                            color: message.isMine
+                                ? AppColors.brandNavy
+                                : AppColors.white,
                             borderRadius: BorderRadiusDirectional.only(
                               topStart: Radius.circular(18.r),
                               topEnd: Radius.circular(18.r),
@@ -242,13 +247,19 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                               Text(
                                 message.senderName ?? 'لاعب',
                                 style: AppTextStyles.font12SemiBold.copyWith(
-                                  color: AppColors.brandNavy,
+                                  color: message.isMine
+                                      ? AppColors.white60
+                                      : AppColors.brandNavy,
                                 ),
                               ),
                               SizedBox(height: 4.h),
                               Text(
                                 message.body,
-                                style: AppTextStyles.font15Regular,
+                                style: AppTextStyles.font15Regular.copyWith(
+                                  color: message.isMine
+                                      ? AppColors.textWhite
+                                      : AppColors.textPrimary,
+                                ),
                               ),
                               Align(
                                 alignment: AlignmentDirectional.centerEnd,
@@ -258,7 +269,9 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                                     context.locale.languageCode,
                                   ),
                                   style: AppTextStyles.font11Regular.copyWith(
-                                    color: AppColors.textSecondary,
+                                    color: message.isMine
+                                        ? AppColors.onNavyMuted
+                                        : AppColors.textSecondary,
                                   ),
                                 ),
                               ),

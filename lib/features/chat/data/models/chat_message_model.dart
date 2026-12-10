@@ -4,6 +4,7 @@ class ChatMessageModel {
     required this.roomId,
     required this.senderUserId,
     this.senderName,
+    this.isMine = false,
     required this.body,
     required this.createdAtUtc,
     required this.isDeleted,
@@ -18,6 +19,7 @@ class ChatMessageModel {
         roomId: json['roomId'] as String,
         senderUserId: json['senderUserId'] as String,
         senderName: json['senderName'] as String?,
+        isMine: json['isMine'] as bool? ?? false,
         body: json['body'] as String,
         createdAtUtc: DateTime.parse(json['createdAtUtc'] as String).toUtc(),
         isDeleted: json['isDeleted'] as bool? ?? false,
@@ -36,6 +38,7 @@ class ChatMessageModel {
   final String roomId;
   final String senderUserId;
   final String? senderName;
+  final bool isMine;
   final String body;
   final DateTime createdAtUtc;
   final bool isDeleted;
@@ -49,6 +52,7 @@ class ChatMessageModel {
         roomId: roomId,
         senderUserId: senderUserId,
         senderName: senderName,
+        isMine: isMine,
         body: body,
         createdAtUtc: createdAtUtc,
         isDeleted: isDeleted,
@@ -62,6 +66,7 @@ class ChatMessageModel {
     'roomId': roomId,
     'senderUserId': senderUserId,
     'senderName': senderName,
+    'isMine': isMine,
     'body': body,
     'createdAtUtc': createdAtUtc.toIso8601String(),
     'isDeleted': isDeleted,
