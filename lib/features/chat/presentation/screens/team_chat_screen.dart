@@ -168,7 +168,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                 padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 18.h),
                 itemCount:
                     state.messages.length + (state.isLoadingMore ? 1 : 0),
-                itemBuilder: (_, index) {
+                itemBuilder: (messageContext, index) {
                   if (state.isLoadingMore && index == 0) {
                     return Padding(
                       padding: EdgeInsets.only(bottom: 10.h),
@@ -200,7 +200,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                     child: GestureDetector(
                       onLongPress: () async {
                         final reaction = await ChatReactionPickerWidget.show(
-                          context,
+                          messageContext,
                         );
                         if (reaction != null && context.mounted) {
                           await context.read<TeamChatCubit>().toggleReaction(

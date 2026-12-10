@@ -8,29 +8,52 @@ class ChatReactionPickerWidget extends StatelessWidget {
 
   static const reactions = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 
-  static Future<String?> show(BuildContext context) =>
-      showGeneralDialog<String>(
-        context: context,
-        barrierDismissible: true,
-        barrierLabel: 'اختيار التفاعل',
-        barrierColor: Colors.transparent,
-        transitionDuration: const Duration(milliseconds: 240),
-        pageBuilder: (_, _, _) => const SafeArea(
-          child: Align(
-            alignment: AlignmentDirectional.center,
-            child: ChatReactionPickerWidget(),
-          ),
-        ),
-        transitionBuilder: (_, animation, _, child) => FadeTransition(
-          opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
-          child: ScaleTransition(
-            scale: Tween<double>(begin: .72, end: 1).animate(
-              CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+  static Future<String?> show(BuildContext anchorContext) {
+    final renderObject = anchorContext.findRenderObject();
+    if (renderObject is! RenderBox) return Future.value();
+    final anchorOffset = renderObject.localToGlobal(Offset.zero);
+    final anchorSize = renderObject.size;
+
+    return showGeneralDialog<String>(
+      context: anchorContext,
+      barrierDismissible: true,
+      barrierLabel: 'اختيار التفاعل',
+      barrierColor: Colors.transparent,
+      transitionDuration: const Duration(milliseconds: 240),
+      pageBuilder: (dialogContext, _, _) {
+        final screenWidth = MediaQuery.sizeOf(dialogContext).width;
+        const pickerWidth = 330.0;
+        final left =
+            (anchorOffset.dx + (anchorSize.width / 2) - (pickerWidth / 2))
+                .clamp(12.0, screenWidth - pickerWidth - 12.0);
+        final topAbove = anchorOffset.dy - 82.0;
+        final top = topAbove < 16.0
+            ? anchorOffset.dy + anchorSize.height + 12.0
+            : topAbove;
+        return Stack(
+          children: [
+            Positioned(
+              left: left,
+              top: top,
+              child: const SizedBox(
+                width: pickerWidth,
+                child: ChatReactionPickerWidget(),
+              ),
             ),
-            child: child,
+          ],
+        );
+      },
+      transitionBuilder: (_, animation, _, child) => FadeTransition(
+        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+        child: ScaleTransition(
+          scale: Tween<double>(begin: .72, end: 1).animate(
+            CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
           ),
+          child: child,
         ),
-      );
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) => SafeArea(
