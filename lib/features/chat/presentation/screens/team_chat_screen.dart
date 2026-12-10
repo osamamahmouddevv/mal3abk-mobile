@@ -56,35 +56,38 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
     final selected = await showModalBottomSheet<Set<String>>(
       context: context,
       showDragHandle: true,
-      builder: (sheetContext) => BlocBuilder<TeamChatCubit, TeamChatState>(
-        builder: (context, state) => ListView(
-          shrinkWrap: true,
-          padding: EdgeInsets.only(bottom: 24.h),
-          children: [
-            SwitchListTile(
-              title: const Text('منشن الفريق كله'),
-              value: _mentionTeam,
-              onChanged: (value) {
-                setState(() => _mentionTeam = value);
-                Navigator.of(sheetContext).pop(<String>{});
-              },
-            ),
-            ...state.members.map(
-              (member) => CheckboxListTile(
-                title: Text(member.playerName ?? 'عضو في الفريق'),
-                value: _mentionedUserIds.contains(member.playerId),
+      builder: (sheetContext) => BlocProvider.value(
+        value: chatCubit,
+        child: BlocBuilder<TeamChatCubit, TeamChatState>(
+          builder: (context, state) => ListView(
+            shrinkWrap: true,
+            padding: EdgeInsets.only(bottom: 24.h),
+            children: [
+              SwitchListTile(
+                title: const Text('منشن الفريق كله'),
+                value: _mentionTeam,
                 onChanged: (value) {
-                  final next = {..._mentionedUserIds};
-                  if (value == true) {
-                    next.add(member.playerId);
-                  } else {
-                    next.remove(member.playerId);
-                  }
-                  Navigator.of(sheetContext).pop(next);
+                  setState(() => _mentionTeam = value);
+                  Navigator.of(sheetContext).pop(<String>{});
                 },
               ),
-            ),
-          ],
+              ...state.members.map(
+                (member) => CheckboxListTile(
+                  title: Text(member.playerName ?? 'عضو في الفريق'),
+                  value: _mentionedUserIds.contains(member.playerId),
+                  onChanged: (value) {
+                    final next = {..._mentionedUserIds};
+                    if (value == true) {
+                      next.add(member.playerId);
+                    } else {
+                      next.remove(member.playerId);
+                    }
+                    Navigator.of(sheetContext).pop(next);
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -9,13 +9,16 @@ class ChatReactionPickerWidget extends StatelessWidget {
   static const reactions = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 
   static Future<String?> show(BuildContext anchorContext) {
+    if (!anchorContext.mounted) return Future.value();
     final renderObject = anchorContext.findRenderObject();
     if (renderObject is! RenderBox) return Future.value();
+    final navigator = Navigator.of(anchorContext, rootNavigator: true);
+    if (!navigator.mounted) return Future.value();
     final anchorOffset = renderObject.localToGlobal(Offset.zero);
     final anchorSize = renderObject.size;
 
     return showGeneralDialog<String>(
-      context: anchorContext,
+      context: navigator.context,
       useRootNavigator: true,
       barrierDismissible: true,
       barrierLabel: 'اختيار التفاعل',
@@ -77,10 +80,7 @@ class ChatReactionPickerWidget extends StatelessWidget {
                     Transform.scale(scale: value, child: child),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(24.r),
-                  onTap: () => Navigator.of(
-                    context,
-                    rootNavigator: true,
-                  ).pop(reactions[index]),
+                  onTap: () => Navigator.of(context).pop(reactions[index]),
                   child: Padding(
                     padding: EdgeInsets.all(8.w),
                     child: Text(
