@@ -240,6 +240,13 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
+                                message.senderName ?? 'لاعب',
+                                style: AppTextStyles.font12SemiBold.copyWith(
+                                  color: AppColors.brandNavy,
+                                ),
+                              ),
+                              SizedBox(height: 4.h),
+                              Text(
                                 message.body,
                                 style: AppTextStyles.font15Regular,
                               ),
