@@ -171,6 +171,7 @@ import '../../features/reference/data/repos/reference_repo_impl.dart';
 import '../../features/reference/domain/repos/reference_repo.dart';
 import '../../features/reference/presentation/cubit/governorates_cubit.dart';
 import '../../features/teams/data/apis/teams_api_service.dart';
+import '../../features/chat/data/apis/chat_api_service.dart';
 import '../../features/teams/data/repos/tactics_repo_impl.dart';
 import '../../features/teams/data/repos/teams_repo_impl.dart';
 import '../../features/teams/domain/repos/tactics_repo.dart';
@@ -191,6 +192,8 @@ import '../../features/teams/presentation/cubit/my_teams_cubit.dart';
 import '../../features/teams/presentation/cubit/team_action_cubit.dart';
 import '../../features/teams/presentation/cubit/team_dashboard_cubit.dart';
 import '../../features/teams/presentation/cubit/team_invite_cubit.dart';
+import '../../features/chat/presentation/cubit/team_chat_cubit.dart';
+import '../../features/chat/presentation/cubit/global_chat_cubit.dart';
 import '../config/env_config.dart';
 import '../device/device_identity_provider.dart';
 import '../local_storage/auth_token_storage.dart';
@@ -274,6 +277,7 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   sl.registerLazySingleton<RealtimeService>(
     () => SignalRRealtimeService(dio: sl<Dio>(), envConfig: sl<EnvConfig>()),
   );
+  sl.registerLazySingleton<ChatApiService>(() => ChatApiService(sl<Dio>()));
 
   // Splash Feature
   sl.registerLazySingleton<SplashRepo>(
@@ -772,6 +776,19 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   );
   sl.registerFactory<TeamActionCubit>(
     () => TeamActionCubit(teamsRepo: sl<TeamsRepo>()),
+  );
+  sl.registerFactory<TeamChatCubit>(
+    () => TeamChatCubit(
+      api: sl<ChatApiService>(),
+      realtime: sl<RealtimeService>(),
+      teamsApi: sl<TeamsApiService>(),
+    ),
+  );
+  sl.registerFactory<GlobalChatCubit>(
+    () => GlobalChatCubit(
+      api: sl<ChatApiService>(),
+      realtime: sl<RealtimeService>(),
+    ),
   );
   _registerVenueDashboard();
 }

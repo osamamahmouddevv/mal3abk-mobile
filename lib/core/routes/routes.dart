@@ -29,6 +29,9 @@ class AppRoutes {
 
   static const String myTeams = '/my-teams';
   static const String teamProfile = '/team-profile';
+  static const String teamChat = '/team-chat';
+  static const String globalChat = '/global-chat';
+  static const String chatSettings = '/chat-settings';
   static const String createTeam = '/create-team';
   static const String invitePlayers = '/invite-players';
   static const String joinTeamByCode = '/join-team-by-code';

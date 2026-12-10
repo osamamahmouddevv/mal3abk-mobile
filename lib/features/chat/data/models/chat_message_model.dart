@@ -1,0 +1,61 @@
+class ChatMessageModel {
+  const ChatMessageModel({
+    required this.id,
+    required this.roomId,
+    required this.senderUserId,
+    required this.body,
+    required this.createdAtUtc,
+    required this.isDeleted,
+    this.replyToMessageId,
+    this.mentions = const [],
+  });
+
+  factory ChatMessageModel.fromJson(Map<String, dynamic> json) =>
+      ChatMessageModel(
+        id: json['id'] as String,
+        roomId: json['roomId'] as String,
+        senderUserId: json['senderUserId'] as String,
+        body: json['body'] as String,
+        createdAtUtc: DateTime.parse(json['createdAtUtc'] as String).toUtc(),
+        isDeleted: json['isDeleted'] as bool? ?? false,
+        replyToMessageId: json['replyToMessageId'] as String?,
+        mentions: (json['mentions'] as List<dynamic>? ?? const [])
+            .whereType<Map<String, dynamic>>()
+            .map((item) => ChatMentionModel.fromJson(item))
+            .toList(),
+      );
+
+  final String id;
+  final String roomId;
+  final String senderUserId;
+  final String body;
+  final DateTime createdAtUtc;
+  final bool isDeleted;
+  final String? replyToMessageId;
+  final List<ChatMentionModel> mentions;
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'roomId': roomId,
+    'senderUserId': senderUserId,
+    'body': body,
+    'createdAtUtc': createdAtUtc.toIso8601String(),
+    'isDeleted': isDeleted,
+    'replyToMessageId': replyToMessageId,
+    'mentions': mentions.map((mention) => mention.toJson()).toList(),
+  };
+}
+
+class ChatMentionModel {
+  const ChatMentionModel({required this.targetId, required this.type});
+
+  factory ChatMentionModel.fromJson(Map<String, dynamic> json) => ChatMentionModel(
+    targetId: json['targetId'] as String,
+    type: json['type'] as String,
+  );
+
+  final String targetId;
+  final String type;
+
+  Map<String, dynamic> toJson() => {'targetId': targetId, 'type': type};
+}

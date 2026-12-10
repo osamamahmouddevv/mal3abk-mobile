@@ -107,6 +107,11 @@ import '../../features/teams/presentation/screens/manage_members_screen.dart';
 import '../../features/teams/presentation/screens/my_teams_screen.dart';
 import '../../features/teams/presentation/screens/rankings_screen.dart';
 import '../../features/teams/presentation/screens/team_profile_screen.dart';
+import '../../features/chat/presentation/screens/team_chat_screen.dart';
+import '../../features/chat/presentation/screens/global_chat_screen.dart';
+import '../../features/chat/presentation/screens/chat_settings_screen.dart';
+import '../../features/chat/presentation/cubit/team_chat_cubit.dart';
+import '../../features/chat/presentation/cubit/global_chat_cubit.dart';
 import '../../features/venue_auth/presentation/cubit/owner_forgot_password_cubit.dart';
 import '../../features/venue_auth/presentation/cubit/owner_login_cubit.dart';
 import '../../features/venue_auth/presentation/cubit/owner_register_cubit.dart';
@@ -499,6 +504,46 @@ class AppRouter {
               ),
             ],
             child: TeamProfileScreen(teamId: teamId),
+          ),
+        );
+
+      case AppRoutes.teamChat:
+        final teamId = settings.arguments;
+        if (teamId is! String) return _errorRoute('Missing team id');
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<TeamChatCubit>(
+            create: (_) => sl<TeamChatCubit>()..load(teamId),
+            child: TeamChatScreen(teamId: teamId),
+          ),
+        );
+
+      case AppRoutes.globalChat:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<GlobalChatCubit>(
+            create: (_) => sl<GlobalChatCubit>()..load(),
+            child: const GlobalChatScreen(),
+          ),
+        );
+
+      case AppRoutes.chatSettings:
+        final args = settings.arguments;
+        if (args is! ChatSettingsArgs) return _errorRoute('Missing chat settings');
+        if (args.isGlobal) {
+          return MaterialPageRoute(
+            settings: settings,
+            builder: (_) => BlocProvider<GlobalChatCubit>(
+              create: (_) => sl<GlobalChatCubit>()..load(),
+              child: ChatSettingsScreen(args: args),
+            ),
+          );
+        }
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<TeamChatCubit>(
+            create: (_) => sl<TeamChatCubit>()..load(args.teamId!),
+            child: ChatSettingsScreen(args: args),
           ),
         );
 

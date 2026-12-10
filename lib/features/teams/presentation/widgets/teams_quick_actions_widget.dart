@@ -15,37 +15,53 @@ class TeamsQuickActionsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 8.h),
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: FadeSlideInWidget(
-                child: TeamsActionCardWidget(
-                  filled: true,
-                  icon: Icons.add_rounded,
-                  title: 'teams.list.new_team'.tr(context: context),
-                  hint: 'teams.list.new_team_hint'.tr(context: context),
-                  onTap: () =>
-                      Navigator.of(context).pushNamed(AppRoutes.createTeam),
+      child: Column(
+        children: [
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: FadeSlideInWidget(
+                    child: TeamsActionCardWidget(
+                      filled: true,
+                      icon: Icons.add_rounded,
+                      title: 'teams.list.new_team'.tr(context: context),
+                      hint: 'teams.list.new_team_hint'.tr(context: context),
+                      onTap: () =>
+                          Navigator.of(context).pushNamed(AppRoutes.createTeam),
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            vSpace(10),
-            Expanded(
-              child: FadeSlideInWidget(
-                index: 1,
-                child: TeamsActionCardWidget(
-                  icon: Icons.vpn_key_outlined,
-                  title: 'teams.list.join_code'.tr(context: context),
-                  hint: 'teams.list.join_code_hint'.tr(context: context),
-                  onTap: () =>
-                      Navigator.of(context).pushNamed(AppRoutes.joinTeamByCode),
+                vSpace(10),
+                Expanded(
+                  child: FadeSlideInWidget(
+                    index: 1,
+                    child: TeamsActionCardWidget(
+                      icon: Icons.vpn_key_outlined,
+                      title: 'teams.list.join_code'.tr(context: context),
+                      hint: 'teams.list.join_code_hint'.tr(context: context),
+                      onTap: () => Navigator.of(
+                        context,
+                      ).pushNamed(AppRoutes.joinTeamByCode),
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
-          ],
-        ),
+          ),
+          SizedBox(height: 10.h),
+          FadeSlideInWidget(
+            index: 2,
+            child: TeamsActionCardWidget(
+              icon: Icons.forum_outlined,
+              title: 'teams.list.global_chat'.tr(context: context),
+              hint: 'teams.list.global_chat_hint'.tr(context: context),
+              onTap: () =>
+                  Navigator.of(context).pushNamed(AppRoutes.globalChat),
+            ),
+          ),
+        ],
       ),
     );
   }

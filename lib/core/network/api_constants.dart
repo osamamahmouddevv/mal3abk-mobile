@@ -197,6 +197,12 @@ class ApiConstants {
       '/api/v1/teams/{id}/transfer-captaincy';
   static const String leaderboard = '/api/v1/teams/leaderboard';
   static const String teamChallenges = '/api/v1/teams/{id}/challenges';
+  static const String globalChatMessages = '/api/v1/chat/global/messages';
+  static const String globalChatMute = '/api/v1/chat/global/mute';
+  static const String teamChatMessages = '/api/v1/teams/{id}/chat/messages';
+  static const String teamChatMute = '/api/v1/teams/{id}/chat/mute';
+  static const String reportChatMessage =
+      '/api/v1/chat/messages/{messageId}/reports';
 
   static const String me = '/api/v1/me';
   static const String favorites = '/api/v1/me/favorites';

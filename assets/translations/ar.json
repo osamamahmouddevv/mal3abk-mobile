@@ -785,6 +785,8 @@
       "search_hint": "دوّر باسم الفريق",
       "new_team_hint": "كوّن فريقك وادعي صحابك",
       "join_code_hint": "معاك كود من الكابتن؟ ادخل بيه"
+      ,"global_chat": "الشات العام"
+      ,"global_chat_hint": "اتكلم مع لاعيبة من كل مصر باحترام"
     },
     "profile": {
       "goals_for": "أهداف لينا",
@@ -2335,5 +2337,8 @@
       "devices_title": "الأجهزة المسجّل منها",
       "devices_open": "عرض الأجهزة والخروج منها"
     }
+  },
+  "chat": {
+    "composer_placeholder": "اكتب رسالة ..."
   }
 }

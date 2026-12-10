@@ -776,6 +776,8 @@
       "search_hint": "Search by team name",
       "new_team_hint": "Build your squad and invite friends",
       "join_code_hint": "Got a code from a captain? Use it here"
+      ,"global_chat": "Global chat"
+      ,"global_chat_hint": "Talk to players across Egypt respectfully"
     },
     "profile": {
       "goals_for": "Goals for",
@@ -2326,5 +2328,8 @@
       "devices_title": "Signed-in devices",
       "devices_open": "See devices and sign them out"
     }
+  },
+  "chat": {
+    "composer_placeholder": "Write a message ..."
   }
 }
