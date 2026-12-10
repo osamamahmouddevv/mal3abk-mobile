@@ -206,8 +206,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                       behavior: HitTestBehavior.opaque,
                       onLongPress: () async {
                         final reaction = await ChatReactionPickerWidget.show(
-                          messageContext,
-                          navigatorContext: context,
+                          context,
                         );
                         if (reaction != null && context.mounted) {
                           await context.read<TeamChatCubit>().toggleReaction(

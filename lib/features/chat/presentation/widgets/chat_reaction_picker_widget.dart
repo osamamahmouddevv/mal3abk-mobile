@@ -2,99 +2,66 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_text_styles.dart';
 
 class ChatReactionPickerWidget extends StatelessWidget {
   const ChatReactionPickerWidget({super.key});
 
   static const reactions = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 
-  static Future<String?> show(
-    BuildContext anchorContext, {
-    required BuildContext navigatorContext,
-  }) {
-    if (!anchorContext.mounted || !navigatorContext.mounted) {
-      return Future.value();
-    }
-    final renderObject = anchorContext.findRenderObject();
-    if (renderObject is! RenderBox) return Future.value();
-    final navigator = Navigator.of(navigatorContext);
+  static Future<String?> show(BuildContext context) {
+    if (!context.mounted) return Future.value();
+    final navigator = Navigator.of(context);
     if (!navigator.mounted) return Future.value();
-    final anchorOffset = renderObject.localToGlobal(Offset.zero);
-    final anchorSize = renderObject.size;
 
-    return showGeneralDialog<String>(
+    return showModalBottomSheet<String>(
       context: navigator.context,
+      showDragHandle: true,
       useRootNavigator: false,
-      barrierDismissible: true,
-      barrierLabel: 'اختيار التفاعل',
-      barrierColor: Colors.transparent,
-      transitionDuration: const Duration(milliseconds: 240),
-      pageBuilder: (dialogContext, _, _) {
-        final screenWidth = MediaQuery.sizeOf(dialogContext).width;
-        const pickerWidth = 330.0;
-        final left =
-            (anchorOffset.dx + (anchorSize.width / 2) - (pickerWidth / 2))
-                .clamp(12.0, screenWidth - pickerWidth - 12.0);
-        final topAbove = anchorOffset.dy - 82.0;
-        final top = topAbove < 16.0
-            ? anchorOffset.dy + anchorSize.height + 12.0
-            : topAbove;
-        return Stack(
-          children: [
-            Positioned(
-              left: left,
-              top: top,
-              child: const SizedBox(
-                width: pickerWidth,
-                child: ChatReactionPickerWidget(),
-              ),
-            ),
-          ],
-        );
-      },
-      transitionBuilder: (_, animation, _, child) => FadeTransition(
-        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
-        child: ScaleTransition(
-          scale: Tween<double>(begin: .72, end: 1).animate(
-            CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
-          ),
-          child: child,
-        ),
-      ),
+      backgroundColor: Colors.transparent,
+      builder: (_) => const ChatReactionPickerWidget(),
     );
   }
 
   @override
   Widget build(BuildContext context) => SafeArea(
     child: Material(
-      color: Colors.white,
-      elevation: 18,
-      shadowColor: AppColors.brandNavy.withValues(alpha: .25),
-      borderRadius: BorderRadius.circular(28.r),
+      color: AppColors.white,
+      borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h),
-        child: Row(
+        padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 18.h),
+        child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (var index = 0; index < reactions.length; index++)
-              TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: 1),
-                duration: Duration(milliseconds: 180 + index * 45),
-                curve: Curves.easeOutBack,
-                builder: (_, value, child) =>
-                    Transform.scale(scale: value, child: child),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(24.r),
-                  onTap: () => Navigator.of(context).pop(reactions[index]),
-                  child: Padding(
-                    padding: EdgeInsets.all(8.w),
-                    child: Text(
-                      reactions[index],
-                      style: TextStyle(fontSize: 25.sp),
+            Text('اختار تفاعل', style: AppTextStyles.font16SemiBold),
+            SizedBox(height: 14.h),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 12.w,
+              runSpacing: 10.h,
+              children: [
+                for (final reaction in reactions)
+                  InkWell(
+                    borderRadius: BorderRadius.circular(22.r),
+                    onTap: () => Navigator.of(context).pop(reaction),
+                    child: Ink(
+                      width: 56.w,
+                      height: 56.w,
+                      decoration: BoxDecoration(
+                        color: AppColors.pageBackground,
+                        borderRadius: BorderRadius.circular(22.r),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Center(
+                        child: Text(
+                          reaction,
+                          style: TextStyle(fontSize: 28.sp),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
+              ],
+            ),
           ],
         ),
       ),
