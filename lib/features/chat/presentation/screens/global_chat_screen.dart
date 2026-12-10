@@ -29,16 +29,18 @@ class GlobalChatScreen extends StatefulWidget {
 class _GlobalChatScreenState extends State<GlobalChatScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
+  late final GlobalChatCubit _chatCubit;
   Timer? _typingTimer;
   bool _loadingOlderRequest = false;
 
   @override
   void initState() {
     super.initState();
+    _chatCubit = context.read<GlobalChatCubit>();
     _scrollController.addListener(() {
       if (_scrollController.position.pixels <= 80 && !_loadingOlderRequest) {
         _loadingOlderRequest = true;
-        context.read<GlobalChatCubit>().loadOlder().whenComplete(() {
+        _chatCubit.loadOlder().whenComplete(() {
           _loadingOlderRequest = false;
         });
       }
@@ -48,7 +50,7 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
   @override
   void dispose() {
     _typingTimer?.cancel();
-    context.read<GlobalChatCubit>().setTyping(false);
+    _chatCubit.setTyping(false);
     _scrollController.dispose();
     _controller.dispose();
     super.dispose();

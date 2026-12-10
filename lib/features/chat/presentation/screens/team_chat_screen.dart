@@ -30,6 +30,7 @@ class TeamChatScreen extends StatefulWidget {
 class _TeamChatScreenState extends State<TeamChatScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
+  late final TeamChatCubit _chatCubit;
   final _mentionedUserIds = <String>{};
   bool _mentionTeam = false;
   Timer? _typingTimer;
@@ -38,10 +39,11 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
   @override
   void initState() {
     super.initState();
+    _chatCubit = context.read<TeamChatCubit>();
     _scrollController.addListener(() {
       if (_scrollController.position.pixels <= 80 && !_loadingOlderRequest) {
         _loadingOlderRequest = true;
-        context.read<TeamChatCubit>().loadOlder().whenComplete(() {
+        _chatCubit.loadOlder().whenComplete(() {
           _loadingOlderRequest = false;
         });
       }
@@ -116,7 +118,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
   @override
   void dispose() {
     _typingTimer?.cancel();
-    context.read<TeamChatCubit>().setTyping(false);
+    _chatCubit.setTyping(false);
     _scrollController.dispose();
     _controller.dispose();
     super.dispose();
