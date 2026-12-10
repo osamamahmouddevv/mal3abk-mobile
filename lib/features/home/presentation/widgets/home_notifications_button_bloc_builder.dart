@@ -12,7 +12,7 @@ class HomeNotificationsButtonBlocBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<UnreadNotificationsCubit, int>(
       builder: (context, unread) => HomeNotificationsButtonWidget(
-        hasUnread: unread > 0,
+        unreadCount: unread,
         onTap: () async {
           final cubit = context.read<UnreadNotificationsCubit>();
           await Navigator.of(context).pushNamed(AppRoutes.notifications);

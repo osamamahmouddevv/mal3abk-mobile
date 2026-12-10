@@ -26,6 +26,7 @@ import 'venue_policies_tab_widget.dart';
 import 'venue_price_footer_widget.dart';
 import 'venue_profile_skeleton_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import '../../../reviews/presentation/screens/venue_reviews_screen.dart';
 
 class VenueProfileBlocBuilder extends StatelessWidget {
   const VenueProfileBlocBuilder({
@@ -114,6 +115,13 @@ class VenueProfileBlocBuilder extends StatelessWidget {
                               venue.area,
                             ].where((p) => p.isNotEmpty).join('، '),
                           ),
+                          if (venue.ratingAverage != null)
+                            Padding(
+                              padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 10.h),
+                              child: Text(
+                                '★ ${venue.ratingAverage!.toStringAsFixed(1)}  (${venue.ratingCount})',
+                              ),
+                            ),
                           if (venue.offer case final offer?)
                             Padding(
                               padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 12.h),
@@ -129,6 +137,7 @@ class VenueProfileBlocBuilder extends StatelessWidget {
                                 context: context,
                               ),
                               'explore.venue.tab_policies'.tr(context: context),
+                              'التقييمات',
                             ],
                             selectedIndex: selectedTab,
                             onTabSelected: onTabSelected,
@@ -144,6 +153,7 @@ class VenueProfileBlocBuilder extends StatelessWidget {
                                 2 => VenuePoliciesTabWidget(
                                   policy: venue.depositPolicy,
                                 ),
+                                3 => VenueReviewsScreen(venueId: venueId),
                                 _ => VenuePitchesTabWidget(
                                   pitches: pitches,
                                   onPitchTap: book,

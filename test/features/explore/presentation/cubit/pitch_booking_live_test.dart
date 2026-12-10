@@ -50,6 +50,28 @@ class _FakeRealtime implements RealtimeService {
   Future<void> connect() async {}
   @override
   Future<void> disconnect() async {}
+  @override
+  Stream<ChatMessageUpdate> get chatMessageUpdates => const Stream.empty();
+  @override
+  Stream<ChatMessageDeletedUpdate> get chatMessageDeletedUpdates =>
+      const Stream.empty();
+  @override
+  Stream<ChatUserBannedUpdate> get chatUserBannedUpdates =>
+      const Stream.empty();
+  @override
+  Stream<ChatReactionUpdate> get chatReactionUpdates => const Stream.empty();
+  @override
+  Stream<ChatTypingUpdate> get chatTypingUpdates => const Stream.empty();
+  @override
+  Future<void> joinGlobalChat() async {}
+  @override
+  Future<void> joinTeamChat(String teamId) async {}
+  @override
+  Future<void> leaveTeamChat(String roomId) async {}
+  @override
+  Future<void> sendGlobalTyping(bool isTyping) async {}
+  @override
+  Future<void> sendTeamTyping(String teamId, bool isTyping) async {}
 }
 
 const _venue = 'venue-1';

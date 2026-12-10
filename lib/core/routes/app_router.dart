@@ -24,6 +24,9 @@ import '../../features/explore/presentation/screens/filters_and_sort_screen.dart
 import '../../features/explore/presentation/screens/photo_gallery_screen.dart';
 import '../../features/explore/presentation/screens/pitch_and_time_screen.dart';
 import '../../features/explore/presentation/screens/venue_profile_screen.dart';
+import '../../features/reviews/data/repos/reviews_repo.dart';
+import '../../features/reviews/presentation/cubit/reviews_cubit.dart';
+import '../../features/reviews/presentation/screens/submit_venue_review_screen.dart';
 import '../../features/home/presentation/cubit/home_feed_cubit.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/main_shell/presentation/screens/main_shell_screen.dart';
@@ -104,6 +107,12 @@ import '../../features/teams/presentation/screens/manage_members_screen.dart';
 import '../../features/teams/presentation/screens/my_teams_screen.dart';
 import '../../features/teams/presentation/screens/rankings_screen.dart';
 import '../../features/teams/presentation/screens/team_profile_screen.dart';
+import '../../features/chat/presentation/screens/team_chat_screen.dart';
+import '../../features/chat/presentation/screens/global_chat_screen.dart';
+import '../../features/chat/presentation/screens/chat_settings_screen.dart';
+import '../../features/chat/presentation/cubit/team_chat_cubit.dart';
+import '../../features/chat/presentation/cubit/global_chat_cubit.dart';
+import '../../features/chat/presentation/cubit/chat_unread_cubit.dart';
 import '../../features/venue_auth/presentation/cubit/owner_forgot_password_cubit.dart';
 import '../../features/venue_auth/presentation/cubit/owner_login_cubit.dart';
 import '../../features/venue_auth/presentation/cubit/owner_register_cubit.dart';
@@ -261,6 +270,9 @@ class AppRouter {
               BlocProvider<UnreadNotificationsCubit>(
                 create: (_) => sl<UnreadNotificationsCubit>()..refresh(),
               ),
+              BlocProvider<ChatUnreadCubit>(
+                create: (_) => sl<ChatUnreadCubit>()..load(),
+              ),
               BlocProvider<MyBookingsCubit>(
                 create: (_) =>
                     sl<MyBookingsCubit>()..load(MyBookingsTab.upcoming),
@@ -331,8 +343,27 @@ class AppRouter {
               BlocProvider<FavoriteToggleCubit>(
                 create: (_) => sl<FavoriteToggleCubit>(),
               ),
+              BlocProvider<VenueReviewsCubit>(
+                create: (_) => sl<VenueReviewsCubit>()..load(venueId),
+              ),
             ],
             child: VenueProfileScreen(venueId: venueId),
+          ),
+        );
+
+      case AppRoutes.submitVenueReview:
+        final args = settings.arguments;
+        if (args is! Map<String, String>) {
+          return _errorRoute('Missing review details');
+        }
+        return MaterialPageRoute(
+          builder: (_) => RepositoryProvider.value(
+            value: sl<ReviewsRepo>(),
+            child: SubmitVenueReviewScreen(
+              venueId: args['venueId']!,
+              bookingId: args['bookingId']!,
+              venueName: args['venueName']!,
+            ),
           ),
         );
 
@@ -477,6 +508,47 @@ class AppRouter {
               ),
             ],
             child: TeamProfileScreen(teamId: teamId),
+          ),
+        );
+
+      case AppRoutes.teamChat:
+        final teamId = settings.arguments;
+        if (teamId is! String) return _errorRoute('Missing team id');
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<TeamChatCubit>(
+            create: (_) => sl<TeamChatCubit>()..load(teamId),
+            child: TeamChatScreen(teamId: teamId),
+          ),
+        );
+
+      case AppRoutes.globalChat:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<GlobalChatCubit>(
+            create: (_) => sl<GlobalChatCubit>()..load(),
+            child: const GlobalChatScreen(),
+          ),
+        );
+
+      case AppRoutes.chatSettings:
+        final args = settings.arguments;
+        if (args is! ChatSettingsArgs)
+          return _errorRoute('Missing chat settings');
+        if (args.isGlobal) {
+          return MaterialPageRoute(
+            settings: settings,
+            builder: (_) => BlocProvider<GlobalChatCubit>(
+              create: (_) => sl<GlobalChatCubit>()..load(),
+              child: ChatSettingsScreen(args: args),
+            ),
+          );
+        }
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<TeamChatCubit>(
+            create: (_) => sl<TeamChatCubit>()..load(args.teamId!),
+            child: ChatSettingsScreen(args: args),
           ),
         );
 

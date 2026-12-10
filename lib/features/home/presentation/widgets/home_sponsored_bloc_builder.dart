@@ -24,7 +24,10 @@ class HomeSponsoredBlocBuilder extends StatelessWidget {
       builder: (context, state) {
         final items = switch (state) {
           HomeFeedSuccess(located: LocatedHomeFeedModel(:final feed)) =>
-            feed.sponsored?.items ?? const <SponsoredItemModel>[],
+            feed.sponsored?.items
+                    .where((item) => item.venue != null)
+                    .toList() ??
+                const <SponsoredItemModel>[],
           _ => const <SponsoredItemModel>[],
         };
         if (items.isEmpty) return const SizedBox.shrink();
@@ -77,6 +80,7 @@ class SponsoredVenuesStripWidget extends StatelessWidget {
             itemBuilder: (context, index) {
               final item = items[index];
               final venue = item.venue;
+              if (venue == null) return const SizedBox.shrink();
               final price =
                   venue.offer?.fromHourlyPriceAfter ?? venue.fromHourlyPrice;
               return Align(

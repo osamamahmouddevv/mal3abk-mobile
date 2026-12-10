@@ -23,6 +23,7 @@ import '../../../explore/domain/use_cases/explore_venues_use_case.dart';
 import '../../data/models/external_venue_suggestion_model.dart';
 import '../../domain/challenge_venue_choice.dart';
 import '../../domain/repos/matches_repo.dart';
+import '../widgets/pitch_picker_skeleton_widget.dart';
 import 'external_venue_form_screen.dart';
 
 /// Picks where a challenge is played: a pitch on Mal3abk near the player, one
@@ -177,7 +178,7 @@ class PitchPickerScreen extends HookWidget {
             ),
             hSpace(16),
             if (loading)
-              const Center(child: CircularProgressIndicator())
+              const PitchPickerSkeletonWidget()
             else ...[
               Text(t('on_mal3abk'), style: AppTextStyles.font15Bold),
               hSpace(8),

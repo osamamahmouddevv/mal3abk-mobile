@@ -48,6 +48,8 @@ VenueDetailsModel _$VenueDetailsModelFromJson(
   offer: json['offer'] == null
       ? null
       : VenueOfferModel.fromJson(json['offer'] as Map<String, dynamic>),
+  ratingAverage: (json['ratingAverage'] as num?)?.toDouble(),
+  ratingCount: (json['ratingCount'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$VenueDetailsModelToJson(VenueDetailsModel instance) =>
@@ -71,4 +73,6 @@ Map<String, dynamic> _$VenueDetailsModelToJson(VenueDetailsModel instance) =>
       'pitchTypes': instance.pitchTypes,
       'favoritesCount': instance.favoritesCount,
       'offer': instance.offer,
+      'ratingAverage': instance.ratingAverage,
+      'ratingCount': instance.ratingCount,
     };

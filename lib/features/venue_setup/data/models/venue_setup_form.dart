@@ -1,3 +1,5 @@
+import '../../../../core/location/map_link.dart';
+
 /// Step 1 of the venue setup: the place itself.
 class VenueSetupForm {
   const VenueSetupForm({
@@ -59,30 +61,7 @@ class VenueSetupForm {
 
   /// Pulls coordinates out of a pasted "30.04, 31.23" or a Google, Apple or
   /// OpenStreetMap link. Short links carry no coordinates and give null.
-  static (double, double)? parseCoordinates(String text) {
-    const n = r'(-?\d{1,3}(?:\.\d+)?)';
-    final patterns = [
-      RegExp('!3d$n!4d$n'),
-      RegExp('@$n,$n'),
-      RegExp('[?&](?:q|query|ll|destination|center)=$n,\\s*$n'),
-      RegExp('mlat=$n&mlon=$n'),
-      RegExp('^$n\\s*[,،\\s]\\s*$n\$'),
-    ];
-    var decoded = text.trim();
-    try {
-      decoded = Uri.decodeComponent(decoded);
-    } catch (_) {}
-    for (final p in patterns) {
-      final m = p.firstMatch(decoded);
-      if (m == null) continue;
-      final lat = double.tryParse(m.group(1)!);
-      final lng = double.tryParse(m.group(2)!);
-      if (lat != null && lng != null && lat.abs() <= 90 && lng.abs() <= 180) {
-        return (lat, lng);
-      }
-    }
-    return null;
-  }
+  static (double, double)? parseCoordinates(String text) => MapLink.parse(text);
 }
 
 /// One weekday's opening hours in the setup ("16:00" to "02:00").

@@ -72,6 +72,20 @@ void main() {
       expect(failure.message, 'errors.server');
     });
 
+    test('maps maintenance ProblemDetails to the maintenance state', () {
+      final failure = ApiFailureMapper.map(
+        badResponse(503, {
+          'title': 'Platform.Maintenance',
+          'detail': 'نعمل على تحسين الخدمة وهنرجع قريب.',
+          'status': 503,
+        }),
+      );
+
+      expect(failure.message, 'maintenance.title');
+      expect(failure.code, 'Platform.Maintenance');
+      expect(failure.statusCode, 503);
+    });
+
     test('maps a timeout to the timeout key', () {
       final failure = ApiFailureMapper.map(
         DioException.connectionTimeout(

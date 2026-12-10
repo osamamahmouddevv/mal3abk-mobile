@@ -153,6 +153,9 @@ class ApiConstants {
   static const String venueDetails = '/api/v1/venues/{id}';
   static const String venuePitches = '/api/v1/venues/{id}/pitches';
   static const String venueAvailability = '/api/v1/venues/{id}/availability';
+  static const String reviewPrompts = '/api/v1/me/review-prompts';
+  static const String venueReviews = '/api/v1/venues/{venueId}/reviews';
+  static const String submitAppFeedback = '/api/v1/me/app-feedback';
 
   /// Bookings
   static const String bookingQuote = '/api/v1/bookings/quote';
@@ -194,6 +197,16 @@ class ApiConstants {
       '/api/v1/teams/{id}/transfer-captaincy';
   static const String leaderboard = '/api/v1/teams/leaderboard';
   static const String teamChallenges = '/api/v1/teams/{id}/challenges';
+  static const String globalChatMessages = '/api/v1/chat/global/messages';
+  static const String globalChatMute = '/api/v1/chat/global/mute';
+  static const String globalChatRead = '/api/v1/chat/global/read';
+  static const String chatUnreadSummary = '/api/v1/chat/unread-summary';
+  static const String teamChatMessages = '/api/v1/teams/{id}/chat/messages';
+  static const String teamChatMute = '/api/v1/teams/{id}/chat/mute';
+  static const String teamChatRead = '/api/v1/teams/{id}/chat/read';
+  static const String chatMessageReaction = '/api/v1/chat/messages/{messageId}/reaction';
+  static const String reportChatMessage =
+      '/api/v1/chat/messages/{messageId}/reports';
 
   static const String me = '/api/v1/me';
   static const String favorites = '/api/v1/me/favorites';

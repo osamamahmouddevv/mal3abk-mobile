@@ -57,6 +57,10 @@
     "showing_saved": "No internet. Last updated: {}. Times may have changed.",
     "no_connection": "No internet. We'll carry on once you're back online."
   },
+  "maintenance": {
+    "title": "The app is under maintenance",
+    "description": "We're improving the service right now. We'll be back soon. Please try again later."
+  },
   "errors": {
     "network": "Unable to connect to the server. Please check your internet connection.",
     "timeout": "Request timed out. Please try again.",
@@ -772,6 +776,8 @@
       "search_hint": "Search by team name",
       "new_team_hint": "Build your squad and invite friends",
       "join_code_hint": "Got a code from a captain? Use it here"
+      ,"global_chat": "Global chat"
+      ,"global_chat_hint": "Talk to players across Egypt respectfully"
     },
     "profile": {
       "goals_for": "Goals for",
@@ -796,7 +802,9 @@
       "tactics": "Line-up board",
       "unranked": "Not ranked yet — needs confirmed matches",
       "upcoming": "Upcoming matches",
-      "vs": "vs {}"
+      "vs": "vs {}",
+      "pitch_booked": "Pitch booked",
+      "pitch_needs_booking": "Needs booking"
     },
     "positions": {
       "gk": "GK",
@@ -926,7 +934,9 @@
     "challenges": {
       "title": "Open challenges ({})",
       "your_turn": "Your turn",
-      "waiting": "Waiting for them"
+      "waiting": "Waiting for them",
+      "new_time_your_turn": "New time — your turn",
+      "new_time_waiting": "You proposed a new time"
     }
   },
   "matches": {
@@ -977,7 +987,7 @@
         "expired": "Expired"
       },
       "responses": {
-        "accept": "Challenge accepted — match scheduled",
+        "accept": "Time confirmed ✓ — next: book the pitch",
         "decline": "Challenge declined",
         "counterPropose": "Your suggestion was sent"
       }
@@ -1037,13 +1047,13 @@
       "name_hint": "e.g. Helwan Youth Centre pitch",
       "phone": "Pitch phone number",
       "location": "Pitch location",
-      "pin_hint": "Move the map until the pin is on the pitch, or tap My location.",
+      "pin_hint": "Search for the place or paste the link, or move the map until the pin is on the pitch.",
       "pin_set": "Got it, location set.",
       "my_location": "My location",
       "locate_failed": "Couldn't find your location. Move the map yourself.",
       "use_this_pitch": "Use this pitch",
       "name_required": "Enter the pitch name (at least 2 characters).",
-      "phone_required": "Enter a valid pitch phone number.",
+      "phone_required": "Enter a valid Egyptian number for the pitch: a mobile (010/011/012/015) or a landline.",
       "pin_required": "Set the pitch location on the map.",
       "call": "Call pitch",
       "directions": "Map",
@@ -1057,7 +1067,36 @@
       "confirm_booked_title": "Booked the pitch?",
       "confirm_booked_desc": "Make sure you called the pitch and the slot is booked. The other captain will be notified.",
       "confirm_reopen_title": "Booking cancelled?",
-      "confirm_reopen_desc": "The match goes back to needing a booking and the other captain will be notified."
+      "confirm_reopen_desc": "The match goes back to needing a booking and the other captain will be notified.",
+      "search_place_hint": "Search for the place or paste a location link from WhatsApp",
+      "paste_link": "Paste link",
+      "search_ok": "Found it — adjust the pin if needed.",
+      "search_none": "Couldn't find that place. Try another name or move the map yourself.",
+      "link_ok": "Got it, location set from the link.",
+      "link_bad": "That link has no location. Share a Google Maps location or move the map yourself.",
+      "clipboard_empty": "Nothing copied. Copy the link from WhatsApp first."
+    },
+    "progress": {
+      "title": "Where's this match at?",
+      "steps": {
+        "sent": "Challenge sent",
+        "agreed": "Both teams agreed on the time",
+        "pitch": "Pitch booked",
+        "result": "Result"
+      },
+      "note_your_turn": "Your turn: accept or propose another time",
+      "note_countered_your_turn": "The other team proposed a new time — your turn to reply",
+      "note_waiting": "Waiting for {} to reply",
+      "note_declined": "The challenge was declined",
+      "note_cancelled": "The challenge was cancelled",
+      "note_expired": "The time passed without a reply",
+      "note_follow_in_match": "Open the match: someone calls the pitch, books it and taps \"Booked\"",
+      "note_book_pitch": "Call the pitch to book, then tap \"Booked\" below",
+      "note_pitch_pending": "Waiting for someone from either team to book the pitch",
+      "note_enter_result": "The match has started — the captain enters the result when it ends",
+      "note_verifying": "The result is waiting for the other team to confirm",
+      "note_disputed": "The result is disputed and under admin review",
+      "note_match_cancelled": "The match was cancelled"
     }
   },
   "profile": {
@@ -2289,5 +2328,8 @@
       "devices_title": "Signed-in devices",
       "devices_open": "See devices and sign them out"
     }
+  },
+  "chat": {
+    "composer_placeholder": "Write a message ..."
   }
 }

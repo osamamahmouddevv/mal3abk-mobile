@@ -15,12 +15,13 @@ import '../cubit/recently_viewed_cubit.dart';
 import '../widgets/home_hero_search_card_widget.dart';
 import '../widgets/home_location_header_widget.dart';
 import '../widgets/home_nearby_pitches_bloc_builder.dart';
+import '../widgets/home_ads_banner_bloc_builder.dart';
 import '../widgets/home_recently_viewed_bloc_builder.dart';
-import '../widgets/home_sponsored_bloc_builder.dart';
 import '../widgets/home_team_activity_bloc_builder.dart';
 import '../widgets/home_upcoming_booking_bloc_builder.dart';
 import '../../../main_shell/presentation/widgets/main_shell_scope_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import '../../../chat/presentation/cubit/chat_unread_cubit.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -48,6 +49,7 @@ class HomeScreen extends StatelessWidget {
                     context.read<MyBookingsCubit>().load(
                       MyBookingsTab.upcoming,
                     ),
+                    context.read<ChatUnreadCubit>().load(),
                     context.read<RecentlyViewedCubit>().load(),
                   ]),
                   child: ListView(
@@ -72,17 +74,16 @@ class HomeScreen extends StatelessWidget {
                           child: const HomeUpcomingBookingBlocBuilder(),
                         ),
                       ),
-                      // Promoted venues sit high on the page, each tagged as an ad.
                       FadeSlideInWidget(
-                        index: 1,
+                        index: 2,
                         child: Padding(
                           padding: EdgeInsets.only(top: 18.h),
-                          child: const HomeSponsoredBlocBuilder(),
+                          child: const HomeAdsBannerBlocBuilder(),
                         ),
                       ),
                       hSpace(18),
                       FadeSlideInWidget(
-                        index: 2,
+                        index: 3,
                         child: Padding(
                           padding: padding,
                           child: Column(
@@ -108,7 +109,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                       hSpace(18),
                       FadeSlideInWidget(
-                        index: 3,
+                        index: 4,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [

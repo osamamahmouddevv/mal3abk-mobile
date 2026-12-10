@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
@@ -34,6 +35,16 @@ class CustomStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMaintenance = title == 'maintenance.title'.tr(context: context);
+    final stateIcon =
+        icon ??
+        (isMaintenance
+            ? const Icon(Icons.construction_rounded, size: 48)
+            : null);
+    final stateDescription = isMaintenance && description.isEmpty
+        ? 'maintenance.description'.tr(context: context)
+        : description;
+
     return Center(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 40.h),
@@ -55,8 +66,8 @@ class CustomStateWidget extends StatelessWidget {
                     ),
                   ),
                   hSpace(24),
-                ] else if (icon != null) ...[
-                  StateIllustrationWidget(icon: icon!),
+                ] else if (stateIcon != null) ...[
+                  StateIllustrationWidget(icon: stateIcon),
                   hSpace(24),
                 ],
                 Text(
@@ -68,7 +79,7 @@ class CustomStateWidget extends StatelessWidget {
                 ),
                 hSpace(8),
                 Text(
-                  description,
+                  stateDescription,
                   style: AppTextStyles.font14Regular.copyWith(
                     color: AppColors.textSecondary,
                     height: 1.6,

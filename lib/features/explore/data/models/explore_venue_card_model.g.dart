@@ -39,6 +39,8 @@ ExploreVenueCardModel _$ExploreVenueCardModelFromJson(
   offer: json['offer'] == null
       ? null
       : VenueOfferModel.fromJson(json['offer'] as Map<String, dynamic>),
+  ratingAverage: (json['ratingAverage'] as num?)?.toDouble(),
+  ratingCount: (json['ratingCount'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$ExploreVenueCardModelToJson(
@@ -62,4 +64,6 @@ Map<String, dynamic> _$ExploreVenueCardModelToJson(
   'nextAvailableStartUtc': instance.nextAvailableStartUtc,
   'isFavorite': instance.isFavorite,
   'offer': instance.offer,
+  'ratingAverage': instance.ratingAverage,
+  'ratingCount': instance.ratingCount,
 };

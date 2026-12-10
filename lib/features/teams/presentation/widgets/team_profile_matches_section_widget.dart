@@ -6,6 +6,7 @@ import '../../../../core/routes/routes.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
+import '../../../../core/widgets/app_badge_widget.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/empty_note_box_widget.dart';
 import '../../../matches/data/models/match_model.dart';
@@ -49,8 +50,23 @@ class TeamProfileMatchesSectionWidget extends StatelessWidget {
                       context: context,
                       args: [match.opponentName(teamId)],
                     ),
-                    meta: CairoTime.dayAndTime(match.scheduledStartUtc, lang),
+                    meta: [
+                      CairoTime.dayAndTime(match.scheduledStartUtc, lang),
+                      ?match.venueName,
+                    ].join(' · '),
                     score: '',
+                    trailing: match.isExternalVenue
+                        ? AppBadgeWidget(
+                            text: t(
+                              match.isVenueBooked
+                                  ? 'pitch_booked'
+                                  : 'pitch_needs_booking',
+                            ),
+                            type: match.isVenueBooked
+                                ? AppBadgeType.success
+                                : AppBadgeType.warning,
+                          )
+                        : null,
                     showDivider: i < dashboard.upcomingMatches.length - 1,
                     onTap: () => openMatch(match),
                   ),

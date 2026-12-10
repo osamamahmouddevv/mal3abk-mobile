@@ -1,7 +1,7 @@
 name: mal3abk
 description: "Mal3abk - Sports field booking and management application"
 publish_to: 'none'
-version: 1.1.0+17
+version: 1.1.2+19
 
 environment:
   sdk: ^3.10.4
@@ -59,6 +59,7 @@ dependencies:
   connectivity_plus: ">=7.3.1 <7.3.2"
   path_provider: ^2.1.6
   path: ^1.9.1
+  geocoding: ^5.0.1
 
 dev_dependencies:
   flutter_test:

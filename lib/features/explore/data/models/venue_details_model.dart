@@ -29,6 +29,8 @@ class VenueDetailsModel {
     this.pitchTypes = const [],
     this.favoritesCount = 0,
     this.offer,
+    this.ratingAverage,
+    this.ratingCount = 0,
   });
 
   final String venueId;
@@ -50,6 +52,8 @@ class VenueDetailsModel {
   final List<String> pitchTypes;
   final int favoritesCount;
   final VenueOfferModel? offer;
+  final double? ratingAverage;
+  final int ratingCount;
 
   factory VenueDetailsModel.fromJson(Map<String, dynamic> json) =>
       _$VenueDetailsModelFromJson(json);

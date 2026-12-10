@@ -130,6 +130,9 @@ import '../../features/explore/presentation/cubit/venue_profile_cubit.dart';
 import '../../features/booking/domain/use_cases/get_booking_detail_use_case.dart';
 import '../../features/booking/domain/use_cases/submit_booking_proof_use_case.dart';
 import '../../features/booking/presentation/cubit/proof_upload_cubit.dart';
+import '../../features/reviews/data/apis/reviews_api_service.dart';
+import '../../features/reviews/data/repos/reviews_repo.dart';
+import '../../features/reviews/presentation/cubit/reviews_cubit.dart';
 import '../../features/explore/domain/use_cases/get_venue_availability_use_case.dart';
 import '../../features/explore/presentation/cubit/pitch_booking_cubit.dart';
 import '../../features/home/data/apis/home_api_service.dart';
@@ -168,6 +171,7 @@ import '../../features/reference/data/repos/reference_repo_impl.dart';
 import '../../features/reference/domain/repos/reference_repo.dart';
 import '../../features/reference/presentation/cubit/governorates_cubit.dart';
 import '../../features/teams/data/apis/teams_api_service.dart';
+import '../../features/chat/data/apis/chat_api_service.dart';
 import '../../features/teams/data/repos/tactics_repo_impl.dart';
 import '../../features/teams/data/repos/teams_repo_impl.dart';
 import '../../features/teams/domain/repos/tactics_repo.dart';
@@ -188,6 +192,9 @@ import '../../features/teams/presentation/cubit/my_teams_cubit.dart';
 import '../../features/teams/presentation/cubit/team_action_cubit.dart';
 import '../../features/teams/presentation/cubit/team_dashboard_cubit.dart';
 import '../../features/teams/presentation/cubit/team_invite_cubit.dart';
+import '../../features/chat/presentation/cubit/team_chat_cubit.dart';
+import '../../features/chat/presentation/cubit/global_chat_cubit.dart';
+import '../../features/chat/presentation/cubit/chat_unread_cubit.dart';
 import '../config/env_config.dart';
 import '../device/device_identity_provider.dart';
 import '../local_storage/auth_token_storage.dart';
@@ -271,6 +278,7 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   sl.registerLazySingleton<RealtimeService>(
     () => SignalRRealtimeService(dio: sl<Dio>(), envConfig: sl<EnvConfig>()),
   );
+  sl.registerLazySingleton<ChatApiService>(() => ChatApiService(sl<Dio>()));
 
   // Splash Feature
   sl.registerLazySingleton<SplashRepo>(
@@ -443,6 +451,15 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   );
 
   // Explore Feature
+  sl.registerLazySingleton<ReviewsApiService>(
+    () => ReviewsApiService(sl<Dio>()),
+  );
+  sl.registerLazySingleton<ReviewsRepo>(
+    () => ReviewsRepo(sl<ReviewsApiService>()),
+  );
+  sl.registerFactory<VenueReviewsCubit>(
+    () => VenueReviewsCubit(sl<ReviewsRepo>()),
+  );
   sl.registerLazySingleton<ExploreApiService>(
     () => ExploreApiService(sl<Dio>()),
   );
@@ -760,6 +777,22 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   );
   sl.registerFactory<TeamActionCubit>(
     () => TeamActionCubit(teamsRepo: sl<TeamsRepo>()),
+  );
+  sl.registerFactory<TeamChatCubit>(
+    () => TeamChatCubit(
+      api: sl<ChatApiService>(),
+      realtime: sl<RealtimeService>(),
+      teamsApi: sl<TeamsApiService>(),
+    ),
+  );
+  sl.registerFactory<GlobalChatCubit>(
+    () => GlobalChatCubit(
+      api: sl<ChatApiService>(),
+      realtime: sl<RealtimeService>(),
+    ),
+  );
+  sl.registerFactory<ChatUnreadCubit>(
+    () => ChatUnreadCubit(api: sl<ChatApiService>()),
   );
   _registerVenueDashboard();
 }

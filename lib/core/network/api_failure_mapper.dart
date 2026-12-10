@@ -16,6 +16,7 @@ class ApiFailureMapper {
   static final RegExp _codePattern = RegExp(r'^[A-Za-z]+(\.[A-Za-z]+)+$');
 
   static const Map<String, String> _codeKeys = {
+    'Platform.Maintenance': 'maintenance.title',
     'validation_failed': 'errors.validation_failed',
     'VALIDATION_FAILED': 'errors.validation_failed',
     'RATE_LIMIT_EXCEEDED': 'common.too_many_requests',

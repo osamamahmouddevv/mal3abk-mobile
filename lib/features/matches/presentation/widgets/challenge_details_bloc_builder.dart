@@ -7,10 +7,12 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/widgets/alert_banner_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../../data/models/team_challenge_model.dart';
+import '../../domain/match_progress.dart';
 import '../cubit/challenge_details_cubit.dart';
 import '../cubit/challenge_details_state.dart';
 import 'challenge_info_card_widget.dart';
 import 'match_details_skeleton_widget.dart';
+import 'match_progress_widget.dart';
 import 'team_matchup_header_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
 
@@ -47,20 +49,13 @@ class ChallengeDetailsBlocBuilder extends StatelessWidget {
                       : null,
                 ),
                 hSpace(14),
-                if (details.challenge.isOpen) ...[
-                  AlertBannerWidget(
-                    type: details.canRespond
-                        ? AlertBannerType.warning
-                        : AlertBannerType.info,
-                    message: details.canRespond
-                        ? 'matches.challenge.your_turn'.tr(context: context)
-                        : 'matches.challenge.waiting'.tr(
-                            context: context,
-                            args: [details.challenge.waitingTeamName],
-                          ),
+                MatchProgressWidget(
+                  steps: MatchProgress.forChallenge(
+                    details.challenge,
+                    canRespond: details.canRespond,
                   ),
-                  hSpace(14),
-                ],
+                ),
+                hSpace(14),
                 if (details.challenge.status == ChallengeStatus.accepted &&
                     details.challenge.matchId != null) ...[
                   AlertBannerWidget(

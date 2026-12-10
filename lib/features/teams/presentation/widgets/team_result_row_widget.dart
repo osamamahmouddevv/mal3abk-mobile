@@ -17,6 +17,7 @@ class TeamResultRowWidget extends StatelessWidget {
     super.key,
     this.showDivider = true,
     this.onTap,
+    this.trailing,
   });
 
   final TeamResultType type;
@@ -26,6 +27,9 @@ class TeamResultRowWidget extends StatelessWidget {
   final String score;
   final bool showDivider;
   final VoidCallback? onTap;
+
+  /// Shown at the end instead of [score], e.g. a status badge.
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +76,7 @@ class TeamResultRowWidget extends StatelessWidget {
                 ],
               ),
             ),
-            Text(score, style: AppTextStyles.font15Bold),
+            trailing ?? Text(score, style: AppTextStyles.font15Bold),
           ],
         ),
       ),
