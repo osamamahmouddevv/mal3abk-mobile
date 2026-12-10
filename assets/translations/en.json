@@ -57,6 +57,10 @@
     "showing_saved": "No internet. Last updated: {}. Times may have changed.",
     "no_connection": "No internet. We'll carry on once you're back online."
   },
+  "maintenance": {
+    "title": "The app is under maintenance",
+    "description": "We're improving the service right now. We'll be back soon. Please try again later."
+  },
   "errors": {
     "network": "Unable to connect to the server. Please check your internet connection.",
     "timeout": "Request timed out. Please try again.",

@@ -14,6 +14,7 @@ import 'core/routes/routes.dart';
 import 'core/theme/app_system_ui.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/offline_banner_widget.dart';
+import 'core/widgets/maintenance_gate.dart';
 import 'features/reference/presentation/cubit/governorates_cubit.dart';
 
 class Mal3abkApp extends StatelessWidget {
@@ -47,9 +48,11 @@ class Mal3abkApp extends StatelessWidget {
           create: (_) => sl<GovernoratesCubit>()..load(),
           child: AnnotatedRegion<SystemUiOverlayStyle>(
             value: AppSystemUi.onLight,
-            child: OfflineBannerWidget(
-              status: sl<NetworkStatus>().state,
-              child: child!,
+            child: MaintenanceGate(
+              child: OfflineBannerWidget(
+                status: sl<NetworkStatus>().state,
+                child: child!,
+              ),
             ),
           ),
         ),
