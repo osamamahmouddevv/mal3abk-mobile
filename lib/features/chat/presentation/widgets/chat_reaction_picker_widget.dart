@@ -8,18 +8,23 @@ class ChatReactionPickerWidget extends StatelessWidget {
 
   static const reactions = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 
-  static Future<String?> show(BuildContext anchorContext) {
-    if (!anchorContext.mounted) return Future.value();
+  static Future<String?> show(
+    BuildContext anchorContext, {
+    required BuildContext navigatorContext,
+  }) {
+    if (!anchorContext.mounted || !navigatorContext.mounted) {
+      return Future.value();
+    }
     final renderObject = anchorContext.findRenderObject();
     if (renderObject is! RenderBox) return Future.value();
-    final navigator = Navigator.of(anchorContext, rootNavigator: true);
+    final navigator = Navigator.of(navigatorContext);
     if (!navigator.mounted) return Future.value();
     final anchorOffset = renderObject.localToGlobal(Offset.zero);
     final anchorSize = renderObject.size;
 
     return showGeneralDialog<String>(
       context: navigator.context,
-      useRootNavigator: true,
+      useRootNavigator: false,
       barrierDismissible: true,
       barrierLabel: 'اختيار التفاعل',
       barrierColor: Colors.transparent,

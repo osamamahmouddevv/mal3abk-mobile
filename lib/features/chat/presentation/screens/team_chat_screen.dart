@@ -207,6 +207,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                       onLongPress: () async {
                         final reaction = await ChatReactionPickerWidget.show(
                           messageContext,
+                          navigatorContext: context,
                         );
                         if (reaction != null && context.mounted) {
                           await context.read<TeamChatCubit>().toggleReaction(
