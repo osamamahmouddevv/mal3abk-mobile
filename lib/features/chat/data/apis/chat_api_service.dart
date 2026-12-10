@@ -86,7 +86,9 @@ class ChatApiService {
   }
 
   Future<ChatMuteModel> getGlobalMute() async {
-    final response = await _dio.get<Map<String, dynamic>>(ApiConstants.globalChatMute);
+    final response = await _dio.get<Map<String, dynamic>>(
+      ApiConstants.globalChatMute,
+    );
     return ChatMuteModel.fromJson(response.data!);
   }
 
@@ -102,7 +104,10 @@ class ChatApiService {
     await _dio.delete<void>(ApiConstants.globalChatMute);
   }
 
-  Future<ChatMuteModel> setTeamMute(String teamId, {DateTime? mutedUntilUtc}) async {
+  Future<ChatMuteModel> setTeamMute(
+    String teamId, {
+    DateTime? mutedUntilUtc,
+  }) async {
     final response = await _dio.put<Map<String, dynamic>>(
       ApiConstants.teamChatMute.replaceFirst('{id}', teamId),
       data: {'mutedUntilUtc': mutedUntilUtc?.toUtc().toIso8601String()},
@@ -111,7 +116,44 @@ class ChatApiService {
   }
 
   Future<void> clearTeamMute(String teamId) async {
-    await _dio.delete<void>(ApiConstants.teamChatMute.replaceFirst('{id}', teamId));
+    await _dio.delete<void>(
+      ApiConstants.teamChatMute.replaceFirst('{id}', teamId),
+    );
+  }
+
+  Future<ChatMessageReactionsModel> setReaction(
+    String messageId,
+    String reaction,
+  ) async {
+    final response = await _dio.put<Map<String, dynamic>>(
+      ApiConstants.chatMessageReaction.replaceFirst('{messageId}', messageId),
+      data: {'reaction': reaction},
+    );
+    return ChatMessageReactionsModel.fromJson(response.data!);
+  }
+
+  Future<ChatMessageReactionsModel> clearReaction(String messageId) async {
+    final response = await _dio.delete<Map<String, dynamic>>(
+      ApiConstants.chatMessageReaction.replaceFirst('{messageId}', messageId),
+    );
+    return ChatMessageReactionsModel.fromJson(response.data!);
+  }
+
+  Future<void> markGlobalRead() async {
+    await _dio.post<void>(ApiConstants.globalChatRead);
+  }
+
+  Future<void> markTeamRead(String teamId) async {
+    await _dio.post<void>(
+      ApiConstants.teamChatRead.replaceFirst('{id}', teamId),
+    );
+  }
+
+  Future<ChatUnreadSummaryModel> getUnreadSummary() async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      ApiConstants.chatUnreadSummary,
+    );
+    return ChatUnreadSummaryModel.fromJson(response.data!);
   }
 }
 
@@ -127,4 +169,70 @@ class ChatMuteModel {
 
   final bool isMuted;
   final DateTime? mutedUntilUtc;
+}
+
+class ChatMessageReactionsModel {
+  const ChatMessageReactionsModel({
+    required this.messageId,
+    required this.items,
+  });
+
+  factory ChatMessageReactionsModel.fromJson(Map<String, dynamic> json) =>
+      ChatMessageReactionsModel(
+        messageId: json['messageId'] as String,
+        items: (json['items'] as List<dynamic>? ?? const [])
+            .whereType<Map<String, dynamic>>()
+            .map(ChatReactionModel.fromJson)
+            .toList(),
+      );
+
+  final String messageId;
+  final List<ChatReactionModel> items;
+}
+
+class ChatUnreadRoomModel {
+  const ChatUnreadRoomModel({
+    required this.roomId,
+    this.teamId,
+    required this.isGlobal,
+    required this.unreadCount,
+    required this.mentionCount,
+  });
+
+  factory ChatUnreadRoomModel.fromJson(Map<String, dynamic> json) =>
+      ChatUnreadRoomModel(
+        roomId: json['roomId'] as String,
+        teamId: json['teamId'] as String?,
+        isGlobal: json['isGlobal'] as bool? ?? false,
+        unreadCount: json['unreadCount'] as int? ?? 0,
+        mentionCount: json['mentionCount'] as int? ?? 0,
+      );
+
+  final String roomId;
+  final String? teamId;
+  final bool isGlobal;
+  final int unreadCount;
+  final int mentionCount;
+}
+
+class ChatUnreadSummaryModel {
+  const ChatUnreadSummaryModel({
+    required this.totalUnread,
+    required this.totalMentions,
+    required this.rooms,
+  });
+
+  factory ChatUnreadSummaryModel.fromJson(Map<String, dynamic> json) =>
+      ChatUnreadSummaryModel(
+        totalUnread: json['totalUnread'] as int? ?? 0,
+        totalMentions: json['totalMentions'] as int? ?? 0,
+        rooms: (json['rooms'] as List<dynamic>? ?? const [])
+            .whereType<Map<String, dynamic>>()
+            .map(ChatUnreadRoomModel.fromJson)
+            .toList(),
+      );
+
+  final int totalUnread;
+  final int totalMentions;
+  final List<ChatUnreadRoomModel> rooms;
 }

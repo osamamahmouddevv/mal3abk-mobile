@@ -21,6 +21,7 @@ import '../widgets/home_team_activity_bloc_builder.dart';
 import '../widgets/home_upcoming_booking_bloc_builder.dart';
 import '../../../main_shell/presentation/widgets/main_shell_scope_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import '../../../chat/presentation/cubit/chat_unread_cubit.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -48,6 +49,7 @@ class HomeScreen extends StatelessWidget {
                     context.read<MyBookingsCubit>().load(
                       MyBookingsTab.upcoming,
                     ),
+                    context.read<ChatUnreadCubit>().load(),
                     context.read<RecentlyViewedCubit>().load(),
                   ]),
                   child: ListView(

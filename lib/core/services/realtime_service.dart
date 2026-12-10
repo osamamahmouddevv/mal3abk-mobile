@@ -139,6 +139,100 @@ class ChatMessageUpdate {
   final List<ChatMentionUpdate> mentions;
 }
 
+class ChatReactionUpdate {
+  const ChatReactionUpdate({
+    required this.messageId,
+    required this.roomId,
+    required this.userId,
+    required this.isGlobal,
+    this.teamId,
+    this.reaction,
+    required this.items,
+  });
+
+  static ChatReactionUpdate? fromHub(Object? payload) {
+    if (payload is! Map ||
+        payload['messageId'] is! String ||
+        payload['roomId'] is! String ||
+        payload['userId'] is! String)
+      return null;
+    final items = (payload['items'] as List<dynamic>? ?? const [])
+        .whereType<Map>()
+        .where((item) => item['reaction'] is String)
+        .map(
+          (item) => ChatReactionItemUpdate(
+            reaction: item['reaction'] as String,
+            count: item['count'] as int? ?? 0,
+            reactedByMe: item['reactedByMe'] as bool? ?? false,
+          ),
+        )
+        .toList(growable: false);
+    return ChatReactionUpdate(
+      messageId: payload['messageId'] as String,
+      roomId: payload['roomId'] as String,
+      userId: payload['userId'] as String,
+      isGlobal: payload['isGlobal'] as bool? ?? false,
+      teamId: payload['teamId'] as String?,
+      reaction: payload['reaction'] as String?,
+      items: items,
+    );
+  }
+
+  final String messageId;
+  final String roomId;
+  final String userId;
+  final bool isGlobal;
+  final String? teamId;
+  final String? reaction;
+  final List<ChatReactionItemUpdate> items;
+}
+
+class ChatReactionItemUpdate {
+  const ChatReactionItemUpdate({
+    required this.reaction,
+    required this.count,
+    required this.reactedByMe,
+  });
+
+  final String reaction;
+  final int count;
+  final bool reactedByMe;
+}
+
+class ChatTypingUpdate {
+  const ChatTypingUpdate({
+    required this.roomId,
+    required this.userId,
+    required this.displayName,
+    required this.isTyping,
+    required this.isGlobal,
+    this.teamId,
+  });
+
+  static ChatTypingUpdate? fromHub(Object? payload) {
+    if (payload is! Map ||
+        payload['roomId'] is! String ||
+        payload['userId'] is! String ||
+        payload['displayName'] is! String)
+      return null;
+    return ChatTypingUpdate(
+      roomId: payload['roomId'] as String,
+      userId: payload['userId'] as String,
+      displayName: payload['displayName'] as String,
+      isTyping: payload['isTyping'] as bool? ?? false,
+      isGlobal: payload['isGlobal'] as bool? ?? false,
+      teamId: payload['teamId'] as String?,
+    );
+  }
+
+  final String roomId;
+  final String userId;
+  final String displayName;
+  final bool isTyping;
+  final bool isGlobal;
+  final String? teamId;
+}
+
 class ChatMentionUpdate {
   const ChatMentionUpdate({required this.targetId, required this.type});
 
@@ -202,6 +296,8 @@ abstract class RealtimeService {
       const Stream.empty();
   Stream<ChatUserBannedUpdate> get chatUserBannedUpdates =>
       const Stream.empty();
+  Stream<ChatReactionUpdate> get chatReactionUpdates => const Stream.empty();
+  Stream<ChatTypingUpdate> get chatTypingUpdates => const Stream.empty();
 
   /// Fires after a dropped connection is back: updates sent meanwhile were
   /// missed, so screens reload what they show.
@@ -224,6 +320,8 @@ abstract class RealtimeService {
   Future<void> joinGlobalChat() async {}
   Future<void> joinTeamChat(String teamId) async {}
   Future<void> leaveTeamChat(String roomId) async {}
+  Future<void> sendGlobalTyping(bool isTyping) async {}
+  Future<void> sendTeamTyping(String teamId, bool isTyping) async {}
 }
 
 /// [RealtimeService] on SignalR. Every connection, reconnections included,
@@ -245,6 +343,8 @@ class SignalRRealtimeService implements RealtimeService {
   final _chatMessages = StreamController<ChatMessageUpdate>.broadcast();
   final _chatDeleted = StreamController<ChatMessageDeletedUpdate>.broadcast();
   final _chatBanned = StreamController<ChatUserBannedUpdate>.broadcast();
+  final _chatReactions = StreamController<ChatReactionUpdate>.broadcast();
+  final _chatTyping = StreamController<ChatTypingUpdate>.broadcast();
   final _reconnected = StreamController<void>.broadcast();
 
   /// Venue days being watched, re-joined after every reconnect.
@@ -272,6 +372,10 @@ class SignalRRealtimeService implements RealtimeService {
 
   @override
   Stream<ChatUserBannedUpdate> get chatUserBannedUpdates => _chatBanned.stream;
+  @override
+  Stream<ChatReactionUpdate> get chatReactionUpdates => _chatReactions.stream;
+  @override
+  Stream<ChatTypingUpdate> get chatTypingUpdates => _chatTyping.stream;
 
   @override
   Stream<void> get reconnected => _reconnected.stream;
@@ -358,6 +462,24 @@ class SignalRRealtimeService implements RealtimeService {
     }
   }
 
+  @override
+  Future<void> sendGlobalTyping(bool isTyping) async {
+    final connection = await _ensureChatConnected();
+    if (connection == null) return;
+    try {
+      await connection.invoke('SendGlobalTyping', args: [isTyping]);
+    } on Exception {}
+  }
+
+  @override
+  Future<void> sendTeamTyping(String teamId, bool isTyping) async {
+    final connection = await _ensureChatConnected();
+    if (connection == null) return;
+    try {
+      await connection.invoke('SendTeamTyping', args: [teamId, isTyping]);
+    } on Exception {}
+  }
+
   Future<HubConnection?> _ensureConnected() {
     final current = _connection;
     if (current != null && current.state == HubConnectionState.Connected) {
@@ -433,28 +555,37 @@ class SignalRRealtimeService implements RealtimeService {
     if (current != null && current.state == HubConnectionState.Connected) {
       return Future.value(current);
     }
-    return _chatConnecting ??= _connectChat().whenComplete(() => _chatConnecting = null);
+    return _chatConnecting ??= _connectChat().whenComplete(
+      () => _chatConnecting = null,
+    );
   }
 
   Future<HubConnection?> _connectChat() async {
     final previous = _chatConnection;
     if (previous != null) {
-      try { await previous.stop(); } on Exception { /* Replaced below. */ }
+      try {
+        await previous.stop();
+      } on Exception {
+        /* Replaced below. */
+      }
     }
-    final connection = HubConnectionBuilder()
-        .withUrl(
-          '${envConfig.baseUrl}$chatHubPath',
-          options: HttpConnectionOptions(
-            transport: HttpTransportType.WebSockets,
-            skipNegotiation: true,
-            accessTokenFactory: _ticket,
-            requestTimeout: 15000,
-          ),
-        )
-        .withAutomaticReconnect(retryDelays: [0, 2000, 5000, 10000, 20000, 30000])
-        .build()
-      ..keepAliveIntervalInMilliseconds = 15000
-      ..serverTimeoutInMilliseconds = 40000;
+    final connection =
+        HubConnectionBuilder()
+            .withUrl(
+              '${envConfig.baseUrl}$chatHubPath',
+              options: HttpConnectionOptions(
+                transport: HttpTransportType.WebSockets,
+                skipNegotiation: true,
+                accessTokenFactory: _ticket,
+                requestTimeout: 15000,
+              ),
+            )
+            .withAutomaticReconnect(
+              retryDelays: [0, 2000, 5000, 10000, 20000, 30000],
+            )
+            .build()
+          ..keepAliveIntervalInMilliseconds = 15000
+          ..serverTimeoutInMilliseconds = 40000;
 
     connection.on('ChatMessageCreated', (args) {
       final update = ChatMessageUpdate.fromHub(args?.firstOrNull);
@@ -468,12 +599,28 @@ class SignalRRealtimeService implements RealtimeService {
       final update = ChatUserBannedUpdate.fromHub(args?.firstOrNull);
       if (update != null) _chatBanned.add(update);
     });
+    connection.on('ChatReactionUpdated', (args) {
+      final update = ChatReactionUpdate.fromHub(args?.firstOrNull);
+      if (update != null) _chatReactions.add(update);
+    });
+    connection.on('ChatTyping', (args) {
+      final update = ChatTypingUpdate.fromHub(args?.firstOrNull);
+      if (update != null) _chatTyping.add(update);
+    });
     connection.onreconnected(({connectionId}) async {
       if (_watchingGlobalChat) {
-        try { await connection.invoke('JoinGlobalRoom'); } on Exception { /* Retried on reconnect. */ }
+        try {
+          await connection.invoke('JoinGlobalRoom');
+        } on Exception {
+          /* Retried on reconnect. */
+        }
       }
       for (final teamId in _watchedTeams.toList()) {
-        try { await connection.invoke('JoinTeamRoom', args: [teamId]); } on Exception { /* Retried on reconnect. */ }
+        try {
+          await connection.invoke('JoinTeamRoom', args: [teamId]);
+        } on Exception {
+          /* Retried on reconnect. */
+        }
       }
       _reconnected.add(null);
     });

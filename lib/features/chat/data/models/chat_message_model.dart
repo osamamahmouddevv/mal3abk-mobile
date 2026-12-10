@@ -8,6 +8,7 @@ class ChatMessageModel {
     required this.isDeleted,
     this.replyToMessageId,
     this.mentions = const [],
+    this.reactions = const [],
   });
 
   factory ChatMessageModel.fromJson(Map<String, dynamic> json) =>
@@ -23,6 +24,10 @@ class ChatMessageModel {
             .whereType<Map<String, dynamic>>()
             .map((item) => ChatMentionModel.fromJson(item))
             .toList(),
+        reactions: (json['reactions'] as List<dynamic>? ?? const [])
+            .whereType<Map<String, dynamic>>()
+            .map(ChatReactionModel.fromJson)
+            .toList(),
       );
 
   final String id;
@@ -33,6 +38,20 @@ class ChatMessageModel {
   final bool isDeleted;
   final String? replyToMessageId;
   final List<ChatMentionModel> mentions;
+  final List<ChatReactionModel> reactions;
+
+  ChatMessageModel copyWithReactions(List<ChatReactionModel> value) =>
+      ChatMessageModel(
+        id: id,
+        roomId: roomId,
+        senderUserId: senderUserId,
+        body: body,
+        createdAtUtc: createdAtUtc,
+        isDeleted: isDeleted,
+        replyToMessageId: replyToMessageId,
+        mentions: mentions,
+        reactions: value,
+      );
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -43,16 +62,43 @@ class ChatMessageModel {
     'isDeleted': isDeleted,
     'replyToMessageId': replyToMessageId,
     'mentions': mentions.map((mention) => mention.toJson()).toList(),
+    'reactions': reactions.map((reaction) => reaction.toJson()).toList(),
+  };
+}
+
+class ChatReactionModel {
+  const ChatReactionModel({
+    required this.reaction,
+    required this.count,
+    this.reactedByMe = false,
+  });
+
+  factory ChatReactionModel.fromJson(Map<String, dynamic> json) =>
+      ChatReactionModel(
+        reaction: json['reaction'] as String,
+        count: json['count'] as int? ?? 0,
+        reactedByMe: json['reactedByMe'] as bool? ?? false,
+      );
+
+  final String reaction;
+  final int count;
+  final bool reactedByMe;
+
+  Map<String, dynamic> toJson() => {
+    'reaction': reaction,
+    'count': count,
+    'reactedByMe': reactedByMe,
   };
 }
 
 class ChatMentionModel {
   const ChatMentionModel({required this.targetId, required this.type});
 
-  factory ChatMentionModel.fromJson(Map<String, dynamic> json) => ChatMentionModel(
-    targetId: json['targetId'] as String,
-    type: json['type'] as String,
-  );
+  factory ChatMentionModel.fromJson(Map<String, dynamic> json) =>
+      ChatMentionModel(
+        targetId: json['targetId'] as String,
+        type: json['type'] as String,
+      );
 
   final String targetId;
   final String type;

@@ -112,6 +112,7 @@ import '../../features/chat/presentation/screens/global_chat_screen.dart';
 import '../../features/chat/presentation/screens/chat_settings_screen.dart';
 import '../../features/chat/presentation/cubit/team_chat_cubit.dart';
 import '../../features/chat/presentation/cubit/global_chat_cubit.dart';
+import '../../features/chat/presentation/cubit/chat_unread_cubit.dart';
 import '../../features/venue_auth/presentation/cubit/owner_forgot_password_cubit.dart';
 import '../../features/venue_auth/presentation/cubit/owner_login_cubit.dart';
 import '../../features/venue_auth/presentation/cubit/owner_register_cubit.dart';
@@ -268,6 +269,9 @@ class AppRouter {
               ),
               BlocProvider<UnreadNotificationsCubit>(
                 create: (_) => sl<UnreadNotificationsCubit>()..refresh(),
+              ),
+              BlocProvider<ChatUnreadCubit>(
+                create: (_) => sl<ChatUnreadCubit>()..load(),
               ),
               BlocProvider<MyBookingsCubit>(
                 create: (_) =>
@@ -529,7 +533,8 @@ class AppRouter {
 
       case AppRoutes.chatSettings:
         final args = settings.arguments;
-        if (args is! ChatSettingsArgs) return _errorRoute('Missing chat settings');
+        if (args is! ChatSettingsArgs)
+          return _errorRoute('Missing chat settings');
         if (args.isGlobal) {
           return MaterialPageRoute(
             settings: settings,

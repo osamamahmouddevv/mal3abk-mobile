@@ -13,28 +13,43 @@ class GlobalChatState {
     this.isLoading = false,
     this.isSending = false,
     this.isMuted = false,
+    this.isLoadingMore = false,
+    this.hasMore = false,
     this.error,
+    this.typingUserName,
   });
 
   final List<ChatMessageModel> messages;
   final bool isLoading;
   final bool isSending;
   final bool isMuted;
+  final bool isLoadingMore;
+  final bool hasMore;
   final String? error;
+  final String? typingUserName;
 
   GlobalChatState copyWith({
     List<ChatMessageModel>? messages,
     bool? isLoading,
     bool? isSending,
     bool? isMuted,
+    bool? isLoadingMore,
+    bool? hasMore,
     String? error,
     bool clearError = false,
+    String? typingUserName,
+    bool clearTypingUser = false,
   }) => GlobalChatState(
     messages: messages ?? this.messages,
     isLoading: isLoading ?? this.isLoading,
     isSending: isSending ?? this.isSending,
     isMuted: isMuted ?? this.isMuted,
+    isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+    hasMore: hasMore ?? this.hasMore,
     error: clearError ? null : error ?? this.error,
+    typingUserName: clearTypingUser
+        ? null
+        : typingUserName ?? this.typingUserName,
   );
 }
 
@@ -46,6 +61,8 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
       _onDeleted,
     );
     _bannedSubscription = realtime.chatUserBannedUpdates.listen(_onBanned);
+    _reactionSubscription = realtime.chatReactionUpdates.listen(_onReaction);
+    _typingSubscription = realtime.chatTypingUpdates.listen(_onTyping);
   }
 
   final ChatApiService api;
@@ -53,23 +70,116 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
   late final StreamSubscription<ChatMessageUpdate> _messageSubscription;
   late final StreamSubscription<ChatMessageDeletedUpdate> _deletedSubscription;
   late final StreamSubscription<ChatUserBannedUpdate> _bannedSubscription;
+  late final StreamSubscription<ChatReactionUpdate> _reactionSubscription;
+  late final StreamSubscription<ChatTypingUpdate> _typingSubscription;
+  DateTime? _nextBeforeUtc;
+  String? _nextBeforeId;
 
   Future<void> load() async {
     emit(state.copyWith(isLoading: true, clearError: true));
     try {
-      final page = await api.getGlobalMessages();
+      final page = await api.getGlobalMessages(pageSize: 20);
       final mute = await api.getGlobalMute();
       emit(
         state.copyWith(
           messages: page.items.reversed.toList(),
           isLoading: false,
           isMuted: mute.isMuted,
+          hasMore: page.nextBeforeUtc != null && page.nextBeforeId != null,
         ),
       );
+      _nextBeforeUtc = page.nextBeforeUtc;
+      _nextBeforeId = page.nextBeforeId;
+      await api.markGlobalRead();
       await realtime.joinGlobalChat();
     } catch (_) {
       emit(
         state.copyWith(isLoading: false, error: 'تعذر تحميل المحادثة العامة'),
+      );
+    }
+  }
+
+  Future<void> loadOlder() async {
+    if (state.isLoadingMore ||
+        !state.hasMore ||
+        _nextBeforeUtc == null ||
+        _nextBeforeId == null) {
+      return;
+    }
+    emit(state.copyWith(isLoadingMore: true));
+    try {
+      final page = await api.getGlobalMessages(
+        beforeUtc: _nextBeforeUtc!.toIso8601String(),
+        beforeId: _nextBeforeId,
+        pageSize: 20,
+      );
+      final older = page.items.reversed.toList();
+      emit(
+        state.copyWith(
+          messages: [...older, ...state.messages],
+          isLoadingMore: false,
+          hasMore: page.nextBeforeUtc != null && page.nextBeforeId != null,
+        ),
+      );
+      _nextBeforeUtc = page.nextBeforeUtc;
+      _nextBeforeId = page.nextBeforeId;
+    } catch (_) {
+      emit(state.copyWith(isLoadingMore: false));
+    }
+  }
+
+  Future<void> toggleReaction(ChatMessageModel message, String reaction) async {
+    final current = message.reactions
+        .where((item) => item.reactedByMe)
+        .firstOrNull;
+    final result = current?.reaction == reaction
+        ? await api.clearReaction(message.id)
+        : await api.setReaction(message.id, reaction);
+    emit(
+      state.copyWith(
+        messages: [
+          for (final item in state.messages)
+            if (item.id == message.id)
+              item.copyWithReactions(result.items)
+            else
+              item,
+        ],
+      ),
+    );
+  }
+
+  void setTyping(bool value) => realtime.sendGlobalTyping(value);
+
+  void _onReaction(ChatReactionUpdate update) {
+    if (update.isGlobal) {
+      emit(
+        state.copyWith(
+          messages: [
+            for (final message in state.messages)
+              if (message.id == update.messageId)
+                message.copyWithReactions([
+                  for (final item in update.items)
+                    ChatReactionModel(
+                      reaction: item.reaction,
+                      count: item.count,
+                      reactedByMe: item.reactedByMe,
+                    ),
+                ])
+              else
+                message,
+          ],
+        ),
+      );
+    }
+  }
+
+  void _onTyping(ChatTypingUpdate update) {
+    if (update.isGlobal) {
+      emit(
+        state.copyWith(
+          typingUserName: update.isTyping ? update.displayName : null,
+          clearTypingUser: !update.isTyping,
+        ),
       );
     }
   }
@@ -102,10 +212,12 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
           isGlobal: true,
           replyToMessageId: message.replyToMessageId,
           mentions: message.mentions
-              .map((mention) => ChatMentionUpdate(
-                    targetId: mention.targetId,
-                    type: mention.type,
-                  ))
+              .map(
+                (mention) => ChatMentionUpdate(
+                  targetId: mention.targetId,
+                  type: mention.type,
+                ),
+              )
               .toList(growable: false),
         ),
       );
@@ -116,7 +228,8 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
   }
 
   void _onCreated(ChatMessageUpdate update) {
-    if (!update.isGlobal || state.messages.any((message) => message.id == update.id)) {
+    if (!update.isGlobal ||
+        state.messages.any((message) => message.id == update.id)) {
       return;
     }
     emit(
@@ -132,10 +245,12 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
             isDeleted: false,
             replyToMessageId: update.replyToMessageId,
             mentions: update.mentions
-                .map((mention) => ChatMentionModel(
-                      targetId: mention.targetId,
-                      type: mention.type,
-                    ))
+                .map(
+                  (mention) => ChatMentionModel(
+                    targetId: mention.targetId,
+                    type: mention.type,
+                  ),
+                )
                 .toList(growable: false),
           ),
         ],
@@ -163,6 +278,8 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
     await _messageSubscription.cancel();
     await _deletedSubscription.cancel();
     await _bannedSubscription.cancel();
+    await _reactionSubscription.cancel();
+    await _typingSubscription.cancel();
     return super.close();
   }
 }

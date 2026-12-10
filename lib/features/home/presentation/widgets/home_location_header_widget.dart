@@ -17,6 +17,7 @@ import '../cubit/home_feed_state.dart';
 import 'home_area_sheet_widget.dart';
 import 'home_location_label_bloc_builder.dart';
 import 'home_notifications_button_bloc_builder.dart';
+import 'home_chat_unread_button_widget.dart';
 
 /// The area the feed is for (tap to change it) and the notifications bell.
 class HomeLocationHeaderWidget extends StatelessWidget {
@@ -118,6 +119,7 @@ class HomeLocationHeaderWidget extends StatelessWidget {
             ),
           ),
           vSpace(12),
+          const HomeChatUnreadButtonWidget(),
           const HomeNotificationsButtonBlocBuilder(),
         ],
       ),

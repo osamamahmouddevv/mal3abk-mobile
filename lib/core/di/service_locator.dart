@@ -194,6 +194,7 @@ import '../../features/teams/presentation/cubit/team_dashboard_cubit.dart';
 import '../../features/teams/presentation/cubit/team_invite_cubit.dart';
 import '../../features/chat/presentation/cubit/team_chat_cubit.dart';
 import '../../features/chat/presentation/cubit/global_chat_cubit.dart';
+import '../../features/chat/presentation/cubit/chat_unread_cubit.dart';
 import '../config/env_config.dart';
 import '../device/device_identity_provider.dart';
 import '../local_storage/auth_token_storage.dart';
@@ -789,6 +790,9 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
       api: sl<ChatApiService>(),
       realtime: sl<RealtimeService>(),
     ),
+  );
+  sl.registerFactory<ChatUnreadCubit>(
+    () => ChatUnreadCubit(api: sl<ChatApiService>()),
   );
   _registerVenueDashboard();
 }

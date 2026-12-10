@@ -27,5 +27,37 @@ void main() {
       expect(update, isNotNull);
       expect(update!.roomId, isNull);
     });
+
+    test('parses a scoped reaction update', () {
+      final update = ChatReactionUpdate.fromHub({
+        'messageId': 'message-1',
+        'roomId': 'room-1',
+        'userId': 'user-2',
+        'isGlobal': false,
+        'teamId': 'team-1',
+        'reaction': '❤️',
+        'items': [
+          {'reaction': '❤️', 'count': 2, 'reactedByMe': true},
+        ],
+      });
+
+      expect(update, isNotNull);
+      expect(update!.teamId, 'team-1');
+      expect(update.items.single.count, 2);
+    });
+
+    test('parses typing state with display name', () {
+      final update = ChatTypingUpdate.fromHub({
+        'roomId': 'room-1',
+        'userId': 'user-2',
+        'displayName': 'أحمد',
+        'isTyping': true,
+        'isGlobal': true,
+      });
+
+      expect(update, isNotNull);
+      expect(update!.displayName, 'أحمد');
+      expect(update.isTyping, isTrue);
+    });
   });
 }

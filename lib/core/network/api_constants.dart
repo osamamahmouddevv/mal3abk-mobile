@@ -199,8 +199,12 @@ class ApiConstants {
   static const String teamChallenges = '/api/v1/teams/{id}/challenges';
   static const String globalChatMessages = '/api/v1/chat/global/messages';
   static const String globalChatMute = '/api/v1/chat/global/mute';
+  static const String globalChatRead = '/api/v1/chat/global/read';
+  static const String chatUnreadSummary = '/api/v1/chat/unread-summary';
   static const String teamChatMessages = '/api/v1/teams/{id}/chat/messages';
   static const String teamChatMute = '/api/v1/teams/{id}/chat/mute';
+  static const String teamChatRead = '/api/v1/teams/{id}/chat/read';
+  static const String chatMessageReaction = '/api/v1/chat/messages/{messageId}/reaction';
   static const String reportChatMessage =
       '/api/v1/chat/messages/{messageId}/reports';
 

@@ -34,11 +34,19 @@ class ChatSettingsLoadingSkeletonWidget extends StatelessWidget {
     children: [
       CustomSkeletonWidget(width: 100.w, height: 20.h, borderRadius: 8),
       SizedBox(height: 10.h),
-      CustomSkeletonWidget(width: double.infinity, height: 84.h, borderRadius: 20),
+      CustomSkeletonWidget(
+        width: double.infinity,
+        height: 84.h,
+        borderRadius: 20,
+      ),
       SizedBox(height: 28.h),
       CustomSkeletonWidget(width: 130.w, height: 20.h, borderRadius: 8),
       SizedBox(height: 10.h),
-      CustomSkeletonWidget(width: double.infinity, height: 280.h, borderRadius: 20),
+      CustomSkeletonWidget(
+        width: double.infinity,
+        height: 280.h,
+        borderRadius: 20,
+      ),
     ],
   );
 }

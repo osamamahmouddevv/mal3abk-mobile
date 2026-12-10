@@ -2,16 +2,21 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
+import 'dart:async';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/utils/cairo_time.dart';
 import '../cubit/team_chat_cubit.dart';
 import 'chat_settings_screen.dart';
 import '../widgets/chat_composer.dart';
 import '../widgets/chat_loading_skeleton_widget.dart';
+import '../widgets/chat_reaction_picker_widget.dart';
+import '../widgets/chat_typing_indicator_widget.dart';
 
 class TeamChatScreen extends StatefulWidget {
   const TeamChatScreen({required this.teamId, super.key});
@@ -24,8 +29,24 @@ class TeamChatScreen extends StatefulWidget {
 
 class _TeamChatScreenState extends State<TeamChatScreen> {
   final _controller = TextEditingController();
+  final _scrollController = ScrollController();
   final _mentionedUserIds = <String>{};
   bool _mentionTeam = false;
+  Timer? _typingTimer;
+  bool _loadingOlderRequest = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels <= 80 && !_loadingOlderRequest) {
+        _loadingOlderRequest = true;
+        context.read<TeamChatCubit>().loadOlder().whenComplete(() {
+          _loadingOlderRequest = false;
+        });
+      }
+    });
+  }
 
   Future<void> _showMentionPicker() async {
     _mentionSheetOpen = true;
@@ -76,12 +97,17 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
           : chatCubit.state.members
                 .where((member) => selected.contains(member.playerId))
                 .map((member) => member.playerName)
-                .firstWhere((name) => name != null && name.isNotEmpty, orElse: () => 'عضو');
+                .firstWhere(
+                  (name) => name != null && name.isNotEmpty,
+                  orElse: () => 'عضو',
+                );
       final current = _controller.text;
       if (current.endsWith('@')) {
         _controller
           ..text = '${current.substring(0, current.length - 1)}@$mentionLabel '
-          ..selection = TextSelection.collapsed(offset: _controller.text.length);
+          ..selection = TextSelection.collapsed(
+            offset: _controller.text.length,
+          );
       }
     }
     _mentionSheetOpen = false;
@@ -89,6 +115,9 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
 
   @override
   void dispose() {
+    _typingTimer?.cancel();
+    context.read<TeamChatCubit>().setTyping(false);
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -97,7 +126,13 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.pageBackground,
     appBar: AppBar(
-      title: Text('محادثة الفريق', style: AppTextStyles.font18SemiBold),
+      title: BlocBuilder<TeamChatCubit, TeamChatState>(
+        buildWhen: (previous, current) => previous.teamName != current.teamName,
+        builder: (context, state) => Text(
+          state.teamName ?? 'محادثة الفريق',
+          style: AppTextStyles.font18SemiBold,
+        ),
+      ),
       centerTitle: true,
       backgroundColor: AppColors.pageBackground,
       elevation: 0,
@@ -129,10 +164,27 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                 );
               }
               return ListView.builder(
+                controller: _scrollController,
                 padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 18.h),
-                itemCount: state.messages.length,
+                itemCount:
+                    state.messages.length + (state.isLoadingMore ? 1 : 0),
                 itemBuilder: (_, index) {
-                  final message = state.messages[index];
+                  if (state.isLoadingMore && index == 0) {
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: 10.h),
+                      child: Center(
+                        child: SizedBox(
+                          width: 20.r,
+                          height: 20.r,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                          ),
+                        ),
+                      ),
+                    );
+                  }
+                  final message =
+                      state.messages[index - (state.isLoadingMore ? 1 : 0)];
                   return TweenAnimationBuilder<double>(
                     key: ValueKey(message.id),
                     tween: Tween(begin: 0, end: 1),
@@ -146,37 +198,76 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                       ),
                     ),
                     child: GestureDetector(
-                      onLongPress: () => context.read<TeamChatCubit>().replyTo(message),
+                      onLongPress: () async {
+                        final reaction = await showModalBottomSheet<String>(
+                          context: context,
+                          showDragHandle: true,
+                          builder: (_) => const ChatReactionPickerWidget(),
+                        );
+                        if (reaction != null && context.mounted) {
+                          await context.read<TeamChatCubit>().toggleReaction(
+                            message,
+                            reaction,
+                          );
+                        }
+                      },
                       child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Container(
-                        constraints: BoxConstraints(maxWidth: 300.w),
-                        margin: EdgeInsets.only(bottom: 10.h),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16.w,
-                          vertical: 12.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.white,
-                          borderRadius: BorderRadiusDirectional.only(
-                            topStart: Radius.circular(18.r),
-                            topEnd: Radius.circular(18.r),
-                            bottomEnd: Radius.circular(18.r),
-                            bottomStart: Radius.circular(5.r),
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Container(
+                          constraints: BoxConstraints(maxWidth: 300.w),
+                          margin: EdgeInsets.only(bottom: 10.h),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 12.h,
                           ),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: AppColors.navyShadow12,
-                              blurRadius: 16,
-                              offset: Offset(0, 6),
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadiusDirectional.only(
+                              topStart: Radius.circular(18.r),
+                              topEnd: Radius.circular(18.r),
+                              bottomEnd: Radius.circular(18.r),
+                              bottomStart: Radius.circular(5.r),
                             ),
-                          ],
+                            boxShadow: const [
+                              BoxShadow(
+                                color: AppColors.navyShadow12,
+                                blurRadius: 16,
+                                offset: Offset(0, 6),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                message.body,
+                                style: AppTextStyles.font15Regular,
+                              ),
+                              Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: Text(
+                                  CairoTime.dayAndTime(
+                                    message.createdAtUtc,
+                                    context.locale.languageCode,
+                                  ),
+                                  style: AppTextStyles.font11Regular.copyWith(
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ),
+                              ChatReactionsRow(
+                                reactions: [
+                                  for (final item in message.reactions)
+                                    (
+                                      reaction: item.reaction,
+                                      count: item.count,
+                                      reactedByMe: item.reactedByMe,
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                        child: Text(
-                          message.body,
-                          style: AppTextStyles.font15Regular,
-                        ),
-                      ),
                       ),
                     ),
                   );
@@ -189,7 +280,6 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
           child: Padding(
             padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 14.h),
             child: BlocBuilder<TeamChatCubit, TeamChatState>(
-              buildWhen: (previous, current) => previous.replyTo != current.replyTo,
               builder: (context, state) => Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -197,25 +287,51 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
                     ListTile(
                       dense: true,
                       title: const Text('الرد على رسالة'),
-                      subtitle: Text(state.replyTo!.body, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      trailing: IconButton(icon: const Icon(Icons.close), onPressed: context.read<TeamChatCubit>().clearReply),
+                      subtitle: Text(
+                        state.replyTo!.body,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      trailing: IconButton(
+                        icon: const Icon(Icons.close),
+                        onPressed: context.read<TeamChatCubit>().clearReply,
+                      ),
+                    ),
+                  if (state.typingUserName != null)
+                    ChatTypingIndicatorWidget(
+                      displayName: state.typingUserName!,
                     ),
                   ChatComposer(
-              controller: _controller,
-              onTextChanged: (value) {
-                if (value.endsWith('@') && !_mentionSheetOpen) {
-                  _showMentionPicker();
-                }
-              },
-              onSend: () {
-                final text = _controller.text;
-                _controller.clear();
-                context.read<TeamChatCubit>().send(
-                  text,
-                  mentionedUserIds: _mentionedUserIds.toList(),
-                  mentionedTeamIds: _mentionTeam ? [widget.teamId] : const [],
-                );
-              },
+                    controller: _controller,
+                    onTextChanged: (value) {
+                      if (value.endsWith('@') && !_mentionSheetOpen) {
+                        _showMentionPicker();
+                      }
+                      _typingTimer?.cancel();
+                      _typingTimer = Timer(
+                        const Duration(milliseconds: 250),
+                        () {
+                          if (mounted) {
+                            context.read<TeamChatCubit>().setTyping(
+                              value.trim().isNotEmpty,
+                            );
+                          }
+                        },
+                      );
+                    },
+                    onSend: () {
+                      final text = _controller.text;
+                      _controller.clear();
+                      _typingTimer?.cancel();
+                      context.read<TeamChatCubit>().setTyping(false);
+                      context.read<TeamChatCubit>().send(
+                        text,
+                        mentionedUserIds: _mentionedUserIds.toList(),
+                        mentionedTeamIds: _mentionTeam
+                            ? [widget.teamId]
+                            : const [],
+                      );
+                    },
                   ),
                 ],
               ),
@@ -227,7 +343,6 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
   );
 
   bool _mentionSheetOpen = false;
-
 }
 
 class ChatEmptyState extends StatelessWidget {

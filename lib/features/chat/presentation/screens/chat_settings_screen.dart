@@ -53,47 +53,65 @@ class _SettingsContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
-        children: [
-          const _SectionTitle('الإشعارات'),
-          _SettingsCard(
-            child: args.isGlobal
-                ? BlocBuilder<GlobalChatCubit, GlobalChatState>(
-                    builder: (context, state) => _MuteTile(
-                      isMuted: state.isMuted,
-                      onChanged: (_) => context.read<GlobalChatCubit>().toggleMute(),
-                      label: 'كتم إشعارات الشات العام',
-                    ),
-                  )
-                : BlocBuilder<TeamChatCubit, TeamChatState>(
-                    builder: (context, state) => _MuteTile(
-                      isMuted: state.isMuted,
-                      onChanged: (_) => context.read<TeamChatCubit>().toggleMute(),
-                      label: 'كتم إشعارات الفريق',
-                    ),
-                  ),
-          ),
-          SizedBox(height: 28.h),
-          const _SectionTitle('سياسات الجروب'),
-          const _SettingsCard(
-            child: Column(
-              children: [
-                _PolicyRow(icon: Icons.volunteer_activism_outlined, text: 'احترم كل أفراد الجروب وتكلم بأسلوب لائق.'),
-                _PolicyRow(icon: Icons.block_outlined, text: 'ممنوع الشتائم أو المحتوى المخِل أو أي إساءة.'),
-                _PolicyRow(icon: Icons.campaign_outlined, text: 'ممنوع السبام والإعلانات غير المصرّح بها.'),
-                _PolicyRow(icon: Icons.lock_outline, text: 'لا تشارك أرقام الهاتف أو أي بيانات شخصية.'),
-                _PolicyRow(icon: Icons.flag_outlined, text: 'استخدم الإبلاغ عند وجود رسالة مخالفة.'),
-              ],
+    padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
+    children: [
+      const _SectionTitle('الإشعارات'),
+      _SettingsCard(
+        child: args.isGlobal
+            ? BlocBuilder<GlobalChatCubit, GlobalChatState>(
+                builder: (context, state) => _MuteTile(
+                  isMuted: state.isMuted,
+                  onChanged: (_) =>
+                      context.read<GlobalChatCubit>().toggleMute(),
+                  label: 'كتم إشعارات الشات العام',
+                ),
+              )
+            : BlocBuilder<TeamChatCubit, TeamChatState>(
+                builder: (context, state) => _MuteTile(
+                  isMuted: state.isMuted,
+                  onChanged: (_) => context.read<TeamChatCubit>().toggleMute(),
+                  label: 'كتم إشعارات الفريق',
+                ),
+              ),
+      ),
+      SizedBox(height: 28.h),
+      const _SectionTitle('سياسات الجروب'),
+      const _SettingsCard(
+        child: Column(
+          children: [
+            _PolicyRow(
+              icon: Icons.volunteer_activism_outlined,
+              text: 'احترم كل أفراد الجروب وتكلم بأسلوب لائق.',
             ),
-          ),
-          SizedBox(height: 16.h),
-          Text(
-            'الرسائل المخالفة قد تُحذف، وقد يتم إيقاف صاحبها من الشات بواسطة الإدارة.',
-            textAlign: TextAlign.center,
-            style: AppTextStyles.font13Regular.copyWith(color: AppColors.textSecondary),
-          ),
-        ],
-      );
+            _PolicyRow(
+              icon: Icons.block_outlined,
+              text: 'ممنوع الشتائم أو المحتوى المخِل أو أي إساءة.',
+            ),
+            _PolicyRow(
+              icon: Icons.campaign_outlined,
+              text: 'ممنوع السبام والإعلانات غير المصرّح بها.',
+            ),
+            _PolicyRow(
+              icon: Icons.lock_outline,
+              text: 'لا تشارك أرقام الهاتف أو أي بيانات شخصية.',
+            ),
+            _PolicyRow(
+              icon: Icons.flag_outlined,
+              text: 'استخدم الإبلاغ عند وجود رسالة مخالفة.',
+            ),
+          ],
+        ),
+      ),
+      SizedBox(height: 16.h),
+      Text(
+        'الرسائل المخالفة قد تُحذف، وقد يتم إيقاف صاحبها من الشات بواسطة الإدارة.',
+        textAlign: TextAlign.center,
+        style: AppTextStyles.font13Regular.copyWith(
+          color: AppColors.textSecondary,
+        ),
+      ),
+    ],
+  );
 }
 
 class _SectionTitle extends StatelessWidget {
@@ -116,14 +134,24 @@ class _SettingsCard extends StatelessWidget {
     decoration: BoxDecoration(
       color: AppColors.white,
       borderRadius: BorderRadius.circular(20.r),
-      boxShadow: const [BoxShadow(color: AppColors.navyShadow12, blurRadius: 18, offset: Offset(0, 8))],
+      boxShadow: const [
+        BoxShadow(
+          color: AppColors.navyShadow12,
+          blurRadius: 18,
+          offset: Offset(0, 8),
+        ),
+      ],
     ),
     child: child,
   );
 }
 
 class _MuteTile extends StatelessWidget {
-  const _MuteTile({required this.isMuted, required this.onChanged, required this.label});
+  const _MuteTile({
+    required this.isMuted,
+    required this.onChanged,
+    required this.label,
+  });
   final bool isMuted;
   final ValueChanged<bool> onChanged;
   final String label;
@@ -133,8 +161,16 @@ class _MuteTile extends StatelessWidget {
     value: isMuted,
     onChanged: onChanged,
     title: Text(label, style: AppTextStyles.font15SemiBold),
-    subtitle: Text('الرسائل تظل موجودة داخل الشات', style: AppTextStyles.font13Regular),
-    secondary: Icon(isMuted ? Icons.notifications_off_outlined : Icons.notifications_none_outlined, color: AppColors.brandNavy),
+    subtitle: Text(
+      'الرسائل تظل موجودة داخل الشات',
+      style: AppTextStyles.font13Regular,
+    ),
+    secondary: Icon(
+      isMuted
+          ? Icons.notifications_off_outlined
+          : Icons.notifications_none_outlined,
+      color: AppColors.brandNavy,
+    ),
   );
 }
 
@@ -151,7 +187,13 @@ class _PolicyRow extends StatelessWidget {
       children: [
         Icon(icon, size: 21.w, color: AppColors.brandRed),
         SizedBox(width: 12.w),
-        Expanded(child: Text(text, style: AppTextStyles.font14Regular, textAlign: TextAlign.start)),
+        Expanded(
+          child: Text(
+            text,
+            style: AppTextStyles.font14Regular,
+            textAlign: TextAlign.start,
+          ),
+        ),
       ],
     ),
   );

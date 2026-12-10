@@ -2,16 +2,21 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
+import 'dart:async';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/utils/cairo_time.dart';
 import '../cubit/global_chat_cubit.dart';
 import '../widgets/chat_composer.dart';
 import '../widgets/chat_loading_skeleton_widget.dart';
 import 'team_chat_screen.dart';
 import 'chat_settings_screen.dart';
+import '../widgets/chat_reaction_picker_widget.dart';
+import '../widgets/chat_typing_indicator_widget.dart';
 import '../../../../core/routes/routes.dart';
 
 class GlobalChatScreen extends StatefulWidget {
@@ -23,9 +28,28 @@ class GlobalChatScreen extends StatefulWidget {
 
 class _GlobalChatScreenState extends State<GlobalChatScreen> {
   final _controller = TextEditingController();
+  final _scrollController = ScrollController();
+  Timer? _typingTimer;
+  bool _loadingOlderRequest = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels <= 80 && !_loadingOlderRequest) {
+        _loadingOlderRequest = true;
+        context.read<GlobalChatCubit>().loadOlder().whenComplete(() {
+          _loadingOlderRequest = false;
+        });
+      }
+    });
+  }
 
   @override
   void dispose() {
+    _typingTimer?.cancel();
+    context.read<GlobalChatCubit>().setTyping(false);
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -92,10 +116,27 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
                 );
               }
               return ListView.builder(
+                controller: _scrollController,
                 padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 18.h),
-                itemCount: state.messages.length,
+                itemCount:
+                    state.messages.length + (state.isLoadingMore ? 1 : 0),
                 itemBuilder: (_, index) {
-                  final message = state.messages[index];
+                  if (state.isLoadingMore && index == 0) {
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: 10.h),
+                      child: Center(
+                        child: SizedBox(
+                          width: 20.r,
+                          height: 20.r,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                          ),
+                        ),
+                      ),
+                    );
+                  }
+                  final message =
+                      state.messages[index - (state.isLoadingMore ? 1 : 0)];
                   return TweenAnimationBuilder<double>(
                     key: ValueKey(message.id),
                     tween: Tween(begin: 0, end: 1),
@@ -108,34 +149,76 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
                         child: child,
                       ),
                     ),
-                    child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Container(
-                        constraints: BoxConstraints(maxWidth: 300.w),
-                        margin: EdgeInsets.only(bottom: 10.h),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16.w,
-                          vertical: 12.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.white,
-                          borderRadius: BorderRadiusDirectional.only(
-                            topStart: Radius.circular(18.r),
-                            topEnd: Radius.circular(18.r),
-                            bottomEnd: Radius.circular(18.r),
-                            bottomStart: Radius.circular(5.r),
+                    child: GestureDetector(
+                      onLongPress: () async {
+                        final reaction = await showModalBottomSheet<String>(
+                          context: context,
+                          showDragHandle: true,
+                          builder: (_) => const ChatReactionPickerWidget(),
+                        );
+                        if (reaction != null && context.mounted) {
+                          await context.read<GlobalChatCubit>().toggleReaction(
+                            message,
+                            reaction,
+                          );
+                        }
+                      },
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Container(
+                          constraints: BoxConstraints(maxWidth: 300.w),
+                          margin: EdgeInsets.only(bottom: 10.h),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 12.h,
                           ),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: AppColors.navyShadow12,
-                              blurRadius: 16,
-                              offset: Offset(0, 6),
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadiusDirectional.only(
+                              topStart: Radius.circular(18.r),
+                              topEnd: Radius.circular(18.r),
+                              bottomEnd: Radius.circular(18.r),
+                              bottomStart: Radius.circular(5.r),
                             ),
-                          ],
-                        ),
-                        child: Text(
-                          message.body,
-                          style: AppTextStyles.font15Regular,
+                            boxShadow: const [
+                              BoxShadow(
+                                color: AppColors.navyShadow12,
+                                blurRadius: 16,
+                                offset: Offset(0, 6),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                message.body,
+                                style: AppTextStyles.font15Regular,
+                              ),
+                              Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: Text(
+                                  CairoTime.dayAndTime(
+                                    message.createdAtUtc,
+                                    context.locale.languageCode,
+                                  ),
+                                  style: AppTextStyles.font11Regular.copyWith(
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ),
+                              ChatReactionsRow(
+                                reactions: [
+                                  for (final item in message.reactions)
+                                    (
+                                      reaction: item.reaction,
+                                      count: item.count,
+                                      reactedByMe: item.reactedByMe,
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -145,14 +228,33 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
             },
           ),
         ),
+        BlocBuilder<GlobalChatCubit, GlobalChatState>(
+          buildWhen: (previous, current) =>
+              previous.typingUserName != current.typingUserName,
+          builder: (context, state) => state.typingUserName == null
+              ? const SizedBox.shrink()
+              : ChatTypingIndicatorWidget(displayName: state.typingUserName!),
+        ),
         SafeArea(
           child: Padding(
             padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 14.h),
             child: ChatComposer(
               controller: _controller,
+              onTextChanged: (value) {
+                _typingTimer?.cancel();
+                _typingTimer = Timer(const Duration(milliseconds: 250), () {
+                  if (mounted) {
+                    context.read<GlobalChatCubit>().setTyping(
+                      value.trim().isNotEmpty,
+                    );
+                  }
+                });
+              },
               onSend: () {
                 final text = _controller.text;
                 _controller.clear();
+                _typingTimer?.cancel();
+                context.read<GlobalChatCubit>().setTyping(false);
                 context.read<GlobalChatCubit>().send(text);
               },
             ),
