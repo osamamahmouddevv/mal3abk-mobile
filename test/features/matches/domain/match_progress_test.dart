@@ -97,19 +97,42 @@ void main() {
   });
 
   group('a match', () {
-    test('at an outside pitch tells members to book it', () {
+    test('an unbooked pitch tells members the booking deadline', () {
+      final match = externalMatch();
       final steps = MatchProgress.forMatch(
-        externalMatch(),
+        match,
         isMember: true,
         nowUtc: testNow,
+        formatTime: (utc) => utc.hour.toString(),
       );
 
       expect(shape(steps), [
         ('sent', ProgressStepState.done, null),
         ('agreed', ProgressStepState.done, null),
-        ('pitch', ProgressStepState.current, 'note_book_pitch'),
+        ('pitch', ProgressStepState.current, 'note_book_by'),
         ('result', ProgressStepState.upcoming, null),
       ]);
+      final deadline = match.scheduledStartUtc.subtract(
+        const Duration(hours: 1),
+      );
+      expect(steps[2].noteArgs, [deadline.hour.toString()]);
+    });
+
+    test('a taken hour asks the teams to pick another', () {
+      final match = MatchModel.fromJson(
+        testMatch().toJson()
+          ..['venueId'] = 'venue-1'
+          ..['slotTakenAtUtc'] = testNow.toIso8601String(),
+      );
+
+      final steps = MatchProgress.forMatch(
+        match,
+        isMember: true,
+        nowUtc: testNow,
+      );
+
+      expect(steps[2].state, ProgressStepState.failed);
+      expect(steps[2].note, 'note_hour_taken');
     });
 
     test('booked and started asks for the result', () {
@@ -124,18 +147,49 @@ void main() {
       expect(steps[3].note, 'note_enter_result');
     });
 
-    test('on Mal3abk has no booking step, and a cancelled one says so', () {
-      final steps = MatchProgress.forMatch(
-        testMatch(status: MatchModel.cancelled),
+    test('a cancelled match says why and who withdrew', () {
+      MatchModel cancelled(String kind, {String? by}) => MatchModel.fromJson(
+        testMatch(status: MatchModel.cancelled).toJson()
+          ..['cancellationKind'] = kind
+          ..['cancelledByTeamId'] = by,
+      );
+
+      final unbooked = MatchProgress.forMatch(
+        cancelled(MatchModel.cancelNotBooked),
+        isMember: false,
+        nowUtc: testNow,
+      );
+      final late = MatchProgress.forMatch(
+        cancelled(MatchModel.cancelLateWithdrawal, by: otherTeamId),
         isMember: false,
         nowUtc: testNow,
       );
 
-      expect(shape(steps), [
+      expect(shape(unbooked), [
         ('sent', ProgressStepState.done, null),
         ('agreed', ProgressStepState.done, null),
-        ('result', ProgressStepState.failed, 'note_match_cancelled'),
+        ('pitch', ProgressStepState.failed, 'note_cancelled_not_booked'),
+        ('result', ProgressStepState.upcoming, null),
       ]);
+      expect(late[3].note, 'note_cancelled_late');
+      expect(late[3].noteArgs, ['فريق الصقور']);
+    });
+
+    test('withdrawing within three hours of kick-off is late', () {
+      final match = testMatch();
+
+      expect(
+        match.isLateToWithdraw(
+          match.scheduledStartUtc.subtract(const Duration(hours: 4)),
+        ),
+        isFalse,
+      );
+      expect(
+        match.isLateToWithdraw(
+          match.scheduledStartUtc.subtract(const Duration(hours: 2)),
+        ),
+        isTrue,
+      );
     });
   });
 }

@@ -11,6 +11,7 @@ enum ChallengeResponseAction {
   decline,
   @JsonValue(3)
   counterPropose,
+  @JsonValue(4)
   cancel,
 }
 

@@ -248,6 +248,7 @@ class ApiConstants {
   static const String matchHistory = '/api/v1/matches/history';
   static const String matchDetails = '/api/v1/matches/{id}';
   static const String cancelMatch = '/api/v1/matches/{id}/cancel';
+  static const String proposeNewMatchTime = '/api/v1/matches/{id}/new-time';
   static const String linkMatchBooking = '/api/v1/matches/{id}/link-booking';
   static const String confirmVenueBooking =
       '/api/v1/matches/{id}/venue-booking/confirm';
