@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- Push notifications. Every Runner configuration is signed with the
+	     App Store distribution profile, so this is the production APNs
+	     environment. The profile must be regenerated after Push
+	     Notifications is enabled on the com.malabak.app App ID. -->
+	<key>aps-environment</key>
+	<string>production</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:mal3abk.runasp.net</string>

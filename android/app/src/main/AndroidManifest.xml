@@ -76,6 +76,15 @@
                 <data android:pathPrefix="/join/"/>
             </intent-filter>
         </activity>
+        <!-- Small icon and accent color for pushes FCM shows itself (app in
+             the background or closed). Without these Android draws an empty
+             circle. The icon must be white on transparent. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_color" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
