@@ -1,5 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import '../../../../core/widgets/custom_state_widget.dart';
 import '../../data/models/review_models.dart';
 import '../cubit/reviews_cubit.dart';
 
@@ -10,9 +13,25 @@ class VenueReviewsScreen extends StatelessWidget {
   Widget build(BuildContext context) =>
       BlocBuilder<VenueReviewsCubit, VenueReviewsState>(
         builder: (context, state) => switch (state) {
+          VenueReviewsSuccess(:final data) when data.items.isEmpty =>
+            CustomStateWidget(
+              icon: const Icon(Icons.star_outline_rounded, size: 48),
+              title: 'explore.venue.reviews.empty_title'.tr(context: context),
+              description: 'explore.venue.reviews.empty_description'.tr(
+                context: context,
+              ),
+            ),
           VenueReviewsSuccess(:final data) => _ReviewsBody(data: data),
-          VenueReviewsError(:final message) => Center(child: Text(message)),
-          _ => const Center(child: CircularProgressIndicator()),
+          VenueReviewsError(:final message) => CustomStateWidget(
+            title: message.tr(context: context),
+            description: '',
+            actionText: 'common.retry'.tr(context: context),
+            onActionTap: () => context.read<VenueReviewsCubit>().load(venueId),
+          ),
+          _ => Padding(
+            padding: EdgeInsets.symmetric(vertical: 40.h),
+            child: const Center(child: CircularProgressIndicator()),
+          ),
         },
       );
 }
@@ -37,7 +56,6 @@ class _ReviewsBody extends StatelessWidget {
         ],
       ),
       const SizedBox(height: 16),
-      if (data.items.isEmpty) const Text('لسه مفيش تقييمات منشورة.'),
       for (final review in data.items)
         Card(
           child: ListTile(

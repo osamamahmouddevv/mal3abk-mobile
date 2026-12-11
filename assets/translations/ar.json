@@ -425,6 +425,11 @@
       "tab_pitches": "الملاعب والأسعار",
       "tab_amenities": "المرافق",
       "tab_policies": "السياسات",
+      "tab_reviews": "التقييمات",
+      "reviews": {
+        "empty_title": "لسه مفيش تقييمات",
+        "empty_description": "أول ما اللاعبين اللي لعبوا هنا يقيّموا الملعب، تقييماتهم هتظهر هنا."
+      },
       "facility_photos_badge": "صور المنشأة والمرافق العامة",
       "pitches_photos_hint": "صور أرضيات ومواصفات كل ملعب تظهر هنا بشكل منفصل للحجز.",
       "pitch_photos_count": "{} صور للملعب",

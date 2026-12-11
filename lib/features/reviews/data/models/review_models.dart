@@ -54,6 +54,14 @@ class VenueReviewsPageModel {
     required this.count,
     required this.items,
   });
+
+  /// A venue nobody has reviewed yet.
+  static const empty = VenueReviewsPageModel(
+    average: null,
+    count: 0,
+    items: [],
+  );
+
   final double? average;
   final int count;
   final List<VenueReviewModel> items;
