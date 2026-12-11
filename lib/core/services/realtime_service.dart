@@ -160,8 +160,9 @@ class ChatReactionUpdate {
     if (payload is! Map ||
         payload['messageId'] is! String ||
         payload['roomId'] is! String ||
-        payload['userId'] is! String)
+        payload['userId'] is! String) {
       return null;
+    }
     final items = (payload['items'] as List<dynamic>? ?? const [])
         .whereType<Map>()
         .where((item) => item['reaction'] is String)
@@ -219,8 +220,9 @@ class ChatTypingUpdate {
     if (payload is! Map ||
         payload['roomId'] is! String ||
         payload['userId'] is! String ||
-        payload['displayName'] is! String)
+        payload['displayName'] is! String) {
       return null;
+    }
     return ChatTypingUpdate(
       roomId: payload['roomId'] as String,
       userId: payload['userId'] as String,
@@ -474,7 +476,9 @@ class SignalRRealtimeService implements RealtimeService {
     if (connection == null) return;
     try {
       await connection.invoke('SendGlobalTyping', args: [isTyping]);
-    } on Exception {}
+    } on Exception {
+      // The connection may already be gone; the next send will reconnect.
+    }
   }
 
   @override
@@ -483,7 +487,9 @@ class SignalRRealtimeService implements RealtimeService {
     if (connection == null) return;
     try {
       await connection.invoke('SendTeamTyping', args: [teamId, isTyping]);
-    } on Exception {}
+    } on Exception {
+      // The connection may already be gone; the next send will reconnect.
+    }
   }
 
   Future<HubConnection?> _ensureConnected() {

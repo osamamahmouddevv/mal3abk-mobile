@@ -549,8 +549,9 @@ class AppRouter {
 
       case AppRoutes.chatSettings:
         final args = settings.arguments;
-        if (args is! ChatSettingsArgs)
+        if (args is! ChatSettingsArgs) {
           return _errorRoute('Missing chat settings');
+        }
         if (args.isGlobal) {
           return MaterialPageRoute(
             settings: settings,
