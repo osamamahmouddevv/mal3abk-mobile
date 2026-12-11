@@ -12,6 +12,10 @@ class VenueReviewsCubit extends Cubit<VenueReviewsState> {
     switch (result) {
       case Success(data: final data):
         emit(VenueReviewsState.success(data));
+      // A venue the screen already loaded has no review page only where the
+      // reviews feature isn't served yet, so that reads as "no reviews yet".
+      case ApiFailure(failure: final failure) when failure.statusCode == 404:
+        emit(const VenueReviewsState.success(VenueReviewsPageModel.empty));
       case ApiFailure(failure: final failure):
         emit(VenueReviewsState.error(failure.message));
     }

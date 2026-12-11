@@ -416,6 +416,11 @@
       "tab_pitches": "Pitches & prices",
       "tab_amenities": "Amenities",
       "tab_policies": "Policies",
+      "tab_reviews": "Reviews",
+      "reviews": {
+        "empty_title": "No reviews yet",
+        "empty_description": "Reviews from players who played here will show up here."
+      },
       "facility_photos_badge": "Facility & Amenities Photos",
       "pitches_photos_hint": "Turf surface photos and pitch specs are shown separately for booking.",
       "pitch_photos_count": "{} pitch photos",

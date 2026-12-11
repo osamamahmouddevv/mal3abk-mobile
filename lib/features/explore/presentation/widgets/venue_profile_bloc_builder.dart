@@ -137,7 +137,7 @@ class VenueProfileBlocBuilder extends StatelessWidget {
                                 context: context,
                               ),
                               'explore.venue.tab_policies'.tr(context: context),
-                              'التقييمات',
+                              'explore.venue.tab_reviews'.tr(context: context),
                             ],
                             selectedIndex: selectedTab,
                             onTabSelected: onTabSelected,
