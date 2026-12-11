@@ -13,8 +13,8 @@ import '../../../../core/di/service_locator.dart';
 import '../../../../core/location/location_service.dart';
 import '../../../../core/location/map_link.dart';
 import '../../../../core/styles/app_colors.dart';
-import '../../../../core/utils/egyptian_phone_input_formatter.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/utils/egyptian_phone_input_formatter.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/bottom_action_bar_widget.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
@@ -59,6 +59,8 @@ class ExternalVenueFormScreen extends HookWidget {
 
     useEffect(() {
       sl<LocationService>().lastKnown().then((point) {
+        // The player may have left before the location came back.
+        if (!context.mounted) return;
         final controller = map.value;
         if (point == null || controller == null || pinned.value) return;
         controller.moveCamera(
@@ -75,8 +77,9 @@ class ExternalVenueFormScreen extends HookWidget {
       HapticFeedback.selectionClick();
       locating.value = true;
       final point = await sl<LocationService>().current(ask: true);
-      locating.value = false;
+      // Leaving the screen disposes its state, so check before touching it.
       if (!context.mounted) return;
+      locating.value = false;
       if (point == null) {
         AppTopSnackBar.showError(context, t('locate_failed'));
         return;
@@ -118,10 +121,12 @@ class ExternalVenueFormScreen extends HookWidget {
               longitude: results.first.longitude,
             );
           }
-        } catch (_) {}
+        } catch (_) {
+          // No match or no geocoder on this phone: told below as "not found".
+        }
       }
-      searching.value = false;
       if (!context.mounted) return;
+      searching.value = false;
       if (point == null) {
         HapticFeedback.heavyImpact();
         searchNote.value = (false, t(isLink ? 'link_bad' : 'search_none'));
