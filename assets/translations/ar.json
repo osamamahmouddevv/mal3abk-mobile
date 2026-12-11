@@ -796,14 +796,14 @@
       "recruiting": "بيدوّر على لاعيبة",
       "search_hint": "دوّر باسم الفريق",
       "new_team_hint": "كوّن فريقك وادعي صحابك",
-      "join_code_hint": "معاك كود من الكابتن؟ ادخل بيه"
-      ,"global_chat": "الشات العام"
-      ,"global_chat_hint": "اتكلم مع لاعيبة من كل مصر"
-      ,"invitation_badge": "دعوة جديدة"
-      ,"invitation_join": "انضم للفريق"
-      ,"invitation_dismiss": "رفض"
-      ,"invitation_joined": "انضممت لفريق {}"
-      ,"invitation_dismissed": "تم إخفاء الدعوة"
+      "join_code_hint": "معاك كود من الكابتن؟ ادخل بيه",
+      "global_chat": "الشات العام",
+      "global_chat_hint": "اتكلم مع لاعيبة من كل مصر",
+      "invitation_badge": "دعوة جديدة",
+      "invitation_join": "انضم للفريق",
+      "invitation_dismiss": "رفض",
+      "invitation_joined": "انضممت لفريق {}",
+      "invitation_dismissed": "تم إخفاء الدعوة"
     },
     "profile": {
       "goals_for": "أهداف لينا",
@@ -984,7 +984,7 @@
     "submit_result_title": "تسجيل النتيجة",
     "accept_challenge": "قبول التحدي",
     "decline_challenge": "رفض التحدي",
-      "apologize_to_team": "الاعتذار للفريق",
+    "apologize_to_team": "الاعتذار للفريق",
     "submit_result_btn": "تأكيد وإرسال النتيجة",
     "minutes": "{} دقيقة",
     "schedule": {
@@ -1160,7 +1160,30 @@
       "note_enter_result": "الماتش بدأ — الكابتن يدخّل النتيجة بعد ما يخلص",
       "note_verifying": "النتيجة مستنية الفريق التاني يأكدها",
       "note_disputed": "النتيجة عليها اعتراض والإدارة بتراجعها",
-      "note_match_cancelled": "الماتش اتلغى"
+      "note_match_cancelled": "الماتش اتلغى",
+      "note_book_by": "احجزوا الملعب قبل {} — وإلا الماتش هيتلغي",
+      "note_hour_taken": "الساعة دي اتحجزت لحد تاني في الملعب — اختاروا ساعة تانية",
+      "note_cancelled_not_booked": "الماتش اتلغى لأن الملعب ما اتحجزش قبل ميعاده بساعة",
+      "note_cancelled_withdrew": "{} اعتذروا عن الماتش",
+      "note_cancelled_late": "{} اعتذروا متأخر (اتسجّل عليهم)",
+      "note_cancelled_moved": "اتنقل لساعة تانية — شوفوا التحدي الجديد"
+    },
+    "deadline": {
+      "hour_taken_title": "الساعة دي مبقتش متاحة",
+      "hour_taken_body": "حد تاني حجز نفس الساعة في {}. اختاروا ساعة تانية فاضية، والفريق التاني هيوافق عليها.",
+      "pick_another_hour": "اختار ساعة تانية",
+      "waiting_captain": "مستنيين الكابتن يختار ساعة تانية.",
+      "pick_note": "الساعات الفاضية في نفس الملعب. هتتبعت للفريق التاني كتحدي جديد.",
+      "no_free_hours": "مفيش ساعات فاضية في اليوم ده. جرّب يوم تاني.",
+      "moved_done": "اتبعت للفريق التاني يوافق على الساعة الجديدة",
+      "withdraw": "الفريق هيعتذر",
+      "withdrawn": "اعتذاركم اتبعت للفريق التاني",
+      "withdraw_title": "هتعتذروا عن الماتش؟",
+      "withdraw_body": "الماتش هيتلغي والفريق التاني هيوصله إشعار بالسبب.",
+      "withdraw_late_warning": "فاضل أقل من ٣ ساعات على الماتش، فالاعتذار هيتسجّل على فريقك كاعتذار متأخر.",
+      "withdraw_reason": "السبب",
+      "withdraw_reason_hint": "مثلاً: ناقصنا لعيبة",
+      "withdraw_confirm": "تأكيد الاعتذار"
     }
   },
   "profile": {

@@ -787,14 +787,14 @@
       "recruiting": "Recruiting",
       "search_hint": "Search by team name",
       "new_team_hint": "Build your squad and invite friends",
-      "join_code_hint": "Got a code from a captain? Use it here"
-      ,"global_chat": "Global chat"
-      ,"global_chat_hint": "Talk to players across Egypt respectfully"
-      ,"invitation_badge": "New invitation"
-      ,"invitation_join": "Join team"
-      ,"invitation_dismiss": "Dismiss"
-      ,"invitation_joined": "You joined {}"
-      ,"invitation_dismissed": "Invitation hidden"
+      "join_code_hint": "Got a code from a captain? Use it here",
+      "global_chat": "Global chat",
+      "global_chat_hint": "Talk to players across Egypt respectfully",
+      "invitation_badge": "New invitation",
+      "invitation_join": "Join team",
+      "invitation_dismiss": "Dismiss",
+      "invitation_joined": "You joined {}",
+      "invitation_dismissed": "Invitation hidden"
     },
     "profile": {
       "goals_for": "Goals for",
@@ -975,7 +975,7 @@
     "submit_result_title": "Submit Result",
     "accept_challenge": "Accept Challenge",
     "decline_challenge": "Decline Challenge",
-      "apologize_to_team": "Apologize to team",
+    "apologize_to_team": "Apologize to team",
     "submit_result_btn": "Confirm & Submit Result",
     "minutes": "{} min",
     "schedule": {
@@ -1151,7 +1151,30 @@
       "note_enter_result": "The match has started — the captain enters the result when it ends",
       "note_verifying": "The result is waiting for the other team to confirm",
       "note_disputed": "The result is disputed and under admin review",
-      "note_match_cancelled": "The match was cancelled"
+      "note_match_cancelled": "The match was cancelled",
+      "note_book_by": "Book the pitch before {} or the match is called off",
+      "note_hour_taken": "Someone else booked this hour at the venue — pick another hour",
+      "note_cancelled_not_booked": "Called off: the pitch wasn't booked an hour before kick-off",
+      "note_cancelled_withdrew": "{} withdrew from the match",
+      "note_cancelled_late": "{} withdrew late (on their record)",
+      "note_cancelled_moved": "Moved to another hour — see the new challenge"
+    },
+    "deadline": {
+      "hour_taken_title": "That hour is gone",
+      "hour_taken_body": "Someone else booked the same hour at {}. Pick another free hour and the other team will confirm it.",
+      "pick_another_hour": "Pick another hour",
+      "waiting_captain": "Waiting for the captain to pick another hour.",
+      "pick_note": "Free hours at the same venue. It goes to the other team as a new challenge.",
+      "no_free_hours": "No free hours that day. Try another day.",
+      "moved_done": "Sent to the other team to confirm the new hour",
+      "withdraw": "Withdraw the team",
+      "withdrawn": "Your withdrawal was sent to the other team",
+      "withdraw_title": "Withdraw from the match?",
+      "withdraw_body": "The match is called off and the other team is told why.",
+      "withdraw_late_warning": "Less than 3 hours to kick-off, so this counts as a late withdrawal on your team's record.",
+      "withdraw_reason": "Reason",
+      "withdraw_reason_hint": "e.g. we're short of players",
+      "withdraw_confirm": "Confirm withdrawal"
     }
   },
   "profile": {

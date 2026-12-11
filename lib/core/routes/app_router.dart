@@ -735,6 +735,9 @@ class AppRouter {
               BlocProvider<MatchResultCubit>(
                 create: (_) => sl<MatchResultCubit>(),
               ),
+              BlocProvider<CancelMatchCubit>(
+                create: (_) => sl<CancelMatchCubit>(),
+              ),
             ],
             child: MatchDetailsScreen(matchId: matchId),
           ),

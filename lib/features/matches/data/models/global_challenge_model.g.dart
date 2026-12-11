@@ -17,7 +17,7 @@ GlobalChallengeModel _$GlobalChallengeModelFromJson(
   proposedDateUtc: DateTime.parse(json['proposedDateUtc'] as String),
   proposedDurationMinutes: (json['proposedDurationMinutes'] as num).toInt(),
   proposedVenueName: json['proposedVenueName'] as String?,
-  status: $enumDecode(_$GlobalChallengeStatusEnumMap, json['status']),
+  status: $enumDecode(_$ChallengeStatusEnumMap, json['status']),
   createdAtUtc: DateTime.parse(json['createdAtUtc'] as String),
 );
 
@@ -32,11 +32,11 @@ Map<String, dynamic> _$GlobalChallengeModelToJson(
   'proposedDateUtc': instance.proposedDateUtc.toIso8601String(),
   'proposedDurationMinutes': instance.proposedDurationMinutes,
   'proposedVenueName': instance.proposedVenueName,
-  'status': _$GlobalChallengeStatusEnumMap[instance.status]!,
+  'status': _$ChallengeStatusEnumMap[instance.status]!,
   'createdAtUtc': instance.createdAtUtc.toIso8601String(),
 };
 
-const _$GlobalChallengeStatusEnumMap = {
+const _$ChallengeStatusEnumMap = {
   ChallengeStatus.pending: 1,
   ChallengeStatus.counterProposed: 2,
   ChallengeStatus.accepted: 3,

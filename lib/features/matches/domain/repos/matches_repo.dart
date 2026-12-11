@@ -70,6 +70,16 @@ abstract class MatchesRepo {
     GeoPoint? near,
   });
 
+  /// After the match's hour was booked by someone else: propose another hour
+  /// at the same venue as a new challenge; the match is called off for nobody.
+  Future<ApiResult<TeamChallengeModel>> proposeNewTime(
+    String matchId, {
+    required String teamId,
+    required DateTime newStartUtc,
+    int? durationMinutes,
+    String? pitchId,
+  });
+
   Future<ApiResult<MatchModel>> submitResult(
     String matchId, {
     required String teamId,

@@ -44,6 +44,15 @@ MatchModel _$MatchModelFromJson(Map<String, dynamic> json) => MatchModel(
   venueBookedAtUtc: json['venueBookedAtUtc'] == null
       ? null
       : DateTime.parse(json['venueBookedAtUtc'] as String),
+  cancellationKind: json['cancellationKind'] as String? ?? 'None',
+  cancellationReason: json['cancellationReason'] as String?,
+  cancelledByTeamId: json['cancelledByTeamId'] as String?,
+  bookingDeadlineUtc: json['bookingDeadlineUtc'] == null
+      ? null
+      : DateTime.parse(json['bookingDeadlineUtc'] as String),
+  slotTakenAtUtc: json['slotTakenAtUtc'] == null
+      ? null
+      : DateTime.parse(json['slotTakenAtUtc'] as String),
 );
 
 Map<String, dynamic> _$MatchModelToJson(MatchModel instance) =>
@@ -61,7 +70,7 @@ Map<String, dynamic> _$MatchModelToJson(MatchModel instance) =>
       'scheduledEndUtc': instance.scheduledEndUtc.toIso8601String(),
       'durationMinutes': instance.durationMinutes,
       'bookingId': instance.bookingId,
-      'bookingReceipt': instance.bookingReceipt?.toJson(),
+      'bookingReceipt': instance.bookingReceipt,
       'status': instance.status,
       'outcome': instance.outcome,
       'homeScore': instance.homeScore,
@@ -75,4 +84,9 @@ Map<String, dynamic> _$MatchModelToJson(MatchModel instance) =>
       'venueBookingStatus': instance.venueBookingStatus,
       'venueBookedByTeamId': instance.venueBookedByTeamId,
       'venueBookedAtUtc': instance.venueBookedAtUtc?.toIso8601String(),
+      'cancellationKind': instance.cancellationKind,
+      'cancellationReason': instance.cancellationReason,
+      'cancelledByTeamId': instance.cancelledByTeamId,
+      'bookingDeadlineUtc': instance.bookingDeadlineUtc?.toIso8601String(),
+      'slotTakenAtUtc': instance.slotTakenAtUtc?.toIso8601String(),
     };

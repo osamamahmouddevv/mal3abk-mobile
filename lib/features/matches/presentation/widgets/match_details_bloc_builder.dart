@@ -13,6 +13,8 @@ import '../cubit/match_details_cubit.dart';
 import '../cubit/match_details_state.dart';
 import '../../domain/match_progress.dart';
 import 'match_details_skeleton_widget.dart';
+import 'match_hour_taken_card_widget.dart';
+import 'match_withdraw_widget.dart';
 import 'match_progress_widget.dart';
 import 'match_venue_card_widget.dart';
 import 'match_status_badge_widget.dart';
@@ -73,9 +75,17 @@ class MatchDetailsBlocBuilder extends StatelessWidget {
                       match,
                       isMember: details.myTeam != null,
                       nowUtc: DateTime.now().toUtc(),
+                      formatTime: (utc) => CairoTime.time(utc, lang),
                     ),
                   ),
                   hSpace(14),
+                  if (match.isHourTaken && match.venueId != null) ...[
+                    MatchHourTakenCardWidget(
+                      details: details,
+                      onMoved: () => cubit.load(matchId),
+                    ),
+                    hSpace(14),
+                  ],
                   CustomCardWidget(
                     borderRadius: 18,
                     child: Column(
@@ -117,6 +127,17 @@ class MatchDetailsBlocBuilder extends StatelessWidget {
                   if (match.isExternalVenue) ...[
                     hSpace(14),
                     MatchVenueCardWidget(details: details),
+                  ],
+                  if (details.canLead &&
+                      match.isScheduled &&
+                      DateTime.now().toUtc().isBefore(
+                        match.scheduledStartUtc,
+                      )) ...[
+                    hSpace(18),
+                    MatchWithdrawWidget(
+                      details: details,
+                      onWithdrawn: () => cubit.load(matchId),
+                    ),
                   ],
                 ],
               ),

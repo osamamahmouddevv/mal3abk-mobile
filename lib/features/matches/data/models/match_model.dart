@@ -37,7 +37,21 @@ class MatchModel {
     this.venueBookingStatus = venueBookingNotRequired,
     this.venueBookedByTeamId,
     this.venueBookedAtUtc,
+    this.cancellationKind = cancelNone,
+    this.cancellationReason,
+    this.cancelledByTeamId,
+    this.bookingDeadlineUtc,
+    this.slotTakenAtUtc,
   });
+
+  static const String cancelNone = 'None';
+  static const String cancelTeamWithdrew = 'TeamWithdrew';
+  static const String cancelLateWithdrawal = 'LateWithdrawal';
+  static const String cancelNotBooked = 'NotBooked';
+  static const String cancelSlotTaken = 'SlotTaken';
+
+  /// Withdrawing this close to kick-off counts against the team.
+  static const Duration lateWithdrawalWindow = Duration(hours: 3);
 
   static const String scheduled = 'Scheduled';
   static const String inProgress = 'InProgress';
@@ -83,6 +97,32 @@ class MatchModel {
   final String venueBookingStatus;
   final String? venueBookedByTeamId;
   final DateTime? venueBookedAtUtc;
+
+  /// Why the match was called off: [cancelTeamWithdrew],
+  /// [cancelLateWithdrawal], [cancelNotBooked] or [cancelSlotTaken].
+  @JsonKey(defaultValue: cancelNone)
+  final String cancellationKind;
+  final String? cancellationReason;
+  final String? cancelledByTeamId;
+
+  /// The pitch must be booked by then or the match is called off.
+  final DateTime? bookingDeadlineUtc;
+
+  /// Set when the hour was booked by someone else at the venue.
+  final DateTime? slotTakenAtUtc;
+
+  bool get isScheduled => status == scheduled;
+
+  /// The pitch is booked: on Mal3abk through the match's booking, outside it
+  /// once a member confirmed it.
+  bool get hasPitchBooked =>
+      isExternalVenue ? isVenueBooked : bookingId != null;
+
+  bool get isHourTaken => isScheduled && slotTakenAtUtc != null;
+
+  /// Withdrawing at [nowUtc] would count against the team.
+  bool isLateToWithdraw(DateTime nowUtc) =>
+      !nowUtc.isBefore(scheduledStartUtc.subtract(lateWithdrawalWindow));
 
   bool get isVenueBooked => venueBookingStatus == venueBookingConfirmed;
   bool get isVenueBookingPending => venueBookingStatus == venueBookingPending;

@@ -10,6 +10,7 @@ import '../models/global_challenges_page_model.dart';
 import '../models/link_match_booking_request_body.dart';
 import '../models/match_model.dart';
 import '../models/match_page_model.dart';
+import '../models/propose_new_time_request_body.dart';
 import '../models/respond_to_challenge_request_body.dart';
 import '../models/send_challenge_request_body.dart';
 import '../models/submit_match_result_request_body.dart';
@@ -124,6 +125,25 @@ class MatchesRepoImpl implements MatchesRepo {
       query: query == null || query.trim().isEmpty ? null : query.trim(),
       lat: near?.latitude,
       lng: near?.longitude,
+    ),
+  );
+
+  @override
+  Future<ApiResult<TeamChallengeModel>> proposeNewTime(
+    String matchId, {
+    required String teamId,
+    required DateTime newStartUtc,
+    int? durationMinutes,
+    String? pitchId,
+  }) => _guard(
+    () => matchesApiService.proposeNewTime(
+      matchId,
+      teamId,
+      ProposeNewTimeRequestBody(
+        newStartUtc: newStartUtc.toUtc(),
+        durationMinutes: durationMinutes,
+        pitchId: pitchId,
+      ),
     ),
   );
 

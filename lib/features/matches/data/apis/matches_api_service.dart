@@ -9,6 +9,7 @@ import '../models/global_challenges_page_model.dart';
 import '../models/link_match_booking_request_body.dart';
 import '../models/match_model.dart';
 import '../models/match_page_model.dart';
+import '../models/propose_new_time_request_body.dart';
 import '../models/respond_to_challenge_request_body.dart';
 import '../models/send_challenge_request_body.dart';
 import '../models/submit_match_result_request_body.dart';
@@ -73,6 +74,13 @@ abstract class MatchesApiService {
     @Path('id') String matchId,
     @Query('teamId') String teamId,
     @Body() CancelMatchRequestBody body,
+  );
+
+  @POST(ApiConstants.proposeNewMatchTime)
+  Future<TeamChallengeModel> proposeNewTime(
+    @Path('id') String matchId,
+    @Query('teamId') String teamId,
+    @Body() ProposeNewTimeRequestBody body,
   );
 
   @POST(ApiConstants.linkMatchBooking)
