@@ -7,7 +7,26 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:811427553075:android:38ecb8b6c936a9f90c2846",
+        "mobilesdk_app_id": "1:811427553075:android:2c91b8dc5972aff20c2846",
+        "android_client_info": {
+          "package_name": "com.example.mal3abk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7YIWWE07eum33bAHUxUgw6D6gqJXldN0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:811427553075:android:2cdd0eb0aa6cf34b0c2846",
         "android_client_info": {
           "package_name": "com.malabak.app"
         }
@@ -26,9 +45,47 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:811427553075:android:38ecb8b6c936a9f90c2846",
+        "mobilesdk_app_id": "1:811427553075:android:98c5e1cc353333a20c2846",
         "android_client_info": {
           "package_name": "com.malabak.app.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7YIWWE07eum33bAHUxUgw6D6gqJXldN0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:811427553075:android:627bfed4c0299cd60c2846",
+        "android_client_info": {
+          "package_name": "com.malabak.app.staging"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7YIWWE07eum33bAHUxUgw6D6gqJXldN0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:811427553075:android:38ecb8b6c936a9f90c2846",
+        "android_client_info": {
+          "package_name": "com.systmgulf.mal3abk"
         }
       },
       "oauth_client": [],
