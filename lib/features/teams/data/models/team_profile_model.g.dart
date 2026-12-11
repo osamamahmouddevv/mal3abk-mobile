@@ -40,6 +40,9 @@ TeamProfileModel _$TeamProfileModelFromJson(
           ?.map((e) => MatchSummaryModel.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const [],
+  tactics: json['tactics'] == null
+      ? null
+      : TacticsBoardModel.fromJson(json['tactics'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$TeamProfileModelToJson(TeamProfileModel instance) =>
@@ -63,4 +66,5 @@ Map<String, dynamic> _$TeamProfileModelToJson(TeamProfileModel instance) =>
       'roster': instance.roster,
       'recentMatches': instance.recentMatches,
       'upcomingMatches': instance.upcomingMatches,
+      'tactics': instance.tactics,
     };

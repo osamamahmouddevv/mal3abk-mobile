@@ -53,6 +53,10 @@ class TeamProfilePlayersSectionWidget extends StatelessWidget {
                       ? 'teams.roles.vice_captain'.tr(context: context)
                       : member.position ?? '',
                   showDivider: i < roster.length - 1,
+                  onTap: () => Navigator.of(context).pushNamed(
+                    AppRoutes.playerProfile,
+                    arguments: member.playerId,
+                  ),
                 ),
             ],
           ),

@@ -6,6 +6,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../data/models/team_profile_model.dart';
 import '../widgets/tactical_board_bloc_builder.dart';
+import '../widgets/tactical_player_profile_dialog.dart';
 
 class TacticalBoardScreen extends StatelessWidget {
   const TacticalBoardScreen({required this.profile, super.key});
@@ -14,6 +15,19 @@ class TacticalBoardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final membersById = {
+      for (final member in profile.roster) member.playerId: member,
+    };
+
+    void showPlayerCard(String playerId) {
+      final member = membersById[playerId];
+      if (member == null) return;
+      showDialog<void>(
+        context: context,
+        builder: (_) => TacticalPlayerProfileDialog(member: member),
+      );
+    }
+
     return Scaffold(
       backgroundColor: AppColors.pageBackground,
       appBar: CustomAppBarWidget(
@@ -29,6 +43,11 @@ class TacticalBoardScreen extends StatelessWidget {
               for (final member in profile.roster)
                 member.playerId: member.playerName ?? '—',
             },
+            avatarUrls: {
+              for (final member in profile.roster)
+                member.playerId: member.avatarUrl,
+            },
+            onPlayerTap: showPlayerCard,
           ),
         ],
       ),

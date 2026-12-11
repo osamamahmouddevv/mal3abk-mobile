@@ -14,6 +14,7 @@ import '../models/team_join_request_model.dart';
 import '../models/team_leaderboard_page_model.dart';
 import '../models/team_profile_model.dart';
 import '../models/team_summary_model.dart';
+import '../models/tactics_board_model.dart';
 import '../models/transfer_captaincy_request_body.dart';
 import '../models/update_member_role_request_body.dart';
 import '../models/update_team_settings_request_body.dart';
@@ -42,6 +43,12 @@ abstract class TeamsApiService {
 
   @GET(ApiConstants.teamProfile)
   Future<TeamProfileModel> getTeamProfile(@Path('id') String teamId);
+
+  @PUT(ApiConstants.teamTactics)
+  Future<void> saveTactics(
+    @Path('id') String teamId,
+    @Body() TacticsBoardModel body,
+  );
 
   @POST(ApiConstants.teams)
   Future<TeamDetailModel> createTeam(@Body() CreateTeamRequestBody body);

@@ -42,10 +42,12 @@ class AppRoutes {
 
   static const String challengeTeam = '/challenge-team';
   static const String challengeDetails = '/challenge-details';
+  static const String teamChallenges = '/team-challenges';
   static const String matchDetails = '/match-details';
   static const String submitResult = '/submit-result';
 
   static const String myProfile = '/my-profile';
+  static const String playerProfile = '/player-profile';
   static const String notifications = '/notifications';
   static const String notificationDetail = '/notification-detail';
   static const String settings = '/settings';

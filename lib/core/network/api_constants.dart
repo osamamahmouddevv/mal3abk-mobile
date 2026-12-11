@@ -179,6 +179,7 @@ class ApiConstants {
   static const String teams = '/api/v1/teams';
   static const String teamDetail = '/api/v1/teams/{id}';
   static const String teamProfile = '/api/v1/teams/{id}/profile';
+  static const String teamTactics = '/api/v1/teams/{id}/tactics';
   static const String acceptTeamInvitation = '/api/v1/teams/invitations/accept';
   static const String teamInvitationPreview =
       '/api/v1/teams/invitations/{code}';
@@ -204,7 +205,8 @@ class ApiConstants {
   static const String teamChatMessages = '/api/v1/teams/{id}/chat/messages';
   static const String teamChatMute = '/api/v1/teams/{id}/chat/mute';
   static const String teamChatRead = '/api/v1/teams/{id}/chat/read';
-  static const String chatMessageReaction = '/api/v1/chat/messages/{messageId}/reaction';
+  static const String chatMessageReaction =
+      '/api/v1/chat/messages/{messageId}/reaction';
   static const String reportChatMessage =
       '/api/v1/chat/messages/{messageId}/reports';
 
@@ -240,9 +242,13 @@ class ApiConstants {
   static const String challengeDetails = '/api/v1/matches/challenges/{id}';
   static const String respondToChallenge =
       '/api/v1/matches/challenges/{id}/respond';
+  static const String cancelChallenge =
+      '/api/v1/matches/challenges/{id}/cancel';
   static const String upcomingMatches = '/api/v1/matches/upcoming';
   static const String matchHistory = '/api/v1/matches/history';
   static const String matchDetails = '/api/v1/matches/{id}';
+  static const String cancelMatch = '/api/v1/matches/{id}/cancel';
+  static const String linkMatchBooking = '/api/v1/matches/{id}/link-booking';
   static const String confirmVenueBooking =
       '/api/v1/matches/{id}/venue-booking/confirm';
   static const String reopenVenueBooking =

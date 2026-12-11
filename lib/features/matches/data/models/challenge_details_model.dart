@@ -14,4 +14,13 @@ class ChallengeDetailsModel {
       challenge.isMyTurn &&
       (myTeam?.isLeader ?? false) &&
       myTeam?.id == challenge.currentTurnTeamId;
+
+  bool get canCancel {
+    final teamId = myTeam?.id;
+    if (teamId == null || !myTeam!.isLeader || !challenge.isOpen) return false;
+    final isParticipant =
+        teamId == challenge.challengerTeamId ||
+        teamId == challenge.challengedTeamId;
+    return isParticipant && teamId != challenge.currentTurnTeamId;
+  }
 }

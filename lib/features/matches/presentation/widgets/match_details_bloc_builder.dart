@@ -19,6 +19,8 @@ import 'match_status_badge_widget.dart';
 import 'match_status_banner_widget.dart';
 import 'team_matchup_header_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import 'match_booking_action_widget.dart';
+import 'match_payment_warning_widget.dart';
 
 class MatchDetailsBlocBuilder extends StatelessWidget {
   const MatchDetailsBlocBuilder({required this.matchId, super.key});
@@ -106,6 +108,12 @@ class MatchDetailsBlocBuilder extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (match.bookingId != null || match.venueId != null) ...[
+                    hSpace(14),
+                    MatchBookingActionWidget(details: details),
+                    hSpace(10),
+                    const MatchPaymentWarningWidget(),
+                  ],
                   if (match.isExternalVenue) ...[
                     hSpace(14),
                     MatchVenueCardWidget(details: details),

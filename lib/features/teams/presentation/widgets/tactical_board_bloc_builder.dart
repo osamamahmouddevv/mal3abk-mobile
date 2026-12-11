@@ -15,10 +15,17 @@ import 'tactical_pitch_painter.dart';
 import 'tactical_player_disc_widget.dart';
 
 class TacticalBoardBlocBuilder extends StatelessWidget {
-  const TacticalBoardBlocBuilder({required this.names, super.key});
+  const TacticalBoardBlocBuilder({
+    required this.names,
+    this.avatarUrls = const {},
+    this.onPlayerTap,
+    super.key,
+  });
 
   /// Player id -> display name, from the team roster.
   final Map<String, String> names;
+  final Map<String, String?> avatarUrls;
+  final ValueChanged<String>? onPlayerTap;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +65,10 @@ class TacticalBoardBlocBuilder extends StatelessWidget {
                             top: (1 - position.dy) * h - 28.r,
                             child: TacticalPlayerDiscWidget(
                               slot: slot,
+                              avatarUrl: switch (board.slots[slot]) {
+                                final id? => avatarUrls[id],
+                                null => null,
+                              },
                               label: switch (board.slots[slot]) {
                                 final id? => (names[id] ?? '؟').initials,
                                 null => '+',
@@ -70,7 +81,18 @@ class TacticalBoardBlocBuilder extends StatelessWidget {
                               },
                               isSelected: state.selectedSlot == slot,
                               isGoalkeeper: slot == 0,
-                              onTap: () => cubit.tapSlot(slot),
+                              onTap: () {
+                                final playerId = board.slots[slot];
+                                if (state.selectedSlot != null) {
+                                  cubit.tapSlot(slot);
+                                } else if (playerId != null &&
+                                    onPlayerTap != null) {
+                                  cubit.selectSlot(slot);
+                                  onPlayerTap!(playerId);
+                                } else {
+                                  cubit.tapSlot(slot);
+                                }
+                              },
                               onSwap: cubit.swap,
                             ),
                           ),

@@ -3,6 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'match_summary_model.dart';
 import 'team_member_model.dart';
 import 'team_stats_model.dart';
+import 'tactics_board_model.dart';
 
 part 'team_profile_model.g.dart';
 
@@ -28,6 +29,7 @@ class TeamProfileModel {
     this.roster = const [],
     this.recentMatches = const [],
     this.upcomingMatches = const [],
+    this.tactics,
   });
 
   final String id;
@@ -49,6 +51,7 @@ class TeamProfileModel {
   final List<TeamMemberModel> roster;
   final List<MatchSummaryModel> recentMatches;
   final List<MatchSummaryModel> upcomingMatches;
+  final TacticsBoardModel? tactics;
 
   bool get isCaptain => callerRole == 1;
   bool get isLeader => callerRole == 1 || callerRole == 2;

@@ -113,6 +113,8 @@
       "not_authorized_to_manage_roster": "Only the captain or vice-captain can do this.",
       "not_captain": "Only the captain can do this.",
       "not_captain_or_vice_captain": "Only the captain or vice-captain can do this.",
+      "invalid_tactics": "The team formation is invalid.",
+      "tactics_player_not_member": "Every player in the formation must be an active team member.",
       "not_found": "Team not found.",
       "not_recruiting": "This team isn't recruiting right now.",
       "player_already_in_team": "You're already in this team.",
@@ -769,7 +771,12 @@
       "join_code": "Join by code",
       "new_team": "New team",
       "tab_mine": "My teams",
+      "tab_challenges": "Challenges",
       "tab_discover": "Discover teams",
+      "challenges_title": "All team challenges",
+      "challenges_empty": "No team challenges yet",
+      "challenges_empty_desc": "When two teams challenge each other, their match will appear here.",
+      "challenge_pair": "{} vs {}",
       "captain": "Captain",
       "team_page": "Team page",
       "manage": "Manage members",
@@ -783,6 +790,11 @@
       "join_code_hint": "Got a code from a captain? Use it here"
       ,"global_chat": "Global chat"
       ,"global_chat_hint": "Talk to players across Egypt respectfully"
+      ,"invitation_badge": "New invitation"
+      ,"invitation_join": "Join team"
+      ,"invitation_dismiss": "Dismiss"
+      ,"invitation_joined": "You joined {}"
+      ,"invitation_dismissed": "Invitation hidden"
     },
     "profile": {
       "goals_for": "Goals for",
@@ -905,6 +917,8 @@
       "title": "Join requests ({})"
     },
     "roles": {
+      "captain": "Captain",
+      "member": "Player",
       "vice_captain": "Vice-captain"
     },
     "settings": {
@@ -922,7 +936,11 @@
       "bench": "Bench",
       "bench_hint": "Pick a spot on the pitch, then a player.",
       "empty": "Empty",
-      "hint": "Tap two players to swap them, or long-press and drag."
+      "hint": "Tap a player to view and select the card, then tap another player to swap.",
+      "player_card_role": "Role",
+      "player_card_position": "Position",
+      "player_card_profile": "Open profile",
+      "player_card_close": "Close"
     },
     "actions": {
       "approveRequest": "The player joined the team.",
@@ -938,6 +956,7 @@
     },
     "challenges": {
       "title": "Open challenges ({})",
+      "all": "View all",
       "your_turn": "Your turn",
       "waiting": "Waiting for them",
       "new_time_your_turn": "New time — your turn",
@@ -945,12 +964,18 @@
     }
   },
   "matches": {
+    "challenges_title": "Team challenges",
+    "no_challenges": "No challenges found",
+    "challenge_filters": {
+      "all": "All"
+    },
     "challenge_team_title": "Challenge Team",
     "challenge_details_title": "Challenge Details",
     "match_details_title": "Match Details",
     "submit_result_title": "Submit Result",
     "accept_challenge": "Accept Challenge",
     "decline_challenge": "Decline Challenge",
+      "apologize_to_team": "Apologize to team",
     "submit_result_btn": "Confirm & Submit Result",
     "minutes": "{} min",
     "schedule": {
@@ -983,6 +1008,16 @@
       "view_match": "Match details",
       "decline_confirm_title": "Decline this challenge?",
       "decline_confirm_desc": "The other team will be notified.",
+      "apologize_confirm_title": "Apologize to the team?",
+      "apologize_confirm_desc": "The other team will be notified that you cannot play this match.",
+      "cancel_challenge": "Cancel challenge",
+      "cancel_confirm_title": "Cancel this challenge?",
+      "cancel_confirm_desc": "The other team will be notified that the latest offer was cancelled.",
+      "cancel_match": "Cancel match",
+      "cancel_match_confirm_title": "Cancel the match?",
+      "cancel_match_confirm_desc": "The other team will be notified that you cancelled the scheduled match.",
+      "cancel_match_reason": "The team apologizes for the scheduled match",
+      "cancel_match_done": "Match cancelled and the other team was notified",
       "status": {
         "pending": "Awaiting reply",
         "counterProposed": "New time proposed",
@@ -994,11 +1029,26 @@
       "responses": {
         "accept": "Time confirmed ✓ — next: book the pitch",
         "decline": "Challenge declined",
-        "counterPropose": "Your suggestion was sent"
+        "counterPropose": "Your suggestion was sent",
+        "cancel": "Challenge cancelled"
       }
     },
     "match": {
       "venue_tbd": "Pitch not set yet",
+      "booking_title": "Club booking",
+      "booking_pending": "The time is agreed. Book the pitch here to attach it to this match.",
+      "book_venue": "Book the pitch",
+      "booking_confirmed": "The club booking is registered for this match",
+      "view_booking": "View booking",
+      "booking_waiting": "Waiting for the captain to book the pitch.",
+      "booking_receipt_title": "Club booking receipt",
+      "booking_reference": "Booking number: {}",
+      "booking_receipt_paid": "Deposit paid and confirmed",
+      "booking_receipt_pending": "Booking created, deposit is not confirmed yet",
+      "booking_receipt_review": "Deposit proof uploaded and awaiting review",
+      "booking_receipt_amount": "Deposit paid: {}",
+      "payment_warning_title": "Important notice",
+      "payment_warning": "Playing on another person's tab is not allowed. Every player is responsible for paying their share; the app is not responsible for credit arrangements or financial agreements between players.",
       "status": {
         "scheduled": "Scheduled",
         "pending_verification": "Awaiting confirmation",
@@ -1105,6 +1155,12 @@
     }
   },
   "profile": {
+    "player_profile": "Player profile",
+    "player_badge": "Player",
+    "matches_section_title": "Matches played",
+    "matches_section_empty": "No matches have been recorded yet",
+    "matches_played": "Matches played",
+    "teams_count": "Teams",
     "title": "My Profile",
     "edit": "Edit",
     "matches": "Matches",

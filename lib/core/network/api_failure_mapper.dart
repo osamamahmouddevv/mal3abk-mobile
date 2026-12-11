@@ -102,6 +102,8 @@ class ApiFailureMapper {
     'Team.PlayerNotInTeam': 'errors.teams.player_not_in_team',
     'Team.InvalidRole': 'errors.teams.invalid_role',
     'Team.InviteCodeUnavailable': 'errors.teams.invite_code_unavailable',
+    'Team.InvalidTactics': 'errors.teams.invalid_tactics',
+    'Team.TacticsPlayerNotMember': 'errors.teams.tactics_player_not_member',
     'Team.RemovedFromTeam': 'errors.teams.removed_from_team',
     'Team.RosterFull': 'errors.teams.roster_full',
     'Team.Suspended': 'errors.teams.suspended',

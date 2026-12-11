@@ -30,12 +30,23 @@ import '../../helpers/matches_fixtures.dart';
 import '../../helpers/teams_fixtures.dart';
 
 class MockMatchesRepo extends Mock implements MatchesRepo {}
-class MockSendChallengeUseCase extends Mock implements SendChallengeUseCase {}
-class MockRespondToChallengeUseCase extends Mock implements RespondToChallengeUseCase {}
-class MockGetMatchDetailsUseCase extends Mock implements GetMatchDetailsUseCase {}
-class MockGetChallengeDetailsUseCase extends Mock implements GetChallengeDetailsUseCase {}
 
-TeamSummaryModel _teamSummary({required String id, String name = 'N', int? myRole}) {
+class MockSendChallengeUseCase extends Mock implements SendChallengeUseCase {}
+
+class MockRespondToChallengeUseCase extends Mock
+    implements RespondToChallengeUseCase {}
+
+class MockGetMatchDetailsUseCase extends Mock
+    implements GetMatchDetailsUseCase {}
+
+class MockGetChallengeDetailsUseCase extends Mock
+    implements GetChallengeDetailsUseCase {}
+
+TeamSummaryModel _teamSummary({
+  required String id,
+  String name = 'N',
+  int? myRole,
+}) {
   return TeamSummaryModel(
     id: id,
     name: name,
@@ -53,16 +64,20 @@ TeamSummaryModel _teamSummary({required String id, String name = 'N', int? myRol
 
 void main() {
   setUpAll(() {
-    registerFallbackValue(SendChallengeRequestBody(
-      challengerTeamId: '',
-      challengedTeamId: '',
-      proposedDateUtc: DateTime.utc(2026, 1, 1),
-      durationMinutes: 60,
-    ));
-    registerFallbackValue(const RespondToChallengeRequestBody(
-      respondingTeamId: 't-1',
-      action: ChallengeResponseAction.accept,
-    ));
+    registerFallbackValue(
+      SendChallengeRequestBody(
+        challengerTeamId: '',
+        challengedTeamId: '',
+        proposedDateUtc: DateTime.utc(2026, 1, 1),
+        durationMinutes: 60,
+      ),
+    );
+    registerFallbackValue(
+      const RespondToChallengeRequestBody(
+        respondingTeamId: 't-1',
+        action: ChallengeResponseAction.accept,
+      ),
+    );
   });
 
   group('MatchModel & MatchPageModel Tests', () {
@@ -80,6 +95,8 @@ void main() {
         'outcome': 'None',
         'resultStatus': 'None',
         'venueName': 'Camp Nou Arena',
+        'pitchId': 'pitch-1',
+        'venueId': 'venue-1',
       };
       final match = MatchModel.fromJson(json);
       expect(match.id, 'm-1');
@@ -89,24 +106,44 @@ void main() {
       expect(match.awayTeamName, 'Falcons');
       expect(match.durationMinutes, 90);
       expect(match.venueName, 'Camp Nou Arena');
+      expect(match.pitchId, 'pitch-1');
+      expect(match.venueId, 'venue-1');
       expect(match.toJson()['id'], 'm-1');
     });
 
-    test('2. MatchModel isAwaitingResult is true when Scheduled or InProgress and resultNone', () {
-      final matchScheduled = testMatch(status: MatchModel.scheduled, resultStatus: MatchModel.resultNone);
-      expect(matchScheduled.isAwaitingResult, isTrue);
+    test(
+      '2. MatchModel isAwaitingResult is true when Scheduled or InProgress and resultNone',
+      () {
+        final matchScheduled = testMatch(
+          status: MatchModel.scheduled,
+          resultStatus: MatchModel.resultNone,
+        );
+        expect(matchScheduled.isAwaitingResult, isTrue);
 
-      final matchInProgress = testMatch(status: MatchModel.inProgress, resultStatus: MatchModel.resultNone);
-      expect(matchInProgress.isAwaitingResult, isTrue);
-    });
+        final matchInProgress = testMatch(
+          status: MatchModel.inProgress,
+          resultStatus: MatchModel.resultNone,
+        );
+        expect(matchInProgress.isAwaitingResult, isTrue);
+      },
+    );
 
-    test('3. MatchModel isAwaitingResult is false when result is pending or completed', () {
-      final matchPending = testMatch(status: MatchModel.completed, resultStatus: MatchModel.resultPending);
-      expect(matchPending.isAwaitingResult, isFalse);
+    test(
+      '3. MatchModel isAwaitingResult is false when result is pending or completed',
+      () {
+        final matchPending = testMatch(
+          status: MatchModel.completed,
+          resultStatus: MatchModel.resultPending,
+        );
+        expect(matchPending.isAwaitingResult, isFalse);
 
-      final matchDone = testMatch(status: MatchModel.completed, resultStatus: 'Confirmed');
-      expect(matchDone.isAwaitingResult, isFalse);
-    });
+        final matchDone = testMatch(
+          status: MatchModel.completed,
+          resultStatus: 'Confirmed',
+        );
+        expect(matchDone.isAwaitingResult, isFalse);
+      },
+    );
 
     test('4. MatchModel isPendingVerification check', () {
       final matchPending = testMatch(resultStatus: MatchModel.resultPending);
@@ -124,27 +161,64 @@ void main() {
       expect(matchScheduled.isDisputed, isFalse);
     });
 
-    test('6. MatchModel resultFor calculates win, draw, loss for home team', () {
-      final winMatch = testMatch(homeTeamId: 'my-team', homeScore: 3, awayScore: 1, status: MatchModel.completed);
-      expect(winMatch.resultFor('my-team'), MatchResultForTeam.win);
+    test(
+      '6. MatchModel resultFor calculates win, draw, loss for home team',
+      () {
+        final winMatch = testMatch(
+          homeTeamId: 'my-team',
+          homeScore: 3,
+          awayScore: 1,
+          status: MatchModel.completed,
+        );
+        expect(winMatch.resultFor('my-team'), MatchResultForTeam.win);
 
-      final drawMatch = testMatch(homeTeamId: 'my-team', homeScore: 2, awayScore: 2, status: MatchModel.completed);
-      expect(drawMatch.resultFor('my-team'), MatchResultForTeam.draw);
+        final drawMatch = testMatch(
+          homeTeamId: 'my-team',
+          homeScore: 2,
+          awayScore: 2,
+          status: MatchModel.completed,
+        );
+        expect(drawMatch.resultFor('my-team'), MatchResultForTeam.draw);
 
-      final lossMatch = testMatch(homeTeamId: 'my-team', homeScore: 0, awayScore: 2, status: MatchModel.completed);
-      expect(lossMatch.resultFor('my-team'), MatchResultForTeam.loss);
-    });
+        final lossMatch = testMatch(
+          homeTeamId: 'my-team',
+          homeScore: 0,
+          awayScore: 2,
+          status: MatchModel.completed,
+        );
+        expect(lossMatch.resultFor('my-team'), MatchResultForTeam.loss);
+      },
+    );
 
-    test('7. MatchModel resultFor calculates win, draw, loss for away team', () {
-      final winMatch = testMatch(homeTeamId: 'other-team', awayTeamId: 'my-team', homeScore: 1, awayScore: 4, status: MatchModel.completed);
-      expect(winMatch.resultFor('my-team'), MatchResultForTeam.win);
+    test(
+      '7. MatchModel resultFor calculates win, draw, loss for away team',
+      () {
+        final winMatch = testMatch(
+          homeTeamId: 'other-team',
+          awayTeamId: 'my-team',
+          homeScore: 1,
+          awayScore: 4,
+          status: MatchModel.completed,
+        );
+        expect(winMatch.resultFor('my-team'), MatchResultForTeam.win);
 
-      final lossMatch = testMatch(homeTeamId: 'other-team', awayTeamId: 'my-team', homeScore: 3, awayScore: 1, status: MatchModel.completed);
-      expect(lossMatch.resultFor('my-team'), MatchResultForTeam.loss);
-    });
+        final lossMatch = testMatch(
+          homeTeamId: 'other-team',
+          awayTeamId: 'my-team',
+          homeScore: 3,
+          awayScore: 1,
+          status: MatchModel.completed,
+        );
+        expect(lossMatch.resultFor('my-team'), MatchResultForTeam.loss);
+      },
+    );
 
     test('8. MatchModel resultFor returns pending when scores are missing', () {
-      final pendingMatch = testMatch(homeTeamId: 'my-team', homeScore: null, awayScore: null);
+      final pendingMatch = testMatch(
+        homeTeamId: 'my-team',
+        homeScore: null,
+        awayScore: null,
+      );
       expect(pendingMatch.resultFor('my-team'), MatchResultForTeam.pending);
     });
 
@@ -163,7 +237,7 @@ void main() {
             'status': 'Scheduled',
             'outcome': 'None',
             'resultStatus': 'None',
-          }
+          },
         ],
         'totalCount': 1,
         'page': 1,
@@ -207,20 +281,29 @@ void main() {
       expect(challenge.toJson()['challengerTeamId'], 't-1');
     });
 
-    test('11. TeamChallengeModel isOpen is true for pending and counterProposed', () {
-      final pending = testChallenge(status: ChallengeStatus.pending);
-      expect(pending.isOpen, isTrue);
+    test(
+      '11. TeamChallengeModel isOpen is true for pending and counterProposed',
+      () {
+        final pending = testChallenge(status: ChallengeStatus.pending);
+        expect(pending.isOpen, isTrue);
 
-      final counter = testChallenge(status: ChallengeStatus.counterProposed);
-      expect(counter.isOpen, isTrue);
-    });
+        final counter = testChallenge(status: ChallengeStatus.counterProposed);
+        expect(counter.isOpen, isTrue);
+      },
+    );
 
-    test('12. TeamChallengeModel isOpen is false for accepted, declined, cancelled, expired', () {
-      expect(testChallenge(status: ChallengeStatus.accepted).isOpen, isFalse);
-      expect(testChallenge(status: ChallengeStatus.declined).isOpen, isFalse);
-      expect(testChallenge(status: ChallengeStatus.cancelled).isOpen, isFalse);
-      expect(testChallenge(status: ChallengeStatus.expired).isOpen, isFalse);
-    });
+    test(
+      '12. TeamChallengeModel isOpen is false for accepted, declined, cancelled, expired',
+      () {
+        expect(testChallenge(status: ChallengeStatus.accepted).isOpen, isFalse);
+        expect(testChallenge(status: ChallengeStatus.declined).isOpen, isFalse);
+        expect(
+          testChallenge(status: ChallengeStatus.cancelled).isOpen,
+          isFalse,
+        );
+        expect(testChallenge(status: ChallengeStatus.expired).isOpen, isFalse);
+      },
+    );
   });
 
   group('ChallengeScheduleRules Tests', () {
@@ -299,60 +382,104 @@ void main() {
   group('MatchDetailsModel & ChallengeDetailsModel Role Permissions Tests', () {
     final now = DateTime.utc(2026, 5, 1, 15, 0);
 
-    test('20. MatchDetailsModel canLead is true when caller is captain or co-captain', () {
-      final match = testMatch();
-      final leaderTeam = _teamSummary(id: 'team-1', name: 'N', myRole: 1); // captain
-      final details = MatchDetailsModel(match: match, myTeam: leaderTeam);
-      expect(details.canLead, isTrue);
-    });
+    test(
+      '20. MatchDetailsModel canLead is true when caller is captain or co-captain',
+      () {
+        final match = testMatch();
+        final leaderTeam = _teamSummary(
+          id: 'team-1',
+          name: 'N',
+          myRole: 1,
+        ); // captain
+        final details = MatchDetailsModel(match: match, myTeam: leaderTeam);
+        expect(details.canLead, isTrue);
+      },
+    );
 
-    test('21. MatchDetailsModel canLead is false when caller is normal player', () {
-      final match = testMatch();
-      final playerTeam = _teamSummary(id: 'team-1', name: 'N', myRole: 3); // player
-      final details = MatchDetailsModel(match: match, myTeam: playerTeam);
-      expect(details.canLead, isFalse);
-    });
+    test(
+      '21. MatchDetailsModel canLead is false when caller is normal player',
+      () {
+        final match = testMatch();
+        final playerTeam = _teamSummary(
+          id: 'team-1',
+          name: 'N',
+          myRole: 3,
+        ); // player
+        final details = MatchDetailsModel(match: match, myTeam: playerTeam);
+        expect(details.canLead, isFalse);
+      },
+    );
 
-    test('22. MatchDetailsModel canSubmitResult requires leader, awaiting result, and past start time', () {
-      final pastStart = now.subtract(const Duration(hours: 1));
-      final match = testMatch(startUtc: pastStart, status: MatchModel.inProgress, resultStatus: MatchModel.resultNone);
-      final details = MatchDetailsModel(match: match, myTeam: myTeam);
-      expect(details.canSubmitResult(now), isTrue);
-    });
+    test(
+      '22. MatchDetailsModel canSubmitResult requires leader, awaiting result, and past start time',
+      () {
+        final pastStart = now.subtract(const Duration(hours: 1));
+        final match = testMatch(
+          startUtc: pastStart,
+          status: MatchModel.inProgress,
+          resultStatus: MatchModel.resultNone,
+        );
+        final details = MatchDetailsModel(match: match, myTeam: myTeam);
+        expect(details.canSubmitResult(now), isTrue);
+      },
+    );
 
     test('23. MatchDetailsModel canSubmitResult is false before kick-off', () {
       final futureStart = now.add(const Duration(hours: 2));
-      final match = testMatch(startUtc: futureStart, status: MatchModel.scheduled, resultStatus: MatchModel.resultNone);
+      final match = testMatch(
+        startUtc: futureStart,
+        status: MatchModel.scheduled,
+        resultStatus: MatchModel.resultNone,
+      );
       final details = MatchDetailsModel(match: match, myTeam: myTeam);
       expect(details.canSubmitResult(now), isFalse);
     });
 
-    test('24. MatchDetailsModel canVerifyResult only allowed for opponent team leader', () {
-      final match = testMatch(
-        homeTeamId: 'team-1',
-        awayTeamId: 'team-2',
-        resultStatus: MatchModel.resultPending,
-        submittedBy: 'team-1',
-      );
-      // Opponent team (team-2)
-      final opponentLeader = _teamSummary(id: 'team-2', name: 'Falcons', myRole: 1);
-      final detailsOpponent = MatchDetailsModel(match: match, myTeam: opponentLeader);
-      expect(detailsOpponent.canVerifyResult, isTrue);
+    test(
+      '24. MatchDetailsModel canVerifyResult only allowed for opponent team leader',
+      () {
+        final match = testMatch(
+          homeTeamId: 'team-1',
+          awayTeamId: 'team-2',
+          resultStatus: MatchModel.resultPending,
+          submittedBy: 'team-1',
+        );
+        // Opponent team (team-2)
+        final opponentLeader = _teamSummary(
+          id: 'team-2',
+          name: 'Falcons',
+          myRole: 1,
+        );
+        final detailsOpponent = MatchDetailsModel(
+          match: match,
+          myTeam: opponentLeader,
+        );
+        expect(detailsOpponent.canVerifyResult, isTrue);
 
-      // Submitting team leader cannot verify their own submission
-      final detailsSubmitting = MatchDetailsModel(match: match, myTeam: myTeam); // team-1
-      expect(detailsSubmitting.canVerifyResult, isFalse);
-    });
+        // Submitting team leader cannot verify their own submission
+        final detailsSubmitting = MatchDetailsModel(
+          match: match,
+          myTeam: myTeam,
+        ); // team-1
+        expect(detailsSubmitting.canVerifyResult, isFalse);
+      },
+    );
 
-    test('25. ChallengeDetailsModel canRespond requires open, my turn, leader, and matching team id', () {
-      final challenge = testChallenge(
-        status: ChallengeStatus.pending,
-        isMyTurn: true,
-        currentTurnTeamId: testTeamId,
-      );
-      final details = ChallengeDetailsModel(challenge: challenge, myTeam: myTeam);
-      expect(details.canRespond, isTrue);
-    });
+    test(
+      '25. ChallengeDetailsModel canRespond requires open, my turn, leader, and matching team id',
+      () {
+        final challenge = testChallenge(
+          status: ChallengeStatus.pending,
+          isMyTurn: true,
+          currentTurnTeamId: testTeamId,
+        );
+        final details = ChallengeDetailsModel(
+          challenge: challenge,
+          myTeam: myTeam,
+        );
+        expect(details.canRespond, isTrue);
+      },
+    );
 
     test('26. ChallengeDetailsModel canRespond is false when not my turn', () {
       final challenge = testChallenge(
@@ -360,20 +487,55 @@ void main() {
         isMyTurn: false,
         currentTurnTeamId: 'other-team',
       );
-      final details = ChallengeDetailsModel(challenge: challenge, myTeam: myTeam);
+      final details = ChallengeDetailsModel(
+        challenge: challenge,
+        myTeam: myTeam,
+      );
       expect(details.canRespond, isFalse);
     });
 
-    test('27. ChallengeDetailsModel canRespond is false for ordinary member', () {
-      final challenge = testChallenge(
-        status: ChallengeStatus.pending,
-        isMyTurn: true,
-        currentTurnTeamId: testTeamId,
-      );
-      final ordinaryTeam = _teamSummary(id: testTeamId, name: 'N', myRole: 3);
-      final details = ChallengeDetailsModel(challenge: challenge, myTeam: ordinaryTeam);
-      expect(details.canRespond, isFalse);
-    });
+    test(
+      '27. ChallengeDetailsModel canRespond is false for ordinary member',
+      () {
+        final challenge = testChallenge(
+          status: ChallengeStatus.pending,
+          isMyTurn: true,
+          currentTurnTeamId: testTeamId,
+        );
+        final ordinaryTeam = _teamSummary(id: testTeamId, name: 'N', myRole: 3);
+        final details = ChallengeDetailsModel(
+          challenge: challenge,
+          myTeam: ordinaryTeam,
+        );
+        expect(details.canRespond, isFalse);
+      },
+    );
+
+    test(
+      '28. ChallengeDetailsModel canCancel belongs to the latest offer owner',
+      () {
+        final offeredByOtherTeam = testChallenge(
+          status: ChallengeStatus.pending,
+          isMyTurn: false,
+          currentTurnTeamId: 'other-team',
+        );
+        final details = ChallengeDetailsModel(
+          challenge: offeredByOtherTeam,
+          myTeam: myTeam,
+        );
+        expect(details.canCancel, isTrue);
+
+        final myTurn = testChallenge(
+          status: ChallengeStatus.counterProposed,
+          isMyTurn: true,
+          currentTurnTeamId: testTeamId,
+        );
+        expect(
+          ChallengeDetailsModel(challenge: myTurn, myTeam: myTeam).canCancel,
+          isFalse,
+        );
+      },
+    );
   });
 
   group('Request Bodies Serialization Tests', () {
@@ -475,7 +637,9 @@ void main() {
         durationMinutes: 60,
       );
       final challenge = testChallenge();
-      when(() => mockUseCase(body)).thenAnswer((_) async => ApiResult.success(challenge));
+      when(
+        () => mockUseCase(body),
+      ).thenAnswer((_) async => ApiResult.success(challenge));
 
       expectLater(
         cubit.stream,
@@ -497,8 +661,11 @@ void main() {
         proposedDateUtc: DateTime.utc(2026, 5, 1, 18),
         durationMinutes: 60,
       );
-      when(() => mockUseCase(body))
-          .thenAnswer((_) async => const ApiResult.failure(AppApiFailure(message: 'errors.challenge_rejected')));
+      when(() => mockUseCase(body)).thenAnswer(
+        (_) async => const ApiResult.failure(
+          AppApiFailure(message: 'errors.challenge_rejected'),
+        ),
+      );
 
       expectLater(
         cubit.stream,
@@ -542,21 +709,30 @@ void main() {
     });
 
     test('39. Initial state is ChallengeResponseInitial', () {
-      final cubit = ChallengeResponseCubit(respondToChallengeUseCase: mockUseCase);
+      final cubit = ChallengeResponseCubit(
+        respondToChallengeUseCase: mockUseCase,
+      );
       expect(cubit.state, const ChallengeResponseState.initial());
       cubit.close();
     });
 
     test('40. accept emits [loading, success]', () async {
-      final cubit = ChallengeResponseCubit(respondToChallengeUseCase: mockUseCase);
+      final cubit = ChallengeResponseCubit(
+        respondToChallengeUseCase: mockUseCase,
+      );
       final challenge = testChallenge(status: ChallengeStatus.accepted);
-      when(() => mockUseCase.accept('ch-1', 't-1')).thenAnswer((_) async => ApiResult.success(challenge));
+      when(
+        () => mockUseCase.accept('ch-1', 't-1'),
+      ).thenAnswer((_) async => ApiResult.success(challenge));
 
       expectLater(
         cubit.stream,
         emitsInOrder([
           const ChallengeResponseState.loading(),
-          ChallengeResponseState.success(challenge, ChallengeResponseAction.accept),
+          ChallengeResponseState.success(
+            challenge,
+            ChallengeResponseAction.accept,
+          ),
         ]),
       );
 
@@ -565,15 +741,22 @@ void main() {
     });
 
     test('41. decline emits [loading, success]', () async {
-      final cubit = ChallengeResponseCubit(respondToChallengeUseCase: mockUseCase);
+      final cubit = ChallengeResponseCubit(
+        respondToChallengeUseCase: mockUseCase,
+      );
       final challenge = testChallenge(status: ChallengeStatus.declined);
-      when(() => mockUseCase.decline('ch-1', 't-1')).thenAnswer((_) async => ApiResult.success(challenge));
+      when(
+        () => mockUseCase.decline('ch-1', 't-1'),
+      ).thenAnswer((_) async => ApiResult.success(challenge));
 
       expectLater(
         cubit.stream,
         emitsInOrder([
           const ChallengeResponseState.loading(),
-          ChallengeResponseState.success(challenge, ChallengeResponseAction.decline),
+          ChallengeResponseState.success(
+            challenge,
+            ChallengeResponseAction.decline,
+          ),
         ]),
       );
 
@@ -582,41 +765,79 @@ void main() {
     });
 
     test('42. counterPropose emits [loading, success]', () async {
-      final cubit = ChallengeResponseCubit(respondToChallengeUseCase: mockUseCase);
+      final cubit = ChallengeResponseCubit(
+        respondToChallengeUseCase: mockUseCase,
+      );
       final date = DateTime.utc(2026, 5, 2, 20);
       final challenge = testChallenge(status: ChallengeStatus.counterProposed);
-      when(() => mockUseCase.counterPropose('ch-1', 't-1', proposedUtc: date, durationMinutes: 90))
-          .thenAnswer((_) async => ApiResult.success(challenge));
+      when(
+        () => mockUseCase.counterPropose(
+          'ch-1',
+          't-1',
+          proposedUtc: date,
+          durationMinutes: 90,
+        ),
+      ).thenAnswer((_) async => ApiResult.success(challenge));
 
       expectLater(
         cubit.stream,
         emitsInOrder([
           const ChallengeResponseState.loading(),
-          ChallengeResponseState.success(challenge, ChallengeResponseAction.counterPropose),
+          ChallengeResponseState.success(
+            challenge,
+            ChallengeResponseAction.counterPropose,
+          ),
         ]),
       );
 
-      await cubit.counterPropose('ch-1', 't-1', proposedUtc: date, durationMinutes: 90);
-      cubit.close();
-    });
-
-    test('43. counterPropose emits [loading, error] on validation failure', () async {
-      final cubit = ChallengeResponseCubit(respondToChallengeUseCase: mockUseCase);
-      final date = DateTime.utc(2026, 5, 2, 20);
-      when(() => mockUseCase.counterPropose(any(), any(), proposedUtc: any(named: 'proposedUtc'), durationMinutes: any(named: 'durationMinutes')))
-          .thenAnswer((_) async => const ApiResult.failure(AppApiFailure(message: 'errors.matches.invalid_duration')));
-
-      expectLater(
-        cubit.stream,
-        emitsInOrder([
-          const ChallengeResponseState.loading(),
-          const ChallengeResponseState.error('errors.matches.invalid_duration'),
-        ]),
+      await cubit.counterPropose(
+        'ch-1',
+        't-1',
+        proposedUtc: date,
+        durationMinutes: 90,
       );
-
-      await cubit.counterPropose('ch-1', 't-1', proposedUtc: date, durationMinutes: 10);
       cubit.close();
     });
+
+    test(
+      '43. counterPropose emits [loading, error] on validation failure',
+      () async {
+        final cubit = ChallengeResponseCubit(
+          respondToChallengeUseCase: mockUseCase,
+        );
+        final date = DateTime.utc(2026, 5, 2, 20);
+        when(
+          () => mockUseCase.counterPropose(
+            any(),
+            any(),
+            proposedUtc: any(named: 'proposedUtc'),
+            durationMinutes: any(named: 'durationMinutes'),
+          ),
+        ).thenAnswer(
+          (_) async => const ApiResult.failure(
+            AppApiFailure(message: 'errors.matches.invalid_duration'),
+          ),
+        );
+
+        expectLater(
+          cubit.stream,
+          emitsInOrder([
+            const ChallengeResponseState.loading(),
+            const ChallengeResponseState.error(
+              'errors.matches.invalid_duration',
+            ),
+          ]),
+        );
+
+        await cubit.counterPropose(
+          'ch-1',
+          't-1',
+          proposedUtc: date,
+          durationMinutes: 10,
+        );
+        cubit.close();
+      },
+    );
   });
 
   group('MatchDetailsCubit & ChallengeDetailsCubit Tests', () {
@@ -637,7 +858,9 @@ void main() {
     test('45. MatchDetailsCubit load emits [loading, success]', () async {
       final cubit = MatchDetailsCubit(getMatchDetailsUseCase: mockMatchUseCase);
       final details = MatchDetailsModel(match: testMatch(), myTeam: myTeam);
-      when(() => mockMatchUseCase('m-1')).thenAnswer((_) async => ApiResult.success(details));
+      when(
+        () => mockMatchUseCase('m-1'),
+      ).thenAnswer((_) async => ApiResult.success(details));
 
       expectLater(
         cubit.stream,
@@ -651,33 +874,53 @@ void main() {
       cubit.close();
     });
 
-    test('46. MatchDetailsCubit load emits [loading, error] on failure', () async {
-      final cubit = MatchDetailsCubit(getMatchDetailsUseCase: mockMatchUseCase);
-      when(() => mockMatchUseCase('m-err'))
-          .thenAnswer((_) async => const ApiResult.failure(AppApiFailure(message: 'errors.not_found')));
+    test(
+      '46. MatchDetailsCubit load emits [loading, error] on failure',
+      () async {
+        final cubit = MatchDetailsCubit(
+          getMatchDetailsUseCase: mockMatchUseCase,
+        );
+        when(() => mockMatchUseCase('m-err')).thenAnswer(
+          (_) async => const ApiResult.failure(
+            AppApiFailure(message: 'errors.not_found'),
+          ),
+        );
 
-      expectLater(
-        cubit.stream,
-        emitsInOrder([
-          const MatchDetailsState.loading(),
-          const MatchDetailsState.error('errors.not_found'),
-        ]),
-      );
+        expectLater(
+          cubit.stream,
+          emitsInOrder([
+            const MatchDetailsState.loading(),
+            const MatchDetailsState.error('errors.not_found'),
+          ]),
+        );
 
-      await cubit.load('m-err');
-      cubit.close();
-    });
+        await cubit.load('m-err');
+        cubit.close();
+      },
+    );
 
-    test('47. ChallengeDetailsCubit initial state is ChallengeDetailsInitial', () {
-      final cubit = ChallengeDetailsCubit(getChallengeDetailsUseCase: mockChallengeUseCase);
-      expect(cubit.state, const ChallengeDetailsState.initial());
-      cubit.close();
-    });
+    test(
+      '47. ChallengeDetailsCubit initial state is ChallengeDetailsInitial',
+      () {
+        final cubit = ChallengeDetailsCubit(
+          getChallengeDetailsUseCase: mockChallengeUseCase,
+        );
+        expect(cubit.state, const ChallengeDetailsState.initial());
+        cubit.close();
+      },
+    );
 
     test('48. ChallengeDetailsCubit load emits [loading, success]', () async {
-      final cubit = ChallengeDetailsCubit(getChallengeDetailsUseCase: mockChallengeUseCase);
-      final details = ChallengeDetailsModel(challenge: testChallenge(), myTeam: myTeam);
-      when(() => mockChallengeUseCase('ch-1')).thenAnswer((_) async => ApiResult.success(details));
+      final cubit = ChallengeDetailsCubit(
+        getChallengeDetailsUseCase: mockChallengeUseCase,
+      );
+      final details = ChallengeDetailsModel(
+        challenge: testChallenge(),
+        myTeam: myTeam,
+      );
+      when(
+        () => mockChallengeUseCase('ch-1'),
+      ).thenAnswer((_) async => ApiResult.success(details));
 
       expectLater(
         cubit.stream,
@@ -691,22 +934,30 @@ void main() {
       cubit.close();
     });
 
-    test('49. ChallengeDetailsCubit load emits [loading, error] on failure', () async {
-      final cubit = ChallengeDetailsCubit(getChallengeDetailsUseCase: mockChallengeUseCase);
-      when(() => mockChallengeUseCase('ch-err'))
-          .thenAnswer((_) async => const ApiResult.failure(AppApiFailure(message: 'errors.not_found')));
+    test(
+      '49. ChallengeDetailsCubit load emits [loading, error] on failure',
+      () async {
+        final cubit = ChallengeDetailsCubit(
+          getChallengeDetailsUseCase: mockChallengeUseCase,
+        );
+        when(() => mockChallengeUseCase('ch-err')).thenAnswer(
+          (_) async => const ApiResult.failure(
+            AppApiFailure(message: 'errors.not_found'),
+          ),
+        );
 
-      expectLater(
-        cubit.stream,
-        emitsInOrder([
-          const ChallengeDetailsState.loading(),
-          const ChallengeDetailsState.error('errors.not_found'),
-        ]),
-      );
+        expectLater(
+          cubit.stream,
+          emitsInOrder([
+            const ChallengeDetailsState.loading(),
+            const ChallengeDetailsState.error('errors.not_found'),
+          ]),
+        );
 
-      await cubit.load('ch-err');
-      cubit.close();
-    });
+        await cubit.load('ch-err');
+        cubit.close();
+      },
+    );
   });
 
   group('Matches Extra Edge Cases Tests', () {
@@ -741,7 +992,12 @@ void main() {
     });
 
     test('53. MatchModel handles 0-0 draw', () {
-      final match = testMatch(homeTeamId: 't1', homeScore: 0, awayScore: 0, status: MatchModel.completed);
+      final match = testMatch(
+        homeTeamId: 't1',
+        homeScore: 0,
+        awayScore: 0,
+        status: MatchModel.completed,
+      );
       expect(match.resultFor('t1'), MatchResultForTeam.draw);
     });
 
@@ -786,34 +1042,63 @@ void main() {
     });
 
     test('57. ChallengeResponseAction enum values', () {
-      expect(ChallengeResponseAction.values, contains(ChallengeResponseAction.accept));
-      expect(ChallengeResponseAction.values, contains(ChallengeResponseAction.decline));
-      expect(ChallengeResponseAction.values, contains(ChallengeResponseAction.counterPropose));
+      expect(
+        ChallengeResponseAction.values,
+        contains(ChallengeResponseAction.accept),
+      );
+      expect(
+        ChallengeResponseAction.values,
+        contains(ChallengeResponseAction.decline),
+      );
+      expect(
+        ChallengeResponseAction.values,
+        contains(ChallengeResponseAction.counterPropose),
+      );
     });
 
     test('58. MatchVerificationAction enum values', () {
-      expect(MatchVerificationAction.values, contains(MatchVerificationAction.confirm));
-      expect(MatchVerificationAction.values, contains(MatchVerificationAction.dispute));
-    });
-
-    test('59. MatchDetailsModel canSubmitResult is false when match is already Completed', () {
-      final past = DateTime.utc(2026, 1, 1);
-      final match = testMatch(startUtc: past, status: MatchModel.completed, resultStatus: 'Confirmed');
-      final details = MatchDetailsModel(match: match, myTeam: myTeam);
-      expect(details.canSubmitResult(DateTime.utc(2026, 1, 2)), isFalse);
-    });
-
-    test('60. MatchDetailsModel canVerifyResult is false when result is already Confirmed', () {
-      final match = testMatch(
-        homeTeamId: 'team-1',
-        awayTeamId: 'team-2',
-        resultStatus: 'Confirmed',
-        submittedBy: 'team-1',
+      expect(
+        MatchVerificationAction.values,
+        contains(MatchVerificationAction.confirm),
       );
-      final opponentLeader = _teamSummary(id: 'team-2', name: 'Falcons', myRole: 1);
-      final details = MatchDetailsModel(match: match, myTeam: opponentLeader);
-      expect(details.canVerifyResult, isFalse);
+      expect(
+        MatchVerificationAction.values,
+        contains(MatchVerificationAction.dispute),
+      );
     });
+
+    test(
+      '59. MatchDetailsModel canSubmitResult is false when match is already Completed',
+      () {
+        final past = DateTime.utc(2026, 1, 1);
+        final match = testMatch(
+          startUtc: past,
+          status: MatchModel.completed,
+          resultStatus: 'Confirmed',
+        );
+        final details = MatchDetailsModel(match: match, myTeam: myTeam);
+        expect(details.canSubmitResult(DateTime.utc(2026, 1, 2)), isFalse);
+      },
+    );
+
+    test(
+      '60. MatchDetailsModel canVerifyResult is false when result is already Confirmed',
+      () {
+        final match = testMatch(
+          homeTeamId: 'team-1',
+          awayTeamId: 'team-2',
+          resultStatus: 'Confirmed',
+          submittedBy: 'team-1',
+        );
+        final opponentLeader = _teamSummary(
+          id: 'team-2',
+          name: 'Falcons',
+          myRole: 1,
+        );
+        final details = MatchDetailsModel(match: match, myTeam: opponentLeader);
+        expect(details.canVerifyResult, isFalse);
+      },
+    );
 
     test('61. SendChallengeCubit safe when closed during turn', () async {
       final cubit = SendChallengeCubit(sendChallengeUseCase: mockUseCase);
@@ -822,19 +1107,23 @@ void main() {
         return ApiResult.success(testChallenge());
       });
 
-      final f = cubit.send(SendChallengeRequestBody(
-        challengerTeamId: '1',
-        challengedTeamId: '2',
-        proposedDateUtc: DateTime.utc(2026, 1, 1),
-        durationMinutes: 60,
-      ));
+      final f = cubit.send(
+        SendChallengeRequestBody(
+          challengerTeamId: '1',
+          challengedTeamId: '2',
+          proposedDateUtc: DateTime.utc(2026, 1, 1),
+          durationMinutes: 60,
+        ),
+      );
       await cubit.close();
       await f;
       expect(cubit.isClosed, isTrue);
     });
 
     test('62. ChallengeResponseCubit safe when closed during turn', () async {
-      final cubit = ChallengeResponseCubit(respondToChallengeUseCase: mockRespondUseCase);
+      final cubit = ChallengeResponseCubit(
+        respondToChallengeUseCase: mockRespondUseCase,
+      );
       when(() => mockRespondUseCase.accept(any(), any())).thenAnswer((_) async {
         await Future<void>.delayed(const Duration(milliseconds: 10));
         return ApiResult.success(testChallenge());
@@ -860,10 +1149,14 @@ void main() {
     });
 
     test('64. ChallengeDetailsCubit safe when closed during turn', () async {
-      final cubit = ChallengeDetailsCubit(getChallengeDetailsUseCase: mockChallengeUseCase);
+      final cubit = ChallengeDetailsCubit(
+        getChallengeDetailsUseCase: mockChallengeUseCase,
+      );
       when(() => mockChallengeUseCase(any())).thenAnswer((_) async {
         await Future<void>.delayed(const Duration(milliseconds: 10));
-        return ApiResult.success(ChallengeDetailsModel(challenge: testChallenge()));
+        return ApiResult.success(
+          ChallengeDetailsModel(challenge: testChallenge()),
+        );
       });
 
       final f = cubit.load('1');
@@ -872,38 +1165,62 @@ void main() {
       expect(cubit.isClosed, isTrue);
     });
 
-    test('65. ChallengeDetailsModel canRespond is false when challenge is closed', () {
-      final closedChallenge = testChallenge(
-        status: ChallengeStatus.accepted,
-        isMyTurn: true,
-        currentTurnTeamId: testTeamId,
-      );
-      final details = ChallengeDetailsModel(challenge: closedChallenge, myTeam: myTeam);
-      expect(details.canRespond, isFalse);
-    });
+    test(
+      '65. ChallengeDetailsModel canRespond is false when challenge is closed',
+      () {
+        final closedChallenge = testChallenge(
+          status: ChallengeStatus.accepted,
+          isMyTurn: true,
+          currentTurnTeamId: testTeamId,
+        );
+        final details = ChallengeDetailsModel(
+          challenge: closedChallenge,
+          myTeam: myTeam,
+        );
+        expect(details.canRespond, isFalse);
+      },
+    );
 
-    test('66. ChallengeDetailsModel canRespond is false when myTeam is null', () {
-      final challenge = testChallenge(
-        status: ChallengeStatus.pending,
-        isMyTurn: true,
-        currentTurnTeamId: testTeamId,
-      );
-      final details = ChallengeDetailsModel(challenge: challenge, myTeam: null);
-      expect(details.canRespond, isFalse);
-    });
+    test(
+      '66. ChallengeDetailsModel canRespond is false when myTeam is null',
+      () {
+        final challenge = testChallenge(
+          status: ChallengeStatus.pending,
+          isMyTurn: true,
+          currentTurnTeamId: testTeamId,
+        );
+        final details = ChallengeDetailsModel(
+          challenge: challenge,
+          myTeam: null,
+        );
+        expect(details.canRespond, isFalse);
+      },
+    );
 
-    test('67. MatchDetailsModel canSubmitResult is false when myTeam is null', () {
-      final pastStart = DateTime.utc(2026, 1, 1);
-      final match = testMatch(startUtc: pastStart, status: MatchModel.inProgress);
-      final details = MatchDetailsModel(match: match, myTeam: null);
-      expect(details.canSubmitResult(DateTime.utc(2026, 1, 2)), isFalse);
-    });
+    test(
+      '67. MatchDetailsModel canSubmitResult is false when myTeam is null',
+      () {
+        final pastStart = DateTime.utc(2026, 1, 1);
+        final match = testMatch(
+          startUtc: pastStart,
+          status: MatchModel.inProgress,
+        );
+        final details = MatchDetailsModel(match: match, myTeam: null);
+        expect(details.canSubmitResult(DateTime.utc(2026, 1, 2)), isFalse);
+      },
+    );
 
-    test('68. MatchDetailsModel canVerifyResult is false when myTeam is null', () {
-      final match = testMatch(resultStatus: MatchModel.resultPending, submittedBy: 't1');
-      final details = MatchDetailsModel(match: match, myTeam: null);
-      expect(details.canVerifyResult, isFalse);
-    });
+    test(
+      '68. MatchDetailsModel canVerifyResult is false when myTeam is null',
+      () {
+        final match = testMatch(
+          resultStatus: MatchModel.resultPending,
+          submittedBy: 't1',
+        );
+        final details = MatchDetailsModel(match: match, myTeam: null);
+        expect(details.canVerifyResult, isFalse);
+      },
+    );
 
     test('69. MatchModel Scheduled static constant', () {
       expect(MatchModel.scheduled, 'Scheduled');

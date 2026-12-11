@@ -1,4 +1,5 @@
 import '../../../../core/network/api_result.dart';
+import '../../data/models/cancel_challenge_request_body.dart';
 import '../../data/models/respond_to_challenge_request_body.dart';
 import '../../data/models/team_challenge_model.dart';
 import '../challenge_venue_choice.dart';
@@ -34,6 +35,14 @@ class RespondToChallengeUseCase {
       respondingTeamId: teamId,
       action: ChallengeResponseAction.decline,
     ),
+  );
+
+  Future<ApiResult<TeamChallengeModel>> cancel(
+    String challengeId,
+    String teamId,
+  ) => matchesRepo.cancelChallenge(
+    challengeId,
+    CancelChallengeRequestBody(teamId: teamId),
   );
 
   Future<ApiResult<TeamChallengeModel>> counterPropose(

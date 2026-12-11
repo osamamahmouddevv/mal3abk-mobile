@@ -25,6 +25,11 @@ class ChallengeResponseCubit extends Cubit<ChallengeResponseState>
     () => respondToChallengeUseCase.decline(challengeId, teamId),
   );
 
+  Future<void> cancel(String challengeId, String teamId) => _run(
+    ChallengeResponseAction.cancel,
+    () => respondToChallengeUseCase.cancel(challengeId, teamId),
+  );
+
   Future<void> counterPropose(
     String challengeId,
     String teamId, {

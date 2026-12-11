@@ -8,11 +8,21 @@ class PitchAndTimeArgs {
     required this.venueId,
     required this.venueName,
     this.pitchIndex = 0,
+    this.initialPitchId,
+    this.initialDayIndex = 0,
+    this.initialStartUtc,
+    this.matchId,
+    this.teamId,
   });
 
   final String venueId;
   final String venueName;
   final int pitchIndex;
+  final String? initialPitchId;
+  final int initialDayIndex;
+  final DateTime? initialStartUtc;
+  final String? matchId;
+  final String? teamId;
 }
 
 class PitchAndTimeScreen extends StatelessWidget {
@@ -25,5 +35,10 @@ class PitchAndTimeScreen extends StatelessWidget {
     venueId: args.venueId,
     venueName: args.venueName,
     pitchIndex: args.pitchIndex,
+    initialPitchId: args.initialPitchId,
+    initialDayIndex: args.initialDayIndex,
+    initialStartUtc: args.initialStartUtc,
+    matchId: args.matchId,
+    teamId: args.teamId,
   );
 }

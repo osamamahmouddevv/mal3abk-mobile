@@ -1,6 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
 import 'external_venue_model.dart';
+import 'match_booking_receipt_model.dart';
 
 part 'match_model.g.dart';
 
@@ -15,11 +16,14 @@ class MatchModel {
     required this.homeTeamName,
     required this.awayTeamId,
     required this.awayTeamName,
+    this.pitchId,
+    this.venueId,
     this.venueName,
     required this.scheduledStartUtc,
     required this.scheduledEndUtc,
     required this.durationMinutes,
     this.bookingId,
+    this.bookingReceipt,
     required this.status,
     required this.outcome,
     this.homeScore,
@@ -53,11 +57,14 @@ class MatchModel {
   final String homeTeamName;
   final String awayTeamId;
   final String awayTeamName;
+  final String? pitchId;
+  final String? venueId;
   final String? venueName;
   final DateTime scheduledStartUtc;
   final DateTime scheduledEndUtc;
   final int durationMinutes;
   final String? bookingId;
+  final MatchBookingReceiptModel? bookingReceipt;
   final String status;
   final String outcome;
   final int? homeScore;

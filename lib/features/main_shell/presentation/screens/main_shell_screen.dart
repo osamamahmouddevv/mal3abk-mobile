@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
+import '../../../../core/di/service_locator.dart';
 import '../../../../core/routes/app_navigator.dart';
 import '../../../../core/routes/navigation_logger_observer.dart';
 import '../../../../core/routes/tab_root_observer.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/widgets/main_nav_bar_widget.dart';
+import '../../../notifications/presentation/cubit/unread_notifications_cubit.dart';
 import '../../../explore/data/models/explore_filter_model.dart';
 import '../widgets/main_shell_scope_widget.dart';
 import '../widgets/main_tab_navigator_widget.dart';
@@ -76,52 +79,55 @@ class MainShellScreen extends HookWidget {
       tabFade.forward(from: 0);
     }
 
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) return;
-        final navigator = navigatorKeys[currentIndex.value].currentState;
-        if (navigator != null && navigator.canPop()) {
-          navigator.pop();
-        } else if (currentIndex.value != MainShellScopeWidget.homeTab) {
-          currentIndex.value = MainShellScopeWidget.homeTab;
-        } else {
-          SystemNavigator.pop();
-        }
-      },
-      child: MainShellScopeWidget(
-        onSwitchTab: switchTab,
-        exploreRequest: exploreRequest,
-        child: Scaffold(
-          backgroundColor: AppColors.pageBackground,
-          // The nav bar floats over the page: content scrolls behind its
-          // frosted glass, and lists add its height as bottom padding.
-          extendBody: true,
-          bottomNavigationBar: isAtTabRoot
-              ? MainNavBarWidget(
-                  currentIndex: currentIndex.value,
-                  onTap: switchTab,
-                )
-              : null,
-          body: FadeTransition(
-            opacity: tabCurve,
-            child: SlideTransition(
-              position: tabRise,
-              child: IndexedStack(
-                index: currentIndex.value,
-                children: [
-                  for (var i = 0; i < tabs.length; i++)
-                    if (visitedTabs.value.contains(i))
-                      MainTabNavigatorWidget(
-                        navigatorKey: navigatorKeys[i],
-                        initialRoute: tabs[i],
-                        observer: observers[i],
-                        rootObserver: rootObservers[i],
-                        isActive: i == currentIndex.value,
-                      )
-                    else
-                      const Offstage(),
-                ],
+    return BlocProvider<UnreadNotificationsCubit>(
+      create: (_) => sl<UnreadNotificationsCubit>()..refresh(),
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) return;
+          final navigator = navigatorKeys[currentIndex.value].currentState;
+          if (navigator != null && navigator.canPop()) {
+            navigator.pop();
+          } else if (currentIndex.value != MainShellScopeWidget.homeTab) {
+            currentIndex.value = MainShellScopeWidget.homeTab;
+          } else {
+            SystemNavigator.pop();
+          }
+        },
+        child: MainShellScopeWidget(
+          onSwitchTab: switchTab,
+          exploreRequest: exploreRequest,
+          child: Scaffold(
+            backgroundColor: AppColors.pageBackground,
+            // The nav bar floats over the page: content scrolls behind its
+            // frosted glass, and lists add its height as bottom padding.
+            extendBody: true,
+            bottomNavigationBar: isAtTabRoot
+                ? MainNavBarWidget(
+                    currentIndex: currentIndex.value,
+                    onTap: switchTab,
+                  )
+                : null,
+            body: FadeTransition(
+              opacity: tabCurve,
+              child: SlideTransition(
+                position: tabRise,
+                child: IndexedStack(
+                  index: currentIndex.value,
+                  children: [
+                    for (var i = 0; i < tabs.length; i++)
+                      if (visitedTabs.value.contains(i))
+                        MainTabNavigatorWidget(
+                          navigatorKey: navigatorKeys[i],
+                          initialRoute: tabs[i],
+                          observer: observers[i],
+                          rootObserver: rootObservers[i],
+                          isActive: i == currentIndex.value,
+                        )
+                      else
+                        const Offstage(),
+                  ],
+                ),
               ),
             ),
           ),

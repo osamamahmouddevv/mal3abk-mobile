@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/utils/safe_emit_cubit_mixin.dart';
@@ -14,12 +16,18 @@ class TacticalBoardCubit extends Cubit<TacticalBoardState>
   final TacticsRepo tacticsRepo;
   late String teamId;
   late List<String> squad;
+  TacticsBoardModel? _queuedBoard;
+  bool _isSaving = false;
 
-  Future<void> load(String teamId, List<String> squadPlayerIds) async {
+  Future<void> load(
+    String teamId,
+    List<String> squadPlayerIds, [
+    TacticsBoardModel? savedBoard,
+  ]) async {
     this.teamId = teamId;
     squad = squadPlayerIds;
     emitIfOpen(const TacticalBoardState.loading());
-    final saved = await tacticsRepo.load(teamId);
+    final saved = savedBoard ?? await tacticsRepo.load(teamId);
     final size = saved?.playersPerSide ?? defaultSize(squad.length);
     final formation = saved?.formation ?? FormationModel.forSize(size).first;
     emitIfOpen(
@@ -28,6 +36,7 @@ class TacticalBoardCubit extends Cubit<TacticalBoardState>
         null,
       ),
     );
+    if (savedBoard == null && saved != null) _queueSave(saved);
   }
 
   void changeSize(int playersPerSide) =>
@@ -55,6 +64,12 @@ class TacticalBoardCubit extends Cubit<TacticalBoardState>
       return;
     }
     swap(selected, slot);
+  }
+
+  void selectSlot(int slot) {
+    final current = state;
+    if (current is! TacticalBoardSuccess || slot < 0) return;
+    emitIfOpen(TacticalBoardState.success(current.board, slot));
   }
 
   void swap(int from, int to) {
@@ -106,7 +121,33 @@ class TacticalBoardCubit extends Cubit<TacticalBoardState>
 
   void persist(TacticsBoardModel board) {
     emitIfOpen(TacticalBoardState.success(board, null));
-    tacticsRepo.save(teamId, board);
+    _queueSave(board);
+  }
+
+  /// Keep writes ordered so a quick series of swaps cannot leave an older
+  /// formation as the last response to reach the server.
+  void _queueSave(TacticsBoardModel board) {
+    _queuedBoard = board;
+    if (_isSaving) return;
+    _isSaving = true;
+    unawaited(_drainSaves());
+  }
+
+  Future<void> _drainSaves() async {
+    while (_queuedBoard != null) {
+      final board = _queuedBoard!;
+      _queuedBoard = null;
+      await _save(board);
+    }
+    _isSaving = false;
+  }
+
+  Future<void> _save(TacticsBoardModel board) async {
+    try {
+      await tacticsRepo.save(teamId, board);
+    } catch (_) {
+      // The board stays visible locally; the next profile refresh will reconcile it.
+    }
   }
 
   static int defaultSize(int squadSize) => squadSize >= 11

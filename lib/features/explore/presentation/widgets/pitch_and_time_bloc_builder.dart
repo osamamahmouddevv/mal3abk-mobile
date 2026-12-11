@@ -16,12 +16,22 @@ class PitchAndTimeBlocBuilder extends StatelessWidget {
     required this.venueId,
     required this.venueName,
     required this.pitchIndex,
+    this.initialPitchId,
+    required this.initialDayIndex,
+    this.initialStartUtc,
+    this.matchId,
+    this.teamId,
     super.key,
   });
 
   final String venueId;
   final String venueName;
   final int pitchIndex;
+  final String? initialPitchId;
+  final int initialDayIndex;
+  final DateTime? initialStartUtc;
+  final String? matchId;
+  final String? teamId;
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +48,16 @@ class PitchAndTimeBlocBuilder extends StatelessWidget {
             title: message.tr(context: context),
             description: '',
             actionText: 'common.retry'.tr(context: context),
-            onActionTap: () => context
-                .read<PitchBookingCubit>()
-                .loadAvailability(venueId, pitchIndex: pitchIndex),
+            onActionTap: () =>
+                context.read<PitchBookingCubit>().loadAvailability(
+                  venueId,
+                  dayIndex: initialDayIndex,
+                  pitchIndex: pitchIndex,
+                  initialPitchId: initialPitchId,
+                  initialStartUtc: initialStartUtc,
+                  matchId: matchId,
+                  teamId: teamId,
+                ),
           ),
         ),
         _ => Scaffold(

@@ -19,6 +19,10 @@ enum ChallengeStatus {
   expired,
 }
 
+extension ChallengeStatusApiValue on ChallengeStatus {
+  int get apiValue => index + 1;
+}
+
 @JsonSerializable()
 class TeamChallengeModel {
   const TeamChallengeModel({

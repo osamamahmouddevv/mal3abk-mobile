@@ -38,10 +38,23 @@ class CustomBottomNavBarItemWidget extends HookWidget {
       initialValue: 1,
     );
     final wasSelected = usePrevious(isSelected);
+    final attention = useAnimationController(
+      duration: const Duration(milliseconds: 520),
+      initialValue: 0,
+    );
     useEffect(() {
       if (isSelected && wasSelected == false) hop.forward(from: 0);
       return null;
     }, [isSelected]);
+    useEffect(() {
+      if (item.attention) {
+        attention.repeat(reverse: true);
+      } else {
+        attention.stop();
+        attention.value = 0;
+      }
+      return null;
+    }, [item.attention]);
 
     return Material(
       type: MaterialType.transparency,
@@ -66,17 +79,81 @@ class CustomBottomNavBarItemWidget extends HookWidget {
                   scale: isSelected ? 1.12 : 1,
                   duration: duration,
                   curve: AppAnimations.spring,
-                  child: TweenAnimationBuilder<Color?>(
-                    tween: ColorTween(end: color),
-                    duration: duration,
-                    builder: (_, value, _) => SvgPicture.asset(
-                      item.iconAsset,
-                      width: 22.r,
-                      height: 22.r,
-                      colorFilter: ColorFilter.mode(
-                        value ?? color,
-                        BlendMode.srcIn,
-                      ),
+                  child: AnimatedBuilder(
+                    animation: attention,
+                    builder: (context, child) {
+                      final angle = item.attention
+                          ? 0.12 * (attention.value * 2 - 1)
+                          : 0.0;
+                      return Transform.rotate(angle: angle, child: child);
+                    },
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        TweenAnimationBuilder<Color?>(
+                          tween: ColorTween(end: color),
+                          duration: duration,
+                          builder: (_, value, _) => SvgPicture.asset(
+                            item.iconAsset,
+                            width: 22.r,
+                            height: 22.r,
+                            colorFilter: ColorFilter.mode(
+                              value ?? color,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                        ),
+                        if (item.attention)
+                          PositionedDirectional(
+                            top: -13.r,
+                            end: -14.r,
+                            child: Container(
+                              width: 17.r,
+                              height: 17.r,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: AppColors.accentGold,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: AppColors.white,
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: Icon(
+                                Icons.notifications_active_rounded,
+                                color: AppColors.goldDark,
+                                size: 10.r,
+                              ),
+                            ),
+                          ),
+                        if (item.badgeCount > 0)
+                          PositionedDirectional(
+                            top: -9.r,
+                            end: -11.r,
+                            child: Container(
+                              constraints: BoxConstraints(minWidth: 16.r),
+                              height: 16.r,
+                              padding: EdgeInsets.symmetric(horizontal: 4.w),
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: AppColors.brandRed,
+                                borderRadius: BorderRadius.circular(8.r),
+                                border: Border.all(
+                                  color: AppColors.white,
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: Text(
+                                item.badgeCount > 99
+                                    ? '99+'
+                                    : '${item.badgeCount}',
+                                style: AppTextStyles.font11Bold.copyWith(
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),

@@ -15,6 +15,7 @@ TeamMemberModel _$TeamMemberModelFromJson(Map<String, dynamic> json) =>
       position: json['position'] as String?,
       joinedAtUtc: DateTime.parse(json['joinedAtUtc'] as String),
       playerName: json['playerName'] as String?,
+      avatarUrl: json['avatarUrl'] as String?,
     );
 
 Map<String, dynamic> _$TeamMemberModelToJson(TeamMemberModel instance) =>
@@ -26,4 +27,5 @@ Map<String, dynamic> _$TeamMemberModelToJson(TeamMemberModel instance) =>
       'position': instance.position,
       'joinedAtUtc': instance.joinedAtUtc.toIso8601String(),
       'playerName': instance.playerName,
+      'avatarUrl': instance.avatarUrl,
     };

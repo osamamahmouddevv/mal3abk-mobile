@@ -132,6 +132,22 @@ void main() {
       expect(d.inviteCode, isNull);
     });
 
+    test('team roster keeps the public player avatar URL', () {
+      final member = TeamMemberModel.fromJson({
+        'id': 'm',
+        'playerId': 'p',
+        'role': 3,
+        'jerseyNumber': null,
+        'position': null,
+        'joinedAtUtc': '2026-11-14T08:00:00Z',
+        'playerName': 'Player',
+        'avatarUrl': '/media/avatars/p.jpg',
+      });
+
+      expect(member.avatarUrl, '/media/avatars/p.jpg');
+      expect(member.toJson()['avatarUrl'], '/media/avatars/p.jpg');
+    });
+
     test('invitation with an expiry', () {
       final i = TeamInvitationModel.fromJson({
         'teamId': 't',

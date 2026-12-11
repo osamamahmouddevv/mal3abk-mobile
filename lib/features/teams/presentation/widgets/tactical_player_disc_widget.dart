@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/utils/media_url.dart';
 
 /// A jersey disc on the board. Drag it onto another disc, or tap two discs, to swap.
 class TacticalPlayerDiscWidget extends StatelessWidget {
@@ -12,6 +14,7 @@ class TacticalPlayerDiscWidget extends StatelessWidget {
     required this.slot,
     required this.label,
     required this.name,
+    this.avatarUrl,
     required this.isSelected,
     required this.isGoalkeeper,
     required this.onTap,
@@ -22,6 +25,7 @@ class TacticalPlayerDiscWidget extends StatelessWidget {
   final int slot;
   final String label;
   final String name;
+  final String? avatarUrl;
   final bool isSelected;
   final bool isGoalkeeper;
   final VoidCallback onTap;
@@ -50,11 +54,10 @@ class TacticalPlayerDiscWidget extends StatelessWidget {
                 width: isSelected ? 3 : 2,
               ),
             ),
-            child: Text(
-              label,
-              style: AppTextStyles.font13SemiBold.copyWith(
-                color: isGoalkeeper ? AppColors.brandNavy : AppColors.white,
-              ),
+            child: _PlayerAvatar(
+              avatarUrl: avatarUrl,
+              label: label,
+              isGoalkeeper: isGoalkeeper,
             ),
           ),
           hSpace(2),
@@ -94,6 +97,42 @@ class TacticalPlayerDiscWidget extends StatelessWidget {
             child: disc,
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _PlayerAvatar extends StatelessWidget {
+  const _PlayerAvatar({
+    required this.avatarUrl,
+    required this.label,
+    required this.isGoalkeeper,
+  });
+
+  final String? avatarUrl;
+  final String label;
+  final bool isGoalkeeper;
+
+  @override
+  Widget build(BuildContext context) {
+    final url = MediaUrl.resolve(avatarUrl);
+    final fallback = Text(
+      label,
+      style: AppTextStyles.font13SemiBold.copyWith(
+        color: isGoalkeeper ? AppColors.brandNavy : AppColors.white,
+      ),
+    );
+
+    if (url == null || url.isEmpty) return fallback;
+
+    return ClipOval(
+      child: CachedNetworkImage(
+        imageUrl: url,
+        width: 40.r,
+        height: 40.r,
+        fit: BoxFit.cover,
+        placeholder: (_, _) => fallback,
+        errorWidget: (_, _, _) => fallback,
       ),
     );
   }

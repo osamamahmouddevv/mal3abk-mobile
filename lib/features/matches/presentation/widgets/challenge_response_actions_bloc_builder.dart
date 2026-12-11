@@ -31,9 +31,9 @@ class ChallengeResponseActionsBlocBuilder extends StatelessWidget {
       final navigator = Navigator.of(context, rootNavigator: true);
       CustomDialogWidget.show<void>(
         context: context,
-        title: t('decline_confirm_title'),
-        description: t('decline_confirm_desc'),
-        primaryActionText: 'matches.decline_challenge'.tr(context: context),
+        title: t('apologize_confirm_title'),
+        description: t('apologize_confirm_desc'),
+        primaryActionText: 'matches.apologize_to_team'.tr(context: context),
         secondaryActionText: 'common.cancel'.tr(context: context),
         isDestructive: true,
         onPrimaryAction: () {
@@ -44,9 +44,41 @@ class ChallengeResponseActionsBlocBuilder extends StatelessWidget {
       );
     }
 
+    void confirmCancel() {
+      final navigator = Navigator.of(context, rootNavigator: true);
+      CustomDialogWidget.show<void>(
+        context: context,
+        title: t('cancel_confirm_title'),
+        description: t('cancel_confirm_desc'),
+        primaryActionText: t('cancel_challenge'),
+        secondaryActionText: 'common.cancel'.tr(context: context),
+        isDestructive: true,
+        onPrimaryAction: () {
+          navigator.pop();
+          cubit.cancel(challengeId, teamId);
+        },
+        onSecondaryAction: navigator.pop,
+      );
+    }
+
     return BlocBuilder<ChallengeResponseCubit, ChallengeResponseState>(
       builder: (context, state) {
         final busy = state is ChallengeResponseLoading;
+        if (details.canCancel) {
+          return CustomButton(
+            text: t('cancel_challenge'),
+            type: CustomButtonType.outline,
+            height: 50.h,
+            borderRadius: 12,
+            borderColor: AppColors.redBorder,
+            enabled: !busy,
+            isLoading: busy,
+            textStyle: AppTextStyles.font15SemiBold.copyWith(
+              color: AppColors.redText,
+            ),
+            onTap: confirmCancel,
+          );
+        }
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -55,7 +87,7 @@ class ChallengeResponseActionsBlocBuilder extends StatelessWidget {
               children: [
                 Expanded(
                   child: CustomButton(
-                    text: 'matches.decline_challenge'.tr(context: context),
+                    text: 'matches.apologize_to_team'.tr(context: context),
                     type: CustomButtonType.outline,
                     height: 50.h,
                     borderRadius: 12,

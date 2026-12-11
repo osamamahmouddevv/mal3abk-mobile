@@ -12,11 +12,13 @@ class MatchResultBlocListener extends StatelessWidget {
   const MatchResultBlocListener({
     required this.onSuccess,
     required this.child,
+    this.showSuccessMessage = true,
     super.key,
   });
 
   final VoidCallback onSuccess;
   final Widget child;
+  final bool showSuccessMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -25,11 +27,13 @@ class MatchResultBlocListener extends StatelessWidget {
         switch (state) {
           case MatchResultSuccess(:final action):
             HapticFeedback.mediumImpact();
-            AppTopSnackBar.showSuccess(
-              context,
-              'matches.match.results.${action.name}'.tr(context: context),
-            );
             onSuccess();
+            if (showSuccessMessage && context.mounted) {
+              AppTopSnackBar.showSuccess(
+                context,
+                'matches.match.results.${action.name}'.tr(context: context),
+              );
+            }
           case MatchResultError(:final message):
             HapticFeedback.heavyImpact();
             AppTopSnackBar.showError(context, message.tr(context: context));

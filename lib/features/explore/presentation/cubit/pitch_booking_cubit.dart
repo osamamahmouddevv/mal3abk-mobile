@@ -10,6 +10,7 @@ import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../../booking/data/models/booking_quote_request_body.dart';
 import '../../../booking/data/models/create_booking_request_body.dart';
 import '../../../booking/domain/use_cases/create_booking_use_case.dart';
+import '../../../booking/domain/use_cases/create_match_booking_use_case.dart';
 import '../../../booking/domain/use_cases/get_booking_quote_use_case.dart';
 import '../../data/models/venue_availability_model.dart';
 import '../../domain/use_cases/get_venue_availability_use_case.dart';
@@ -22,6 +23,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     required this.getVenueAvailabilityUseCase,
     required this.getBookingQuoteUseCase,
     required this.createBookingUseCase,
+    this.createMatchBookingUseCase,
     this.realtime,
   }) : super(const PitchBookingInitial()) {
     _subscriptions = [
@@ -33,6 +35,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
   final GetVenueAvailabilityUseCase getVenueAvailabilityUseCase;
   final GetBookingQuoteUseCase getBookingQuoteUseCase;
   final CreateBookingUseCase createBookingUseCase;
+  final CreateMatchBookingUseCase? createMatchBookingUseCase;
 
   /// Live slot changes; without it the screen still works, just not live.
   final RealtimeService? realtime;
@@ -45,6 +48,9 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
 
   final IdempotencyKeys _idempotencyKeys = IdempotencyKeys();
   String? _currentVenueId;
+  String? _matchId;
+  String? _teamId;
+  DateTime? _initialStartUtc;
   late final List<StreamSubscription<Object?>> _subscriptions;
 
   /// The venue day followed live (venue id, business date).
@@ -64,8 +70,15 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     String venueId, {
     int dayIndex = 0,
     int pitchIndex = 0,
+    String? initialPitchId,
+    DateTime? initialStartUtc,
+    String? matchId,
+    String? teamId,
   }) async {
     _currentVenueId = venueId;
+    _matchId = matchId;
+    _teamId = teamId;
+    _initialStartUtc = initialStartUtc;
     emitIfOpen(const PitchBookingLoading());
 
     final targetDate = CairoTime.today().add(Duration(days: dayIndex));
@@ -76,12 +89,33 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     await availResult.when(
       success: (availability) async {
         SlotModel? initialSlot;
+        var validPitchIndex = pitchIndex < availability.pitches.length
+            ? pitchIndex
+            : 0;
         if (availability.pitches.isNotEmpty) {
-          final validPitchIndex = pitchIndex < availability.pitches.length
-              ? pitchIndex
-              : 0;
+          if (initialPitchId != null) {
+            for (var index = 0; index < availability.pitches.length; index++) {
+              if (availability.pitches[index].pitchId == initialPitchId) {
+                validPitchIndex = index;
+                break;
+              }
+            }
+          }
           final slots = availability.pitches[validPitchIndex].slots;
           for (final s in slots) {
+            final startsAtAgreedTime =
+                _initialStartUtc != null &&
+                DateTime.tryParse(
+                      s.startUtc,
+                    )?.toUtc().isAtSameMomentAs(_initialStartUtc!.toUtc()) ==
+                    true;
+            if (startsAtAgreedTime && s.isAvailable) {
+              initialSlot = s;
+              break;
+            }
+          }
+          for (final s in slots) {
+            if (initialSlot != null) break;
             if (s.isAvailable) {
               initialSlot = s;
               break;
@@ -91,7 +125,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
 
         final loadedState = PitchBookingLoaded(
           availability: availability,
-          selectedPitchIndex: pitchIndex,
+          selectedPitchIndex: validPitchIndex,
           selectedDayIndex: dayIndex,
           selectedSlot: initialSlot,
         );
@@ -299,16 +333,25 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     final operation =
         'create:${pitch.pitchId}:${slot.startUtc}:${quote.quoteToken}';
     final idempotencyKey = _idempotencyKeys.keyFor(operation);
-    final result = await createBookingUseCase(
-      body: CreateBookingRequestBody(
-        pitchId: pitch.pitchId,
-        startUtc: slot.startUtc,
-        endUtc: slot.endUtc,
-        quoteToken: quote.quoteToken,
-        expectedPrice: quote.total,
-      ),
-      idempotencyKey: idempotencyKey,
+    final body = CreateBookingRequestBody(
+      pitchId: pitch.pitchId,
+      startUtc: slot.startUtc,
+      endUtc: slot.endUtc,
+      quoteToken: quote.quoteToken,
+      expectedPrice: quote.total,
     );
+    final result =
+        _matchId != null && _teamId != null && createMatchBookingUseCase != null
+        ? await createMatchBookingUseCase!(
+            matchId: _matchId!,
+            teamId: _teamId!,
+            body: body,
+            idempotencyKey: idempotencyKey,
+          )
+        : await createBookingUseCase(
+            body: body,
+            idempotencyKey: idempotencyKey,
+          );
 
     final updated = state;
     if (updated is! PitchBookingLoaded) return false;

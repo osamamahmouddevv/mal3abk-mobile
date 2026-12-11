@@ -12,6 +12,7 @@ class TeamMemberModel {
     this.position,
     required this.joinedAtUtc,
     this.playerName,
+    this.avatarUrl,
   });
 
   final String id;
@@ -21,6 +22,7 @@ class TeamMemberModel {
   final String? position;
   final DateTime joinedAtUtc;
   final String? playerName;
+  final String? avatarUrl;
 
   bool get isCaptain => role == 1;
 

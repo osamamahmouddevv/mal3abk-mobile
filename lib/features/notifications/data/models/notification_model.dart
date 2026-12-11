@@ -10,6 +10,7 @@ class NotificationModel {
     required this.category,
     required this.title,
     required this.body,
+    this.data = const {},
     this.deepLink,
     required this.isRead,
     required this.createdAtUtc,
@@ -20,6 +21,7 @@ class NotificationModel {
   final String category;
   final String title;
   final String body;
+  final Map<String, String> data;
   final String? deepLink;
   final bool isRead;
   final DateTime createdAtUtc;
@@ -30,6 +32,7 @@ class NotificationModel {
     category: category,
     title: title,
     body: body,
+    data: data,
     deepLink: deepLink,
     isRead: true,
     createdAtUtc: createdAtUtc,

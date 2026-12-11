@@ -34,6 +34,10 @@ class TeamChallengesSectionWidget extends StatelessWidget {
             context: context,
             args: [challenges.length.toLocalizedDigits(lang)],
           ),
+          actionText: 'teams.challenges.all'.tr(context: context),
+          onAction: () => Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.teamChallenges, arguments: teamId),
         ),
         hSpace(12),
         CustomCardWidget(

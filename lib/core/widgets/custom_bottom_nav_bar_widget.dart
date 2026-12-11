@@ -9,10 +9,17 @@ import '../styles/app_shadows.dart';
 import 'custom_bottom_nav_bar_item_widget.dart';
 
 class CustomBottomNavBarItem {
-  const CustomBottomNavBarItem({required this.title, required this.iconAsset});
+  const CustomBottomNavBarItem({
+    required this.title,
+    required this.iconAsset,
+    this.badgeCount = 0,
+    this.attention = false,
+  });
 
   final String title;
   final String iconAsset;
+  final int badgeCount;
+  final bool attention;
 }
 
 class CustomBottomNavBarWidget extends StatelessWidget {

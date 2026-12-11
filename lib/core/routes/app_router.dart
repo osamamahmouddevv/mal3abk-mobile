@@ -54,9 +54,11 @@ import '../../features/settings/presentation/cubit/notification_preferences_cubi
 import '../../features/settings/presentation/cubit/sessions_cubit.dart';
 import '../../features/settings/presentation/screens/active_sessions_screen.dart';
 import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
-import '../../features/notifications/presentation/cubit/unread_notifications_cubit.dart';
 import '../../features/matches/presentation/cubit/challenge_details_cubit.dart';
 import '../../features/matches/presentation/cubit/challenge_response_cubit.dart';
+import '../../features/matches/presentation/cubit/cancel_match_cubit.dart';
+import '../../features/matches/presentation/cubit/all_challenges_cubit.dart';
+import '../../features/matches/presentation/cubit/team_challenges_cubit.dart';
 import '../../features/matches/presentation/cubit/match_details_cubit.dart';
 import '../../features/matches/presentation/cubit/match_result_cubit.dart';
 import '../../features/matches/presentation/cubit/send_challenge_cubit.dart';
@@ -64,6 +66,7 @@ import '../../features/matches/presentation/screens/challenge_details_screen.dar
 import '../../features/matches/presentation/screens/challenge_team_screen.dart';
 import '../../features/matches/presentation/screens/match_details_screen.dart';
 import '../../features/matches/presentation/screens/submit_result_screen.dart';
+import '../../features/matches/presentation/screens/team_challenges_screen.dart';
 import '../../features/notifications/presentation/screens/notification_detail_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/onboarding/presentation/cubit/profile_setup_cubit.dart';
@@ -80,7 +83,9 @@ import '../../features/phone_change/presentation/screens/recover_phone_screen.da
 import '../../features/phone_change/presentation/screens/verify_new_phone_screen.dart';
 import '../../features/phone_change/presentation/screens/verify_old_phone_screen.dart';
 import '../../features/profile/presentation/cubit/profile_cubit.dart';
+import '../../features/profile/presentation/cubit/public_player_profile_cubit.dart';
 import '../../features/profile/presentation/screens/my_profile_screen.dart';
+import '../../features/profile/presentation/screens/public_player_profile_screen.dart';
 import '../../features/settings/presentation/screens/help_and_support_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
 import '../../features/splash/presentation/cubit/splash_cubit.dart';
@@ -267,9 +272,6 @@ class AppRouter {
               BlocProvider<HomeTeamActivityCubit>(
                 create: (_) => sl<HomeTeamActivityCubit>()..load(),
               ),
-              BlocProvider<UnreadNotificationsCubit>(
-                create: (_) => sl<UnreadNotificationsCubit>()..refresh(),
-              ),
               BlocProvider<ChatUnreadCubit>(
                 create: (_) => sl<ChatUnreadCubit>()..load(),
               ),
@@ -386,9 +388,16 @@ class AppRouter {
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => BlocProvider<PitchBookingCubit>(
-            create: (_) =>
-                sl<PitchBookingCubit>()
-                  ..loadAvailability(args.venueId, pitchIndex: args.pitchIndex),
+            create: (_) => sl<PitchBookingCubit>()
+              ..loadAvailability(
+                args.venueId,
+                dayIndex: args.initialDayIndex,
+                pitchIndex: args.pitchIndex,
+                initialPitchId: args.initialPitchId,
+                initialStartUtc: args.initialStartUtc,
+                matchId: args.matchId,
+                teamId: args.teamId,
+              ),
             child: PitchAndTimeScreen(args: args),
           ),
         );
@@ -487,6 +496,13 @@ class AppRouter {
               ),
               BlocProvider<DiscoverTeamsCubit>(
                 create: (_) => sl<DiscoverTeamsCubit>()..load(),
+              ),
+              BlocProvider<AllChallengesCubit>(
+                create: (_) => sl<AllChallengesCubit>()..load(),
+              ),
+              BlocProvider<JoinTeamCubit>(create: (_) => sl<JoinTeamCubit>()),
+              BlocProvider<NotificationsCubit>(
+                create: (_) => sl<NotificationsCubit>()..load(),
               ),
             ],
             child: const MyTeamsScreen(),
@@ -648,7 +664,9 @@ class AppRouter {
           settings: settings,
           builder: (_) => BlocProvider<TacticalBoardCubit>(
             create: (_) => sl<TacticalBoardCubit>()
-              ..load(profile.id, [for (final m in profile.roster) m.playerId]),
+              ..load(profile.id, [
+                for (final m in profile.roster) m.playerId,
+              ], profile.tactics),
             child: TacticalBoardScreen(profile: profile),
           ),
         );
@@ -684,8 +702,22 @@ class AppRouter {
               BlocProvider<ChallengeResponseCubit>(
                 create: (_) => sl<ChallengeResponseCubit>(),
               ),
+              BlocProvider<CancelMatchCubit>(
+                create: (_) => sl<CancelMatchCubit>(),
+              ),
             ],
             child: ChallengeDetailsScreen(challengeId: challengeId),
+          ),
+        );
+
+      case AppRoutes.teamChallenges:
+        final teamId = settings.arguments;
+        if (teamId is! String) return _errorRoute('Missing team id');
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<TeamChallengesCubit>(
+            create: (_) => sl<TeamChallengesCubit>()..load(teamId),
+            child: TeamChallengesScreen(teamId: teamId),
           ),
         );
 
@@ -709,7 +741,9 @@ class AppRouter {
 
       case AppRoutes.submitResult:
         final details = settings.arguments;
-        if (details is! MatchDetailsModel || details.myTeam == null) {
+        if (details is! MatchDetailsModel ||
+            details.myTeam == null ||
+            !details.canSubmitResult(DateTime.now().toUtc())) {
           return _errorRoute('Missing match');
         }
         return MaterialPageRoute<bool>(
@@ -726,6 +760,17 @@ class AppRouter {
           builder: (_) => BlocProvider<ProfileCubit>(
             create: (_) => sl<ProfileCubit>()..fetchProfile(),
             child: const MyProfileScreen(),
+          ),
+        );
+
+      case AppRoutes.playerProfile:
+        final playerId = settings.arguments;
+        if (playerId is! String) return _errorRoute('Missing player id');
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider<PublicPlayerProfileCubit>(
+            create: (_) => sl<PublicPlayerProfileCubit>()..load(playerId),
+            child: PublicPlayerProfileScreen(playerId: playerId),
           ),
         );
 

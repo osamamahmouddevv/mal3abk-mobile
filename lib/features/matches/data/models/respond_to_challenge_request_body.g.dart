@@ -42,4 +42,5 @@ const _$ChallengeResponseActionEnumMap = {
   ChallengeResponseAction.accept: 1,
   ChallengeResponseAction.decline: 2,
   ChallengeResponseAction.counterPropose: 3,
+  ChallengeResponseAction.cancel: 4,
 };

@@ -4,6 +4,10 @@ import '../../../../core/network/api_result.dart';
 import '../../domain/repos/matches_repo.dart';
 import '../apis/matches_api_service.dart';
 import '../models/external_venue_suggestion_model.dart';
+import '../models/cancel_challenge_request_body.dart';
+import '../models/cancel_match_request_body.dart';
+import '../models/global_challenges_page_model.dart';
+import '../models/link_match_booking_request_body.dart';
 import '../models/match_model.dart';
 import '../models/match_page_model.dart';
 import '../models/respond_to_challenge_request_body.dart';
@@ -41,9 +45,28 @@ class MatchesRepoImpl implements MatchesRepo {
   ) => _guard(() => matchesApiService.respondToChallenge(challengeId, body));
 
   @override
+  Future<ApiResult<TeamChallengeModel>> cancelChallenge(
+    String challengeId,
+    CancelChallengeRequestBody body,
+  ) => _guard(() => matchesApiService.cancelChallenge(challengeId, body));
+
+  @override
   Future<ApiResult<List<TeamChallengeModel>>> getTeamChallenges(
     String teamId,
   ) => _guard(() => matchesApiService.getTeamChallenges(teamId));
+
+  @override
+  Future<ApiResult<GlobalChallengesPageModel>> getAllChallenges({
+    ChallengeStatus? status,
+    int page = 1,
+    int pageSize = 20,
+  }) => _guard(
+    () => matchesApiService.getAllChallenges(
+      status: status?.apiValue,
+      page: page,
+      pageSize: pageSize,
+    ),
+  );
 
   @override
   Future<ApiResult<MatchPageModel>> getUpcomingMatches({String? teamId}) =>
@@ -60,6 +83,26 @@ class MatchesRepoImpl implements MatchesRepo {
   @override
   Future<ApiResult<MatchModel>> getMatch(String matchId) =>
       _guard(() => matchesApiService.getMatch(matchId));
+
+  @override
+  Future<ApiResult<void>> cancelMatch(
+    String matchId, {
+    required String teamId,
+    CancelMatchRequestBody body = const CancelMatchRequestBody(),
+  }) => _guard(() => matchesApiService.cancelMatch(matchId, teamId, body));
+
+  @override
+  Future<ApiResult<MatchModel>> linkMatchBooking(
+    String matchId, {
+    required String teamId,
+    required String bookingId,
+  }) => _guard(
+    () => matchesApiService.linkMatchBooking(
+      matchId,
+      teamId,
+      LinkMatchBookingRequestBody(bookingId: bookingId),
+    ),
+  );
 
   @override
   Future<ApiResult<MatchModel>> setVenueBooked(

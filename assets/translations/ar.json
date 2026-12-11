@@ -122,6 +122,8 @@
       "not_authorized_to_manage_roster": "الكابتن أو النائب بس يقدر يعمل كده.",
       "not_captain": "الكابتن بس يقدر يعمل كده.",
       "not_captain_or_vice_captain": "الكابتن أو النائب بس يقدر يعمل كده.",
+      "invalid_tactics": "خطة التشكيل غير صالحة.",
+      "tactics_player_not_member": "كل لاعب في الخطة لازم يكون عضوًا نشطًا في الفريق.",
       "not_found": "الفريق مش موجود.",
       "not_recruiting": "الفريق مش بيستقبل لاعيبة دلوقتي.",
       "player_already_in_team": "إنت في الفريق ده بالفعل.",
@@ -778,7 +780,12 @@
       "join_code": "انضم بكود",
       "new_team": "فريق جديد",
       "tab_mine": "فرقي",
+      "tab_challenges": "التحديات",
       "tab_discover": "اكتشف فرق",
+      "challenges_title": "كل تحديات الفرق",
+      "challenges_empty": "لسه مفيش تحديات بين الفرق",
+      "challenges_empty_desc": "لما فريقين يتحدوا بعض، الماتش هيظهر هنا.",
+      "challenge_pair": "{} ضد {}",
       "captain": "كابتن",
       "team_page": "صفحة الفريق",
       "manage": "إدارة الأعضاء",
@@ -792,6 +799,11 @@
       "join_code_hint": "معاك كود من الكابتن؟ ادخل بيه"
       ,"global_chat": "الشات العام"
       ,"global_chat_hint": "اتكلم مع لاعيبة من كل مصر"
+      ,"invitation_badge": "دعوة جديدة"
+      ,"invitation_join": "انضم للفريق"
+      ,"invitation_dismiss": "رفض"
+      ,"invitation_joined": "انضممت لفريق {}"
+      ,"invitation_dismissed": "تم إخفاء الدعوة"
     },
     "profile": {
       "goals_for": "أهداف لينا",
@@ -914,6 +926,8 @@
       "title": "طلبات الانضمام ({})"
     },
     "roles": {
+      "captain": "كابتن",
+      "member": "لاعب",
       "vice_captain": "نائب الكابتن"
     },
     "settings": {
@@ -931,7 +945,11 @@
       "bench": "الاحتياطي",
       "bench_hint": "اختار مكان في الملعب وبعدين اختار اللاعب.",
       "empty": "فاضي",
-      "hint": "اضغط على لاعبين لتبديلهم، أو اضغط مطوّل واسحب."
+      "hint": "اضغط لاعب لعرض الكارت واختياره، واضغط لاعب تاني لتبديل المراكز.",
+      "player_card_role": "دور اللاعب",
+      "player_card_position": "المركز",
+      "player_card_profile": "فتح البروفايل",
+      "player_card_close": "إغلاق"
     },
     "actions": {
       "approveRequest": "اللاعب انضم للفريق.",
@@ -947,6 +965,7 @@
     },
     "challenges": {
       "title": "تحديات مفتوحة ({})",
+      "all": "عرض الكل",
       "your_turn": "دورك ترد",
       "waiting": "مستنيين ردهم",
       "new_time_your_turn": "ميعاد جديد — دوركم",
@@ -954,12 +973,18 @@
     }
   },
   "matches": {
+    "challenges_title": "تحديات الفريق",
+    "no_challenges": "مفيش تحديات",
+    "challenge_filters": {
+      "all": "الكل"
+    },
     "challenge_team_title": "تحدي فريق",
     "challenge_details_title": "تفاصيل التحدي",
     "match_details_title": "تفاصيل المباراة",
     "submit_result_title": "تسجيل النتيجة",
     "accept_challenge": "قبول التحدي",
     "decline_challenge": "رفض التحدي",
+      "apologize_to_team": "الاعتذار للفريق",
     "submit_result_btn": "تأكيد وإرسال النتيجة",
     "minutes": "{} دقيقة",
     "schedule": {
@@ -992,6 +1017,16 @@
       "view_match": "تفاصيل الماتش",
       "decline_confirm_title": "ترفض التحدي؟",
       "decline_confirm_desc": "الفريق التاني هيوصله إشعار إنك رفضت.",
+      "apologize_confirm_title": "تعتذر للفريق؟",
+      "apologize_confirm_desc": "الفريق التاني هيوصله إشعار إنك اعتذرت عن الماتش.",
+      "cancel_challenge": "إلغاء التحدي",
+      "cancel_confirm_title": "تلغي التحدي؟",
+      "cancel_confirm_desc": "الفريق التاني هيوصله إشعار إن آخر اقتراح اتلغى.",
+      "cancel_match": "إلغاء المباراة",
+      "cancel_match_confirm_title": "تلغي المباراة؟",
+      "cancel_match_confirm_desc": "الفريق التاني هيوصله إشعار إنك اعتذرت عن المباراة المجدولة.",
+      "cancel_match_reason": "اعتذار من الفريق عن المباراة المجدولة",
+      "cancel_match_done": "تم إلغاء المباراة وإبلاغ الفريق التاني",
       "status": {
         "pending": "مستني رد",
         "counterProposed": "ميعاد مقترح",
@@ -1003,11 +1038,26 @@
       "responses": {
         "accept": "الميعاد اتأكد ✓ — الخطوة الجاية: احجزوا الملعب",
         "decline": "رفضت التحدي",
-        "counterPropose": "اتبعت اقتراحك للفريق التاني"
+        "counterPropose": "اتبعت اقتراحك للفريق التاني",
+        "cancel": "التحدي اتلغى"
       }
     },
     "match": {
       "venue_tbd": "الملعب لسه متحددش",
+      "booking_title": "حجز النادي",
+      "booking_pending": "الميعاد اتفقنا عليه، احجز الملعب من هنا عشان يتسجل على المباراة.",
+      "book_venue": "احجز النادي",
+      "booking_confirmed": "تم تسجيل حجز النادي للمباراة",
+      "view_booking": "عرض الحجز",
+      "booking_waiting": "مستني الكابتن يحجز النادي للمباراة.",
+      "booking_receipt_title": "إيصال حجز النادي",
+      "booking_reference": "رقم الحجز: {}",
+      "booking_receipt_paid": "العربون مدفوع ومؤكد",
+      "booking_receipt_pending": "الحجز موجود، العربون لسه مش متأكد",
+      "booking_receipt_review": "إيصال العربون مرفوع ومستني المراجعة",
+      "booking_receipt_amount": "العربون المدفوع: {}",
+      "payment_warning_title": "تنبيه مهم",
+      "payment_warning": "اللعب على حساب شخص آخر (اللي يشيل) حرام. كل لاعب مسؤول عن دفع نصيبه، والتطبيق غير مسؤول عن أي لعب على الحساب أو اتفاقات مالية بين اللاعبين.",
       "status": {
         "scheduled": "مجدول",
         "pending_verification": "مستني تأكيد",
@@ -1114,6 +1164,12 @@
     }
   },
   "profile": {
+    "player_profile": "بروفايل اللاعب",
+    "player_badge": "لاعب",
+    "matches_section_title": "المباريات التي شارك فيها",
+    "matches_section_empty": "لا توجد مباريات مسجلة حتى الآن",
+    "matches_played": "الماتشات",
+    "teams_count": "الفرق",
     "title": "حسابي",
     "edit": "تعديل",
     "matches": "ماتش",

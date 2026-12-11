@@ -35,6 +35,7 @@ class SubmitResultScreen extends HookWidget {
 
     return MatchResultBlocListener(
       onSuccess: () => Navigator.of(context).pop(true),
+      showSuccessMessage: false,
       child: Scaffold(
         backgroundColor: AppColors.pageBackground,
         appBar: CustomAppBarWidget(

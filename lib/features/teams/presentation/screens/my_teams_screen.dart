@@ -8,8 +8,10 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_tab_bar_widget.dart';
 import '../../../../core/widgets/page_title_header_widget.dart';
 import '../../../../core/widgets/refresh_on_return_widget.dart';
+import '../../../matches/presentation/cubit/all_challenges_cubit.dart';
 import '../cubit/discover_teams_cubit.dart';
 import '../cubit/my_teams_cubit.dart';
+import '../../../matches/presentation/widgets/all_challenges_tab_widget.dart';
 import '../widgets/discover_teams_tab_widget.dart';
 import '../widgets/my_teams_bloc_builder.dart';
 import '../widgets/my_teams_header_actions_widget.dart';
@@ -28,6 +30,7 @@ class MyTeamsScreen extends HookWidget {
       onReturn: () {
         context.read<MyTeamsCubit>().load();
         context.read<DiscoverTeamsCubit>().refresh();
+        context.read<AllChallengesCubit>().load();
       },
       child: Scaffold(
         backgroundColor: AppColors.pageBackground,
@@ -43,6 +46,7 @@ class MyTeamsScreen extends HookWidget {
                   CustomTabBarWidget(
                     tabs: [
                       'teams.list.tab_mine'.tr(context: context),
+                      'teams.list.tab_challenges'.tr(context: context),
                       'teams.list.tab_discover'.tr(context: context),
                     ],
                     selectedIndex: selectedTab.value,
@@ -59,6 +63,7 @@ class MyTeamsScreen extends HookWidget {
                 index: selectedTab.value,
                 children: const [
                   MyTeamsBlocBuilder(),
+                  AllChallengesTabWidget(),
                   DiscoverTeamsTabWidget(),
                 ],
               ),
