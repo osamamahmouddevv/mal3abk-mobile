@@ -787,14 +787,15 @@
       "recruiting": "Recruiting",
       "search_hint": "Search by team name",
       "new_team_hint": "Build your squad and invite friends",
-      "join_code_hint": "Got a code from a captain? Use it here"
-      ,"global_chat": "Global chat"
-      ,"global_chat_hint": "Talk to players across Egypt respectfully"
-      ,"invitation_badge": "New invitation"
-      ,"invitation_join": "Join team"
-      ,"invitation_dismiss": "Dismiss"
-      ,"invitation_joined": "You joined {}"
-      ,"invitation_dismissed": "Invitation hidden"
+      "join_code_hint": "Got a code from a captain? Use it here",
+      "global_chat": "Global chat",
+      "global_chat_hint": "Talk to players across Egypt respectfully",
+      "invitation_badge": "New invitation",
+      "invitation_join": "Join team",
+      "invitation_dismiss": "Dismiss",
+      "invitation_joined": "You joined {}",
+      "invitation_dismissed": "Invitation hidden",
+      "challenges_empty_filtered": "No challenges with this status"
     },
     "profile": {
       "goals_for": "Goals for",
@@ -967,7 +968,8 @@
     "challenges_title": "Team challenges",
     "no_challenges": "No challenges found",
     "challenge_filters": {
-      "all": "All"
+      "all": "All",
+      "show_all": "Show all"
     },
     "challenge_team_title": "Challenge Team",
     "challenge_details_title": "Challenge Details",
@@ -975,7 +977,7 @@
     "submit_result_title": "Submit Result",
     "accept_challenge": "Accept Challenge",
     "decline_challenge": "Decline Challenge",
-      "apologize_to_team": "Apologize to team",
+    "apologize_to_team": "Apologize to team",
     "submit_result_btn": "Confirm & Submit Result",
     "minutes": "{} min",
     "schedule": {

@@ -796,14 +796,15 @@
       "recruiting": "بيدوّر على لاعيبة",
       "search_hint": "دوّر باسم الفريق",
       "new_team_hint": "كوّن فريقك وادعي صحابك",
-      "join_code_hint": "معاك كود من الكابتن؟ ادخل بيه"
-      ,"global_chat": "الشات العام"
-      ,"global_chat_hint": "اتكلم مع لاعيبة من كل مصر"
-      ,"invitation_badge": "دعوة جديدة"
-      ,"invitation_join": "انضم للفريق"
-      ,"invitation_dismiss": "رفض"
-      ,"invitation_joined": "انضممت لفريق {}"
-      ,"invitation_dismissed": "تم إخفاء الدعوة"
+      "join_code_hint": "معاك كود من الكابتن؟ ادخل بيه",
+      "global_chat": "الشات العام",
+      "global_chat_hint": "اتكلم مع لاعيبة من كل مصر",
+      "invitation_badge": "دعوة جديدة",
+      "invitation_join": "انضم للفريق",
+      "invitation_dismiss": "رفض",
+      "invitation_joined": "انضممت لفريق {}",
+      "invitation_dismissed": "تم إخفاء الدعوة",
+      "challenges_empty_filtered": "مفيش تحديات بالحالة دي"
     },
     "profile": {
       "goals_for": "أهداف لينا",
@@ -976,7 +977,8 @@
     "challenges_title": "تحديات الفريق",
     "no_challenges": "مفيش تحديات",
     "challenge_filters": {
-      "all": "الكل"
+      "all": "الكل",
+      "show_all": "عرض الكل"
     },
     "challenge_team_title": "تحدي فريق",
     "challenge_details_title": "تفاصيل التحدي",
@@ -984,7 +986,7 @@
     "submit_result_title": "تسجيل النتيجة",
     "accept_challenge": "قبول التحدي",
     "decline_challenge": "رفض التحدي",
-      "apologize_to_team": "الاعتذار للفريق",
+    "apologize_to_team": "الاعتذار للفريق",
     "submit_result_btn": "تأكيد وإرسال النتيجة",
     "minutes": "{} دقيقة",
     "schedule": {
