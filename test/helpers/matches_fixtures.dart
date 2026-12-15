@@ -13,6 +13,7 @@ MatchModel testMatch({
   String status = MatchModel.scheduled,
   String resultStatus = MatchModel.resultNone,
   String? submittedBy,
+  String? bookingId,
   int? homeScore,
   int? awayScore,
 }) {
@@ -30,6 +31,7 @@ MatchModel testMatch({
     outcome: 'None',
     resultStatus: resultStatus,
     resultSubmittedByTeamId: submittedBy,
+    bookingId: bookingId,
     homeScore: homeScore,
     awayScore: awayScore,
   );

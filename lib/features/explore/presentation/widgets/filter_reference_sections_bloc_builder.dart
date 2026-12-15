@@ -56,6 +56,21 @@ class FilterReferenceSectionsBlocBuilder extends StatelessWidget {
               ),
             ),
             FilterSectionWidget(
+              title: t('pitch_cover'),
+              options: [('covered', t('covered')), ('open', t('open'))],
+              selected: {
+                if (filter.isCovered == true) 'covered',
+                if (filter.isCovered == false) 'open',
+              },
+              onToggle: (value) => onChanged(
+                filter.copyWith(
+                  isCovered: () => filter.isCovered == (value == 'covered')
+                      ? null
+                      : value == 'covered',
+                ),
+              ),
+            ),
+            FilterSectionWidget(
               title: t('amenities'),
               hint: t('amenities_hint'),
               options: [

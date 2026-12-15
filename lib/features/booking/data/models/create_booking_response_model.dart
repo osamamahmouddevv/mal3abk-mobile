@@ -25,6 +25,7 @@ class CreateBookingResponseModel {
     this.venueNetAmount = 0.0,
     this.onlineDepositAmount = 0.0,
     this.venuePayAmount = 0.0,
+    this.holdDurationMinutes = 15,
   });
 
   final String bookingId;
@@ -46,10 +47,12 @@ class CreateBookingResponseModel {
   final double venueNetAmount;
   final double onlineDepositAmount;
   final double venuePayAmount;
+  final int holdDurationMinutes;
 
   CreateBookingResponseModel copyWith({
     String? pitchName,
     String? venueName,
+    int? holdDurationMinutes,
   }) {
     return CreateBookingResponseModel(
       bookingId: bookingId,
@@ -70,11 +73,17 @@ class CreateBookingResponseModel {
       venueNetAmount: venueNetAmount,
       onlineDepositAmount: onlineDepositAmount,
       venuePayAmount: venuePayAmount,
+      holdDurationMinutes: holdDurationMinutes ?? this.holdDurationMinutes,
     );
   }
 
-  factory CreateBookingResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$CreateBookingResponseModelFromJson(json);
+  factory CreateBookingResponseModel.fromJson(Map<String, dynamic> json) {
+    final model = _$CreateBookingResponseModelFromJson(json);
+    final holdDuration = (json['holdDurationMinutes'] as num?)?.toInt();
+    return holdDuration == null
+        ? model
+        : model.copyWith(holdDurationMinutes: holdDuration);
+  }
 
   Map<String, dynamic> toJson() => _$CreateBookingResponseModelToJson(this);
 }

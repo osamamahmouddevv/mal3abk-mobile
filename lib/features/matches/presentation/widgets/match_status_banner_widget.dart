@@ -40,6 +40,15 @@ class MatchStatusBannerWidget extends StatelessWidget {
       banner = (t('awaiting_verification_note', [score]), AlertBannerType.info);
     } else if (details.canSubmitResult(nowUtc)) {
       banner = (t('submit_note'), AlertBannerType.warning);
+    } else if (details.canLead &&
+        match.isAwaitingResult &&
+        !match.hasPitchBooked &&
+        !nowUtc.isBefore(match.scheduledStartUtc)) {
+      banner = (t('no_booking_result_note'), AlertBannerType.error);
+    } else if (details.canLead &&
+        match.isAwaitingResult &&
+        match.isResultSubmissionExpired(nowUtc)) {
+      banner = (t('submission_expired_note'), AlertBannerType.error);
     } else if (details.canLead && match.isAwaitingResult) {
       banner = (t('not_started_note'), AlertBannerType.info);
     } else {

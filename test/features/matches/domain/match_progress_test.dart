@@ -135,6 +135,20 @@ void main() {
       expect(steps[2].note, 'note_hour_taken');
     });
 
+    test('an unbooked pitch after the deadline is treated as cancelled', () {
+      final match = externalMatch();
+      final steps = MatchProgress.forMatch(
+        match,
+        isMember: true,
+        nowUtc: match.scheduledStartUtc,
+      );
+
+      expect(steps[2].state, ProgressStepState.failed);
+      expect(steps[2].note, 'note_cancelled_not_booked');
+      expect(steps[3].state, ProgressStepState.failed);
+      expect(steps[3].note, 'note_cancelled_not_booked');
+    });
+
     test('booked and started asks for the result', () {
       final match = externalMatch(booking: MatchModel.venueBookingConfirmed);
       final steps = MatchProgress.forMatch(

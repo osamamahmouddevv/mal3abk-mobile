@@ -5,11 +5,14 @@ import '../../../../core/network/api_constants.dart';
 import '../models/accept_team_invitation_request_body.dart';
 import '../models/create_team_invitation_request_body.dart';
 import '../models/create_team_request_body.dart';
+import '../models/captaincy_offer_model.dart';
 import '../models/join_team_request_body.dart';
 import '../models/team_detail_model.dart';
 import '../models/team_discovery_page_model.dart';
 import '../models/team_invitation_model.dart';
 import '../models/team_invite_preview_model.dart';
+import '../models/pending_team_invitation_model.dart';
+import '../models/team_name_availability_model.dart';
 import '../models/team_join_request_model.dart';
 import '../models/team_leaderboard_page_model.dart';
 import '../models/team_profile_model.dart';
@@ -18,6 +21,7 @@ import '../models/tactics_board_model.dart';
 import '../models/transfer_captaincy_request_body.dart';
 import '../models/update_member_role_request_body.dart';
 import '../models/update_team_settings_request_body.dart';
+import '../models/respond_captaincy_offer_request_body.dart';
 
 part 'teams_api_service.g.dart';
 
@@ -36,6 +40,12 @@ abstract class TeamsApiService {
     @Query('isOpenForChallenges') bool? isOpenForChallenges,
     @Query('page') int page = 1,
     @Query('pageSize') int pageSize = 10,
+  });
+
+  @GET(ApiConstants.teamNameAvailability)
+  Future<TeamNameAvailabilityModel> checkTeamNameAvailability({
+    @Query('name') required String name,
+    @Query('city') required String city,
   });
 
   @GET(ApiConstants.teamDetail)
@@ -65,6 +75,17 @@ abstract class TeamsApiService {
   Future<TeamInvitationModel> createInvitation(
     @Path('id') String teamId,
     @Body() CreateTeamInvitationRequestBody body,
+  );
+
+  @GET(ApiConstants.pendingTeamInvitations)
+  Future<List<PendingTeamInvitationModel>> getPendingInvitations(
+    @Path('id') String teamId,
+  );
+
+  @DELETE(ApiConstants.cancelTeamInvitation)
+  Future<void> cancelInvitation(
+    @Path('id') String teamId,
+    @Path('invitationId') String invitationId,
   );
 
   @POST(ApiConstants.teamJoinRequests)
@@ -117,6 +138,30 @@ abstract class TeamsApiService {
   Future<void> transferCaptaincy(
     @Path('id') String teamId,
     @Body() TransferCaptaincyRequestBody body,
+  );
+
+  @POST(ApiConstants.captaincyOffers)
+  Future<CaptaincyOfferModel> createCaptaincyOffer(
+    @Path('id') String teamId,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.pendingCaptaincyOffer)
+  Future<CaptaincyOfferModel?> getPendingCaptaincyOffer(
+    @Path('id') String teamId,
+  );
+
+  @POST(ApiConstants.respondCaptaincyOffer)
+  Future<CaptaincyOfferModel> respondCaptaincyOffer(
+    @Path('id') String teamId,
+    @Path('offerId') String offerId,
+    @Body() RespondCaptaincyOfferRequestBody body,
+  );
+
+  @DELETE(ApiConstants.cancelCaptaincyOffer)
+  Future<void> cancelCaptaincyOffer(
+    @Path('id') String teamId,
+    @Path('offerId') String offerId,
   );
 
   @GET(ApiConstants.leaderboard)

@@ -44,6 +44,10 @@ android {
         versionName = flutter.versionName
         // Kept out of git: add MAPS_API_KEY to android/local.properties.
         manifestPlaceholders["MAPS_API_KEY"] = localProperties.getProperty("MAPS_API_KEY", "")
+        // Keep installed flavors from competing for the production invite
+        // scheme. The production build remains `malabak://`; dev and staging
+        // use their own schemes so a test device can have all three installed.
+        manifestPlaceholders["INVITE_SCHEME"] = "malabak"
     }
 
     // `dev` talks to the API on the developer's machine, `prod` to the live
@@ -57,11 +61,13 @@ android {
             dimension = "env"
             applicationId = "com.malabak.app.dev"
             versionNameSuffix = "-dev"
+            manifestPlaceholders["INVITE_SCHEME"] = "malabak-dev"
         }
         create("staging") {
             dimension = "env"
             applicationId = "com.malabak.app.staging"
             versionNameSuffix = "-staging"
+            manifestPlaceholders["INVITE_SCHEME"] = "malabak-staging"
         }
         create("prod") {
             dimension = "env"

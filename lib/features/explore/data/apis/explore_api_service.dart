@@ -33,6 +33,7 @@ abstract class ExploreApiService {
     @Query('sort') String? sort,
     @Query('page') int? page,
     @Query('pageSize') int? pageSize,
+    @Query('covered') bool? covered,
   });
 
   @GET(ApiConstants.venueDetails)
@@ -83,5 +84,6 @@ abstract class ExploreApiService {
     @Query('pitchType') String? pitchType,
     @Query('surface') String? surface,
     @Query('facilities') String? facilities,
+    @Query('covered') bool? covered,
   });
 }

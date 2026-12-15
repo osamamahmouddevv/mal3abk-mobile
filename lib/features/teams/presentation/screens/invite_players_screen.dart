@@ -10,6 +10,8 @@ import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/plain_note_box_widget.dart';
 import '../widgets/team_invite_bloc_builder.dart';
+import '../widgets/player_invite_search_widget.dart';
+import '../widgets/pending_team_invitations_widget.dart';
 
 class InvitePlayersScreen extends StatelessWidget {
   const InvitePlayersScreen({required this.teamId, super.key});
@@ -37,6 +39,10 @@ class InvitePlayersScreen extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(16.w, 17.h, 16.w, 16.h),
         children: [
           TeamInviteBlocBuilder(teamId: teamId),
+          hSpace(14),
+          PlayerInviteSearchWidget(teamId: teamId),
+          hSpace(14),
+          PendingTeamInvitationsWidget(teamId: teamId),
           hSpace(14),
           PlainNoteBoxWidget(
             text: 'teams.invite.join_note'.tr(context: context),

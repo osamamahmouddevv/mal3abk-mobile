@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
+import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
+import '../../../../core/widgets/custom_button.dart';
 import '../widgets/faq_item_widget.dart';
 
 class HelpAndSupportScreen extends StatelessWidget {
@@ -62,6 +64,15 @@ class HelpAndSupportScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+              hSpace(18),
+              CustomButton(
+                text: 'settings.help_and_support.open_tickets'.tr(
+                  context: context,
+                ),
+                onTap: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.supportTickets),
+                width: double.infinity,
               ),
             ],
           ),

@@ -4,6 +4,7 @@
 import 'package:dio/dio.dart';
 
 import '../../../../core/network/api_constants.dart';
+import '../models/chat_direct_room_model.dart';
 import '../models/chat_message_model.dart';
 import '../models/chat_message_page_model.dart';
 import '../models/report_chat_message_request.dart';
@@ -149,6 +150,60 @@ class ChatApiService {
     );
   }
 
+  Future<ChatDirectRoomModel> getTeamDirectRoom(
+    String teamId,
+    String otherTeamId,
+  ) async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      ApiConstants.teamDirectChat
+          .replaceFirst('{id}', teamId)
+          .replaceFirst('{otherTeamId}', otherTeamId),
+    );
+    return ChatDirectRoomModel.fromJson(response.data!);
+  }
+
+  Future<ChatMessagePageModel> getTeamDirectMessages(
+    String teamId,
+    String otherTeamId, {
+    String? beforeUtc,
+    String? beforeId,
+    int pageSize = 20,
+  }) async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      ApiConstants.teamDirectChatMessages
+          .replaceFirst('{id}', teamId)
+          .replaceFirst('{otherTeamId}', otherTeamId),
+      queryParameters: {
+        if (beforeUtc case final value?) 'beforeUtc': value,
+        if (beforeId case final value?) 'beforeId': value,
+        'pageSize': pageSize,
+      },
+    );
+    return ChatMessagePageModel.fromJson(response.data!);
+  }
+
+  Future<ChatMessageModel> sendTeamDirectMessage(
+    String teamId,
+    String otherTeamId,
+    SendChatMessageRequest body,
+  ) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      ApiConstants.teamDirectChatMessages
+          .replaceFirst('{id}', teamId)
+          .replaceFirst('{otherTeamId}', otherTeamId),
+      data: body.toJson(),
+    );
+    return ChatMessageModel.fromJson(response.data!);
+  }
+
+  Future<void> markTeamDirectRead(String teamId, String otherTeamId) async {
+    await _dio.post<void>(
+      ApiConstants.teamDirectChatRead
+          .replaceFirst('{id}', teamId)
+          .replaceFirst('{otherTeamId}', otherTeamId),
+    );
+  }
+
   Future<ChatUnreadSummaryModel> getUnreadSummary() async {
     final response = await _dio.get<Map<String, dynamic>>(
       ApiConstants.chatUnreadSummary,
@@ -194,6 +249,7 @@ class ChatUnreadRoomModel {
   const ChatUnreadRoomModel({
     required this.roomId,
     this.teamId,
+    this.otherTeamId,
     required this.isGlobal,
     required this.unreadCount,
     required this.mentionCount,
@@ -203,6 +259,7 @@ class ChatUnreadRoomModel {
       ChatUnreadRoomModel(
         roomId: json['roomId'] as String,
         teamId: json['teamId'] as String?,
+        otherTeamId: json['otherTeamId'] as String?,
         isGlobal: json['isGlobal'] as bool? ?? false,
         unreadCount: json['unreadCount'] as int? ?? 0,
         mentionCount: json['mentionCount'] as int? ?? 0,
@@ -210,6 +267,7 @@ class ChatUnreadRoomModel {
 
   final String roomId;
   final String? teamId;
+  final String? otherTeamId;
   final bool isGlobal;
   final int unreadCount;
   final int mentionCount;

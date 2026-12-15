@@ -6,6 +6,7 @@
     "english": "English",
     "arabic": "Arabic",
     "loading": "Loading...",
+    "sending": "Sending...",
     "retry": "Retry",
     "ok": "OK",
     "cancel": "Cancel",
@@ -121,7 +122,10 @@
       "player_not_in_team": "You're not in this team.",
       "roster_full": "The squad is full.",
       "settings_not_saved": "The team was created, but its privacy choice was not saved. Change it from the team settings.",
-      "self_removal_must_transfer_captaincy": "Hand over the captaincy before leaving."
+      "self_removal_must_transfer_captaincy": "Hand over the captaincy before leaving.",
+      "captaincy_offer_already_pending": "There is already a pending captaincy offer for this team.",
+      "captaincy_offer_expired": "This captaincy offer is no longer available.",
+      "captaincy_offer_not_recipient": "Only the receiving player can respond to this offer."
     },
     "matches": {
       "cannot_challenge_self": "You can't challenge your own team.",
@@ -393,6 +397,9 @@
     "pin_180": "180 EGP",
     "pin_140": "140 EGP",
     "filters": {
+      "pitch_cover": "Pitch cover",
+      "covered": "Covered",
+      "open": "Open-air",
       "title": "Filters",
       "clear": "Clear",
       "clear_all": "Clear all",
@@ -540,6 +547,13 @@
     "pending_tab": "Pending",
     "submit_request": "Send Booking Request",
     "individual_booking": "Individual Booking",
+    "team_booking": "Book for Team",
+    "booking_type_title": "Who is this booking for?",
+    "booking_type_hint": "Team bookings are linked to the challenge; individual bookings stay under your account.",
+    "team_booking_unavailable_hint": "Team booking is available when choosing a pitch for an agreed match.",
+    "team_booking_context": "This booking will be linked to the team challenge",
+    "slot_taken_title": "This slot was taken",
+    "slot_taken_body": "That hour is no longer available. Go back and choose another slot to continue.",
     "price_summary": "Price Summary",
     "one_hour_rate": "1 Hour × 150 EGP",
     "service_fee": "Service Fee",
@@ -568,6 +582,11 @@
       "title": "Pay deposit",
       "timer_title": "Slot held temporarily — {} left",
       "timer_body": "Upload the transfer receipt before time runs out. The booking isn't confirmed until the venue reviews the transfer.",
+      "timer_critical_title": "Last 5 minutes — {} left",
+      "timer_critical_body": "Upload the receipt now so the hold does not expire and the slot returns to others.",
+      "timer_expired_title": "The booking hold expired",
+      "timer_expired_body": "The slot is available to others now. Go back and choose a new time if you still want to book.",
+      "expired_cta": "Hold expired",
       "booking_no": "Booking no.",
       "choose_method": "Choose transfer method",
       "instapay": "InstaPay",
@@ -834,6 +853,9 @@
       "title": "New team",
       "name": "Team name",
       "name_hint": "Al Nogoum",
+      "name_checking": "Checking name availability…",
+      "name_available": "This name is available here",
+      "name_taken": "This name is already used here",
       "bio": "Short bio",
       "bio_hint": "A match every Saturday night. We play for fun but love to win.",
       "area": "Team area",
@@ -858,7 +880,17 @@
       "new_code_desc": "The old code stops working right away, and nobody can join with it.",
       "done": "Done — view members",
       "join_note": "Players open \"Join with code\" on My teams and enter it.",
-      "share_message": "Join my team on Malabak! Tap the link: {}\nOr open the app → My teams → Join with code, and enter: {}"
+      "share_message": "Join my team on Malabak! Tap the link: {}\nOr open the app → My teams → Join with code, and enter: {}",
+      "search_title": "Invite a player by name",
+      "search_subtitle": "Find a registered player and send a direct invitation.",
+      "search_hint": "Search player name",
+      "search_empty": "No players found with that name",
+      "send": "Invite",
+      "player_sent": "Invitation sent to the player",
+      "pending_title": "Pending invitations",
+      "pending_player": "Unnamed player",
+      "pending_until": "Expires {{date}}",
+      "cancel": "Cancel invite"
     },
     "join": {
       "title": "Join a team",
@@ -874,7 +906,7 @@
       "captain": "Captain",
       "joined": "In the team since {}",
       "make_captain": "Make {} captain",
-      "make_captain_desc": "{} becomes captain right away and you stay a member.",
+      "make_captain_desc": "{} will receive a captaincy offer. The transfer happens only after they accept.",
       "make_vice": "Make {} vice-captain",
       "make_vice_desc": "{} will be able to invite players, accept join requests, remove members and change team settings.",
       "make_member": "Make {} a member again",
@@ -884,6 +916,15 @@
       "disband": "Close the team",
       "disband_title": "Close the team?",
       "disband_desc": "You are the only member, so leaving closes the team and hides it from everyone. Its past results stay on record."
+    },
+    "captaincy": {
+      "waiting_title": "Captaincy offer awaiting a response",
+      "waiting_description": "The offer was sent to {}. Captaincy moves only after they accept.",
+      "received_title": "You received a captaincy offer",
+      "received_description": "{} offered to transfer captaincy to you. Decide within 48 hours.",
+      "accept": "Accept",
+      "decline": "Decline",
+      "cancel": "Cancel offer"
     },
     "rankings": {
       "title": "Rankings",
@@ -948,6 +989,10 @@
       "declineRequest": "Request declined.",
       "removeMember": "Player removed.",
       "transferCaptaincy": "Captaincy transferred.",
+      "offerCaptaincy": "Captaincy offer sent.",
+      "acceptCaptaincyOffer": "You are now the team captain.",
+      "declineCaptaincyOffer": "Captaincy offer declined.",
+      "cancelCaptaincyOffer": "Captaincy offer cancelled.",
       "makeViceCaptain": "The player is now vice-captain.",
       "makeMember": "The player is a member again.",
       "leaveTeam": "You left the team.",
@@ -1033,9 +1078,31 @@
         "decline": "Challenge declined",
         "counterPropose": "Your suggestion was sent",
         "cancel": "Challenge cancelled"
+      },
+      "history": {
+        "title": "Challenge history",
+        "empty": "No events recorded yet",
+        "load_error": "We couldn't load the challenge history",
+        "sent": "Challenge sent",
+        "counter_proposed": "A new time was proposed",
+        "accepted": "Challenge accepted",
+        "declined": "Challenge declined",
+        "cancelled": "Challenge cancelled",
+        "updated": "Challenge updated"
       }
     },
     "match": {
+      "attendance": {
+        "title": "Who's coming?",
+        "subtitle": "Confirm your attendance before kick-off",
+        "going": "Going",
+        "maybe": "Maybe",
+        "not_going": "Can't make it",
+        "players": "Players",
+        "empty": "No one has confirmed yet",
+        "load_error": "We couldn't load attendance",
+        "saving": "Updating your attendance"
+      },
       "venue_tbd": "Pitch not set yet",
       "booking_title": "Club booking",
       "booking_pending": "The time is agreed. Book the pitch here to attach it to this match.",
@@ -1062,6 +1129,8 @@
       "awaiting_verification_note": "The {} result is waiting for the other team to confirm.",
       "disputed_note": "The result is disputed and under admin review. Reason: {}",
       "submit_note": "Match over? Report the score so it counts in the rankings.",
+      "submission_expired_note": "The result submission window has closed, so this result will not affect rankings.",
+      "no_booking_result_note": "You cannot submit a result because the pitch was not booked before kick-off.",
       "not_started_note": "You can report the score once the match starts.",
       "confirm": "Confirm result",
       "dispute": "Dispute",
@@ -1214,6 +1283,47 @@
     "empty_desc": "Bookings, challenges and match results will show up here.",
     "view": "View"
   },
+  "support": {
+    "tickets": {
+      "title": "Support requests",
+      "subtitle": "Follow your questions and issues with the support team in one place.",
+      "new": "New support request",
+      "empty_title": "No support requests yet",
+      "empty_body": "If something is wrong with a booking or your account, tell us and we will help."
+    },
+    "new": {
+      "title": "New support request",
+      "subtitle": "Share the details so we can follow up quickly.",
+      "category": "Request type",
+      "subject": "Subject",
+      "subject_hint": "For example: My booking is still pending",
+      "message": "Details",
+      "message_hint": "Explain what happened",
+      "submit": "Send request"
+    },
+    "thread": {
+      "title": "Support conversation",
+      "reply_hint": "Write a reply...",
+      "send": "Send",
+      "resolution": "Resolved:"
+    },
+    "status": {
+      "Open": "Open",
+      "InProgress": "In progress",
+      "WaitingOnRequester": "Your reply needed",
+      "Resolved": "Resolved",
+      "Closed": "Closed"
+    },
+    "categories": {
+      "Booking": "Booking",
+      "Deposit": "Deposit",
+      "Refund": "Refund",
+      "Account": "Account",
+      "TeamMatchDispute": "Team or match",
+      "Subscription": "Subscription",
+      "Other": "Other"
+    }
+  },
   "settings": {
     "title": "Settings",
     "notifications_section": "Notifications",
@@ -1226,7 +1336,8 @@
       "faq2_q": "Does Mal3abk verify transfers?",
       "faq2_a": "The venue checks your transfer receipt itself and confirms the booking from its dashboard; you get a notification as soon as it does.",
       "faq3_q": "When do I get my deposit refunded upon cancellation?",
-      "faq3_a": "Refunds follow each venue's cancellation policy, shown on its page before you book; the cancel screen shows the exact amount you'll get back."
+      "faq3_a": "Refunds follow each venue's cancellation policy, shown on its page before you book; the cancel screen shows the exact amount you'll get back.",
+      "open_tickets": "Contact support"
     },
     "account_section": "Account",
     "change_phone": "Change phone number",
@@ -2416,6 +2527,8 @@
     }
   },
   "chat": {
-    "composer_placeholder": "Write a message ..."
+    "composer_placeholder": "Write a message ...",
+    "team_tab": "My team",
+    "global_tab": "Global chat"
   }
 }

@@ -34,6 +34,7 @@ class ExploreFilterModel {
     this.day,
     this.startHour,
     this.radiusKm,
+    this.isCovered,
   });
 
   static const List<int> priceCaps = [150, 200, 250, 300];
@@ -57,6 +58,7 @@ class ExploreFilterModel {
 
   /// How far "near me" looks; null is the API default (25 km).
   final int? radiusKm;
+  final bool? isCovered;
 
   /// Nullable fields take a function so they can be cleared.
   ExploreFilterModel copyWith({
@@ -69,6 +71,7 @@ class ExploreFilterModel {
     DateTime? Function()? day,
     int? Function()? startHour,
     int? Function()? radiusKm,
+    bool? Function()? isCovered,
   }) => ExploreFilterModel(
     sort: sort ?? this.sort,
     timeWindow: timeWindow == null ? this.timeWindow : timeWindow(),
@@ -79,6 +82,7 @@ class ExploreFilterModel {
     day: day == null ? this.day : day(),
     startHour: startHour == null ? this.startHour : startHour(),
     radiusKm: radiusKm == null ? this.radiusKm : radiusKm(),
+    isCovered: isCovered == null ? this.isCovered : isCovered(),
   );
 
   /// The same search with the one filter [code] names relaxed, as the API
@@ -107,5 +111,6 @@ class ExploreFilterModel {
       (maxPrice == null ? 0 : 1) +
       (pitchType == null ? 0 : 1) +
       (surface == null ? 0 : 1) +
+      (isCovered == null ? 0 : 1) +
       facilities.length;
 }

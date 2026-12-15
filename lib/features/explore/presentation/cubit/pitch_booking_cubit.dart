@@ -59,6 +59,10 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
   /// Newest change seen per slot: a late, older update is ignored.
   final Map<String, DateTime> _lastChange = {};
 
+  /// A match booking can be created as a team-linked booking. A normal pitch
+  /// booking stays individual because it has no team context to attach.
+  bool get canBookForTeam => _matchId != null && _teamId != null;
+
   String _formatDate(DateTime dt) {
     final y = dt.year.toString().padLeft(4, '0');
     final m = dt.month.toString().padLeft(2, '0');
@@ -319,7 +323,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
 
   /// Holds the slot for the signed-in player; the server books it under
   /// their own account.
-  Future<bool> createBookingHold() async {
+  Future<bool> createBookingHold({bool bookForTeam = false}) async {
     final current = state;
     if (current is! PitchBookingLoaded) return false;
     final pitch = current.currentPitch;
@@ -331,7 +335,7 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     emitIfOpen(current.copyWith(isBooking: true, clearBookingError: true));
 
     final operation =
-        'create:${pitch.pitchId}:${slot.startUtc}:${quote.quoteToken}';
+        'create:${pitch.pitchId}:${slot.startUtc}:${quote.quoteToken}:$bookForTeam';
     final idempotencyKey = _idempotencyKeys.keyFor(operation);
     final body = CreateBookingRequestBody(
       pitchId: pitch.pitchId,
@@ -341,7 +345,10 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
       expectedPrice: quote.total,
     );
     final result =
-        _matchId != null && _teamId != null && createMatchBookingUseCase != null
+        bookForTeam &&
+            _matchId != null &&
+            _teamId != null &&
+            createMatchBookingUseCase != null
         ? await createMatchBookingUseCase!(
             matchId: _matchId!,
             teamId: _teamId!,

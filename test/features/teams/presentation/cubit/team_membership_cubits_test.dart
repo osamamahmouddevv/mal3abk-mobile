@@ -5,6 +5,7 @@ import 'package:mal3abk/core/network/api_result.dart';
 import 'package:mal3abk/core/network/app_api_failure.dart';
 import 'package:mal3abk/features/teams/data/models/create_team_request_body.dart';
 import 'package:mal3abk/features/teams/data/models/created_team_model.dart';
+import 'package:mal3abk/features/teams/data/models/captaincy_offer_model.dart';
 import 'package:mal3abk/features/teams/data/models/team_detail_model.dart';
 import 'package:mal3abk/features/teams/data/models/team_discovery_model.dart';
 import 'package:mal3abk/features/teams/data/models/team_discovery_page_model.dart';
@@ -36,6 +37,16 @@ import 'package:mocktail/mocktail.dart';
 import '../../../../helpers/teams_fixtures.dart';
 
 class MockTeamsRepo extends Mock implements TeamsRepo {}
+
+final _captaincyOffer = CaptaincyOfferModel(
+  id: 'offer-1',
+  teamId: testTeamId,
+  fromPlayerId: 'captain',
+  toPlayerId: 'player-2',
+  status: 1,
+  expiresAtUtc: DateTime.utc(2026, 12, 15),
+  createdAtUtc: DateTime.utc(2026, 12, 13),
+);
 
 class MockCreateTeamUseCase extends Mock implements CreateTeamUseCase {}
 
@@ -377,6 +388,15 @@ void main() {
         () => repo.transferCaptaincy(any(), any()),
       ).thenAnswer((_) async => const ApiResult.success(null));
       when(
+        () => repo.createCaptaincyOffer(any(), any()),
+      ).thenAnswer((_) async => ApiResult.success(_captaincyOffer));
+      when(
+        () => repo.respondCaptaincyOffer(any(), any(), any()),
+      ).thenAnswer((_) async => ApiResult.success(_captaincyOffer));
+      when(
+        () => repo.cancelCaptaincyOffer(any(), any()),
+      ).thenAnswer((_) async => const ApiResult.success(null));
+      when(
         () => repo.leaveTeam(any()),
       ).thenAnswer((_) async => const ApiResult.success(null));
       when(
@@ -400,6 +420,14 @@ void main() {
           c.removeMember(testTeamId, 'player-2'),
       TeamActionType.transferCaptaincy: (c) =>
           c.transferCaptaincy(testTeamId, 'player-2'),
+      TeamActionType.offerCaptaincy: (c) =>
+          c.offerCaptaincy(testTeamId, 'player-2'),
+      TeamActionType.acceptCaptaincyOffer: (c) =>
+          c.respondCaptaincyOffer(testTeamId, 'offer-1', true),
+      TeamActionType.declineCaptaincyOffer: (c) =>
+          c.respondCaptaincyOffer(testTeamId, 'offer-1', false),
+      TeamActionType.cancelCaptaincyOffer: (c) =>
+          c.cancelCaptaincyOffer(testTeamId, 'offer-1'),
       TeamActionType.makeViceCaptain: (c) =>
           c.makeViceCaptain(testTeamId, 'player-2'),
       TeamActionType.makeMember: (c) => c.makeMember(testTeamId, 'player-2'),

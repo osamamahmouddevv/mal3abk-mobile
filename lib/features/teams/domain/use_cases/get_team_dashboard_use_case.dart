@@ -22,7 +22,7 @@ class GetTeamDashboardUseCase {
     final profileResult = await teamsRepo.getTeamProfile(teamId);
     return profileResult.when(
       success: (profile) async {
-        final (upcoming, recent, requests, challenges) = await (
+        final (upcoming, recent, requests, challenges, captaincyOffer) = await (
           matchesRepo.getUpcomingMatches(teamId: teamId),
           matchesRepo.getMatchHistory(
             teamId: teamId,
@@ -38,6 +38,7 @@ class GetTeamDashboardUseCase {
               : Future.value(
                   const ApiResult<List<TeamChallengeModel>>.success([]),
                 ),
+          teamsRepo.getPendingCaptaincyOffer(teamId),
         ).wait;
 
         List<MatchModel> items(ApiResult<MatchPageModel> page) =>
@@ -56,6 +57,10 @@ class GetTeamDashboardUseCase {
               success: (all) =>
                   all.where((c) => c.isOpen).toList(growable: false),
               orElse: () => const [],
+            ),
+            pendingCaptaincyOffer: captaincyOffer.maybeWhen(
+              success: (offer) => offer,
+              orElse: () => null,
             ),
           ),
         );

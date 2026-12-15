@@ -17,6 +17,7 @@ void main() {
       '/join/bjyflu': 'BJYFLU',
       '/join/BJYFLU/': 'BJYFLU',
       'malabak://app/join/BJYFLU': 'BJYFLU',
+      'malabak-staging://app/join/BJYFLU': 'BJYFLU',
       'http://mal3abk.runasp.net/join/BJYFLU': 'BJYFLU',
       'https://mal3abk.runasp.net/join/BJYFLU': 'BJYFLU',
       'https://MAL3ABK.runasp.net/join/BJYFLU': 'BJYFLU',

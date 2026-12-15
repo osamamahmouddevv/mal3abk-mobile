@@ -15,6 +15,7 @@ import 'match_details_skeleton_widget.dart';
 import 'match_progress_widget.dart';
 import 'team_matchup_header_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import 'challenge_history_card_widget.dart';
 
 class ChallengeDetailsBlocBuilder extends StatelessWidget {
   const ChallengeDetailsBlocBuilder({required this.challengeId, super.key});
@@ -55,6 +56,8 @@ class ChallengeDetailsBlocBuilder extends StatelessWidget {
                     canRespond: details.canRespond,
                   ),
                 ),
+                hSpace(14),
+                ChallengeHistoryCardWidget(challengeId: challengeId),
                 hSpace(14),
                 if (details.challenge.status == ChallengeStatus.accepted &&
                     details.challenge.matchId != null) ...[

@@ -4,15 +4,18 @@ import 'package:retrofit/retrofit.dart';
 import '../../../../core/network/api_constants.dart';
 import '../models/external_venue_suggestion_model.dart';
 import '../models/cancel_challenge_request_body.dart';
+import '../models/challenge_event_model.dart';
 import '../models/cancel_match_request_body.dart';
 import '../models/global_challenges_page_model.dart';
 import '../models/link_match_booking_request_body.dart';
 import '../models/match_model.dart';
+import '../models/match_attendance_model.dart';
 import '../models/match_page_model.dart';
 import '../models/propose_new_time_request_body.dart';
 import '../models/respond_to_challenge_request_body.dart';
 import '../models/send_challenge_request_body.dart';
 import '../models/submit_match_result_request_body.dart';
+import '../models/update_match_attendance_request_body.dart';
 import '../models/team_challenge_model.dart';
 import '../models/verify_match_result_request_body.dart';
 
@@ -29,6 +32,11 @@ abstract class MatchesApiService {
 
   @GET(ApiConstants.challengeDetails)
   Future<TeamChallengeModel> getChallenge(@Path('id') String challengeId);
+
+  @GET(ApiConstants.challengeHistory)
+  Future<List<ChallengeEventModel>> getChallengeHistory(
+    @Path('id') String challengeId,
+  );
 
   @POST(ApiConstants.respondToChallenge)
   Future<TeamChallengeModel> respondToChallenge(
@@ -68,6 +76,17 @@ abstract class MatchesApiService {
 
   @GET(ApiConstants.matchDetails)
   Future<MatchModel> getMatch(@Path('id') String matchId);
+
+  @GET(ApiConstants.matchAttendance)
+  Future<MatchAttendanceSummaryModel> getMatchAttendance(
+    @Path('id') String matchId,
+  );
+
+  @PUT(ApiConstants.matchAttendance)
+  Future<MatchAttendanceSummaryModel> updateMatchAttendance(
+    @Path('id') String matchId,
+    @Body() UpdateMatchAttendanceRequestBody body,
+  );
 
   @POST(ApiConstants.cancelMatch)
   Future<void> cancelMatch(

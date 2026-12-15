@@ -35,6 +35,27 @@ class TeamActionCubit extends Cubit<TeamActionState>
     () => teamsRepo.transferCaptaincy(teamId, playerId),
   );
 
+  Future<void> offerCaptaincy(String teamId, String playerId) => run(
+    TeamActionType.offerCaptaincy,
+    () => teamsRepo.createCaptaincyOffer(teamId, playerId),
+  );
+
+  Future<void> respondCaptaincyOffer(
+    String teamId,
+    String offerId,
+    bool accept,
+  ) => run(
+    accept
+        ? TeamActionType.acceptCaptaincyOffer
+        : TeamActionType.declineCaptaincyOffer,
+    () => teamsRepo.respondCaptaincyOffer(teamId, offerId, accept),
+  );
+
+  Future<void> cancelCaptaincyOffer(String teamId, String offerId) => run(
+    TeamActionType.cancelCaptaincyOffer,
+    () => teamsRepo.cancelCaptaincyOffer(teamId, offerId),
+  );
+
   Future<void> makeViceCaptain(String teamId, String playerId) => run(
     TeamActionType.makeViceCaptain,
     () => teamsRepo.updateMemberRole(

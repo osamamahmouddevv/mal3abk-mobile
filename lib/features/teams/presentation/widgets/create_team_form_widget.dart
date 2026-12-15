@@ -18,6 +18,7 @@ import '../../../reference/data/models/governorate_model.dart';
 import '../../../reference/presentation/widgets/governorate_area_picker_bloc_builder.dart';
 import '../../data/models/create_team_request_body.dart';
 import '../cubit/create_team_cubit.dart';
+import '../cubit/team_name_availability_cubit.dart';
 import 'create_team_submit_bloc_builder.dart';
 
 class CreateTeamFormWidget extends HookWidget {
@@ -32,6 +33,7 @@ class CreateTeamFormWidget extends HookWidget {
       () => ValueNotifier<GovernorateModel?>(null),
     );
     final area = useMemoized(() => ValueNotifier<String?>(null));
+    final selectedGovernorate = useValueListenable(governorate);
     final isPublic = useState(true);
     useEffect(
       () => () {
@@ -41,6 +43,13 @@ class CreateTeamFormWidget extends HookWidget {
       const [],
     );
     String t(String key) => 'teams.create.$key'.tr(context: context);
+    useEffect(() {
+      context.read<TeamNameAvailabilityCubit>().check(
+        name: name.text,
+        city: selectedGovernorate?.nameAr ?? '',
+      );
+      return null;
+    }, [name.text, selectedGovernorate?.nameAr]);
 
     return Column(
       children: [
@@ -67,6 +76,24 @@ class CreateTeamFormWidget extends HookWidget {
                 hintText: t('name_hint'),
                 inputFormatters: [LengthLimitingTextInputFormatter(40)],
                 style: AppTextStyles.font16Regular,
+              ),
+              hSpace(6),
+              BlocBuilder<TeamNameAvailabilityCubit, TeamNameAvailabilityState>(
+                builder: (context, state) => switch (state) {
+                  TeamNameAvailabilityChecking() => Text(
+                    t('name_checking'),
+                    style: AppTextStyles.font11Regular,
+                  ),
+                  TeamNameAvailabilitySuccess(:final value) => Text(
+                    value.isAvailable ? t('name_available') : t('name_taken'),
+                    style: AppTextStyles.font11Regular.copyWith(
+                      color: value.isAvailable
+                          ? AppColors.successGreen
+                          : AppColors.brandRed,
+                    ),
+                  ),
+                  _ => const SizedBox.shrink(),
+                },
               ),
               hSpace(14),
               Text(

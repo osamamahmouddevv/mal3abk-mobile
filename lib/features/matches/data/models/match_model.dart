@@ -53,6 +53,10 @@ class MatchModel {
   /// Withdrawing this close to kick-off counts against the team.
   static const Duration lateWithdrawalWindow = Duration(hours: 3);
 
+  /// Captains can submit a result until six hours after the scheduled end,
+  /// matching the server-side result submission window.
+  static const Duration resultSubmissionWindow = Duration(hours: 6);
+
   static const String scheduled = 'Scheduled';
   static const String inProgress = 'InProgress';
   static const String completed = 'Completed';
@@ -126,6 +130,9 @@ class MatchModel {
 
   bool get isVenueBooked => venueBookingStatus == venueBookingConfirmed;
   bool get isVenueBookingPending => venueBookingStatus == venueBookingPending;
+
+  bool isResultSubmissionExpired(DateTime nowUtc) =>
+      nowUtc.isAfter(scheduledEndUtc.add(resultSubmissionWindow));
 
   bool get isClosed => status == completed || status == cancelled;
   bool get isAwaitingResult => !isClosed && resultStatus == resultNone;

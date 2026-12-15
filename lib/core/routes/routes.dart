@@ -30,6 +30,7 @@ class AppRoutes {
   static const String myTeams = '/my-teams';
   static const String teamProfile = '/team-profile';
   static const String teamChat = '/team-chat';
+  static const String teamDirectChat = '/team-direct-chat';
   static const String globalChat = '/global-chat';
   static const String chatSettings = '/chat-settings';
   static const String createTeam = '/create-team';
@@ -53,6 +54,9 @@ class AppRoutes {
   static const String settings = '/settings';
   static const String activeSessions = '/settings/sessions';
   static const String helpAndSupport = '/help-and-support';
+  static const String supportTickets = '/support/tickets';
+  static const String supportNewTicket = '/support/tickets/new';
+  static const String supportTicketThread = '/support/tickets/thread';
 
   static const String changePhone = '/change-phone';
   static const String verifyOldPhone = '/change-phone/verify-old';

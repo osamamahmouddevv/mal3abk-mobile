@@ -66,7 +66,7 @@ class TeamMemberOptionsSheetWidget extends StatelessWidget {
                 onTap: () => confirm(
                   t('make_captain'),
                   t('make_captain_desc'),
-                  () => cubit.transferCaptaincy(teamId, member.playerId),
+                  () => cubit.offerCaptaincy(teamId, member.playerId),
                 ),
               ),
               hSpace(10),

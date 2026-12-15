@@ -11,12 +11,14 @@ class ChatComposer extends StatelessWidget {
   const ChatComposer({
     required this.controller,
     required this.onSend,
+    this.isSending = false,
     this.onTextChanged,
     super.key,
   });
 
   final TextEditingController controller;
   final VoidCallback onSend;
+  final bool isSending;
   final ValueChanged<String>? onTextChanged;
 
   @override
@@ -72,7 +74,7 @@ class ChatComposer extends StatelessWidget {
             minimumSize: Size(48.w, 48.h),
           ),
           icon: const Icon(Icons.arrow_upward_rounded),
-          onPressed: onSend,
+          onPressed: isSending ? null : onSend,
         ),
       ),
     ],

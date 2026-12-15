@@ -14,6 +14,8 @@ class MatchDetailsModel {
   bool canSubmitResult(DateTime nowUtc) =>
       canLead &&
       match.isAwaitingResult &&
+      match.hasPitchBooked &&
+      !match.isResultSubmissionExpired(nowUtc) &&
       !nowUtc.isBefore(match.scheduledStartUtc);
 
   bool get canVerifyResult =>

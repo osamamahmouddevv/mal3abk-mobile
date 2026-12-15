@@ -70,6 +70,7 @@ class ExploreRepoImpl implements ExploreRepo {
           : filter.sort.serverName,
       page: page,
       pageSize: pageSize,
+      covered: filter.isCovered,
     ),
   );
 
@@ -90,6 +91,7 @@ class ExploreRepoImpl implements ExploreRepo {
       pitchType: filter.pitchType,
       surface: filter.surface,
       facilities: _facilities(filter),
+      covered: filter.isCovered,
     ),
   );
 

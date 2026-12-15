@@ -42,6 +42,11 @@ class DeepLinkResolver {
         route: AppRoutes.challengeDetails,
         arguments: id,
       ),
+      'support' when uri.pathSegments.length == 2 && id == 'tickets' =>
+        DeepLinkTarget(
+          route: AppRoutes.supportTicketThread,
+          arguments: uri.pathSegments[1],
+        ),
       'settings' => const DeepLinkTarget(route: AppRoutes.settings),
       _ => null,
     };

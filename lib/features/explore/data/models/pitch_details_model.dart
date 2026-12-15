@@ -18,6 +18,7 @@ class PitchDetailsModel {
     this.baseHourlyPrice,
     this.currency = 'EGP',
     this.customHours,
+    this.isCovered = false,
   });
 
   final String pitchId;
@@ -31,6 +32,7 @@ class PitchDetailsModel {
   final double? baseHourlyPrice;
   final String currency;
   final List<OpeningHoursDayModel>? customHours;
+  final bool isCovered;
 
   factory PitchDetailsModel.fromJson(Map<String, dynamic> json) =>
       _$PitchDetailsModelFromJson(json);

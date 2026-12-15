@@ -5,10 +5,12 @@ import '../../domain/repos/matches_repo.dart';
 import '../apis/matches_api_service.dart';
 import '../models/external_venue_suggestion_model.dart';
 import '../models/cancel_challenge_request_body.dart';
+import '../models/challenge_event_model.dart';
 import '../models/cancel_match_request_body.dart';
 import '../models/global_challenges_page_model.dart';
 import '../models/link_match_booking_request_body.dart';
 import '../models/match_model.dart';
+import '../models/match_attendance_model.dart';
 import '../models/match_page_model.dart';
 import '../models/propose_new_time_request_body.dart';
 import '../models/respond_to_challenge_request_body.dart';
@@ -16,6 +18,7 @@ import '../models/send_challenge_request_body.dart';
 import '../models/submit_match_result_request_body.dart';
 import '../models/team_challenge_model.dart';
 import '../models/verify_match_result_request_body.dart';
+import '../models/update_match_attendance_request_body.dart';
 
 class MatchesRepoImpl implements MatchesRepo {
   MatchesRepoImpl({required this.matchesApiService});
@@ -38,6 +41,11 @@ class MatchesRepoImpl implements MatchesRepo {
   @override
   Future<ApiResult<TeamChallengeModel>> getChallenge(String challengeId) =>
       _guard(() => matchesApiService.getChallenge(challengeId));
+
+  @override
+  Future<ApiResult<List<ChallengeEventModel>>> getChallengeHistory(
+    String challengeId,
+  ) => _guard(() => matchesApiService.getChallengeHistory(challengeId));
 
   @override
   Future<ApiResult<TeamChallengeModel>> respondToChallenge(
@@ -84,6 +92,17 @@ class MatchesRepoImpl implements MatchesRepo {
   @override
   Future<ApiResult<MatchModel>> getMatch(String matchId) =>
       _guard(() => matchesApiService.getMatch(matchId));
+
+  @override
+  Future<ApiResult<MatchAttendanceSummaryModel>> getMatchAttendance(
+    String matchId,
+  ) => _guard(() => matchesApiService.getMatchAttendance(matchId));
+
+  @override
+  Future<ApiResult<MatchAttendanceSummaryModel>> updateMatchAttendance(
+    String matchId,
+    UpdateMatchAttendanceRequestBody body,
+  ) => _guard(() => matchesApiService.updateMatchAttendance(matchId, body));
 
   @override
   Future<ApiResult<void>> cancelMatch(

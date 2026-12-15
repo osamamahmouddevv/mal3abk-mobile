@@ -418,6 +418,7 @@ void main() {
           startUtc: pastStart,
           status: MatchModel.inProgress,
           resultStatus: MatchModel.resultNone,
+          bookingId: 'booking-1',
         );
         final details = MatchDetailsModel(match: match, myTeam: myTeam);
         expect(details.canSubmitResult(now), isTrue);

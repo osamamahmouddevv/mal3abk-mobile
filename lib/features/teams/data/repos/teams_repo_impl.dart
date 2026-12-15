@@ -3,6 +3,7 @@ import '../../../../core/network/api_result.dart';
 import '../../domain/repos/teams_repo.dart';
 import '../apis/teams_api_service.dart';
 import '../models/accept_team_invitation_request_body.dart';
+import '../models/captaincy_offer_model.dart';
 import '../models/create_team_invitation_request_body.dart';
 import '../models/create_team_request_body.dart';
 import '../models/join_team_request_body.dart';
@@ -10,11 +11,14 @@ import '../models/team_detail_model.dart';
 import '../models/team_discovery_page_model.dart';
 import '../models/team_invitation_model.dart';
 import '../models/team_invite_preview_model.dart';
+import '../models/pending_team_invitation_model.dart';
 import '../models/team_join_request_model.dart';
 import '../models/team_leaderboard_page_model.dart';
 import '../models/team_profile_model.dart';
 import '../models/team_summary_model.dart';
+import '../models/team_name_availability_model.dart';
 import '../models/transfer_captaincy_request_body.dart';
+import '../models/respond_captaincy_offer_request_body.dart';
 import '../models/update_member_role_request_body.dart';
 import '../models/update_team_settings_request_body.dart';
 
@@ -51,6 +55,20 @@ class TeamsRepoImpl implements TeamsRepo {
           isOpenForChallenges: isOpenForChallenges,
           page: page,
         ),
+      );
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<TeamNameAvailabilityModel>> checkTeamNameAvailability({
+    required String name,
+    required String city,
+  }) async {
+    try {
+      return ApiResult.success(
+        await teamsApiService.checkTeamNameAvailability(name: name, city: city),
       );
     } catch (e, st) {
       return ApiResult.failure(ApiFailureMapper.map(e, st));
@@ -111,14 +129,46 @@ class TeamsRepoImpl implements TeamsRepo {
   }
 
   @override
-  Future<ApiResult<TeamInvitationModel>> createInvitation(String teamId) async {
+  Future<ApiResult<TeamInvitationModel>> createInvitation(
+    String teamId, {
+    String? invitedPlayerId,
+  }) async {
     try {
       return ApiResult.success(
         await teamsApiService.createInvitation(
           teamId,
-          const CreateTeamInvitationRequestBody(validityDays: 7),
+          CreateTeamInvitationRequestBody(
+            validityDays: 7,
+            invitedPlayerId: invitedPlayerId,
+          ),
         ),
       );
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<List<PendingTeamInvitationModel>>> getPendingInvitations(
+    String teamId,
+  ) async {
+    try {
+      return ApiResult.success(
+        await teamsApiService.getPendingInvitations(teamId),
+      );
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<void>> cancelInvitation(
+    String teamId,
+    String invitationId,
+  ) async {
+    try {
+      await teamsApiService.cancelInvitation(teamId, invitationId);
+      return const ApiResult.success(null);
     } catch (e, st) {
       return ApiResult.failure(ApiFailureMapper.map(e, st));
     }
@@ -244,6 +294,67 @@ class TeamsRepoImpl implements TeamsRepo {
         teamId,
         TransferCaptaincyRequestBody(newCaptainPlayerId: newCaptainPlayerId),
       );
+      return const ApiResult.success(null);
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<CaptaincyOfferModel>> createCaptaincyOffer(
+    String teamId,
+    String toPlayerId,
+  ) async {
+    try {
+      return ApiResult.success(
+        await teamsApiService.createCaptaincyOffer(teamId, {
+          'toPlayerId': toPlayerId,
+        }),
+      );
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<CaptaincyOfferModel?>> getPendingCaptaincyOffer(
+    String teamId,
+  ) async {
+    try {
+      return ApiResult.success(
+        await teamsApiService.getPendingCaptaincyOffer(teamId),
+      );
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<CaptaincyOfferModel>> respondCaptaincyOffer(
+    String teamId,
+    String offerId,
+    bool accept,
+  ) async {
+    try {
+      return ApiResult.success(
+        await teamsApiService.respondCaptaincyOffer(
+          teamId,
+          offerId,
+          RespondCaptaincyOfferRequestBody(accept: accept),
+        ),
+      );
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<void>> cancelCaptaincyOffer(
+    String teamId,
+    String offerId,
+  ) async {
+    try {
+      await teamsApiService.cancelCaptaincyOffer(teamId, offerId);
       return const ApiResult.success(null);
     } catch (e, st) {
       return ApiResult.failure(ApiFailureMapper.map(e, st));

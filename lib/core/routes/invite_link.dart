@@ -10,6 +10,11 @@ class InviteLink {
   const InviteLink._();
 
   static const String appScheme = 'malabak';
+  static const Set<String> appSchemes = {
+    appScheme,
+    'malabak-dev',
+    'malabak-staging',
+  };
   static const String appHost = 'app';
   static const String segment = 'join';
   static const int codeLength = 6;
@@ -38,7 +43,7 @@ class InviteLink {
       final scheme = uri.scheme.toLowerCase();
       final host = uri.host.toLowerCase();
       final trusted = switch (scheme) {
-        appScheme => host == appHost,
+        _ when appSchemes.contains(scheme) => host == appHost,
         'https' || 'http' => webHosts.contains(host),
         _ => false,
       };

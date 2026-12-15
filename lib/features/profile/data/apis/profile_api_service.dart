@@ -8,6 +8,7 @@ import '../models/complete_profile_request_body.dart';
 import '../models/create_upload_request_body.dart';
 import '../models/my_profile_model.dart';
 import '../models/public_player_profile_model.dart';
+import '../models/player_search_result_model.dart';
 
 part 'profile_api_service.g.dart';
 
@@ -30,6 +31,12 @@ abstract class ProfileApiService {
   @GET(ApiConstants.playerProfile)
   Future<PublicPlayerProfileModel> getPlayerProfile(
     @Path('userId') String userId,
+  );
+
+  @GET(ApiConstants.playerSearch)
+  Future<List<PlayerSearchResultModel>> searchPlayers(
+    @Query('q') String query,
+    @Query('limit') int limit,
   );
 
   @POST(ApiConstants.mediaUploads)

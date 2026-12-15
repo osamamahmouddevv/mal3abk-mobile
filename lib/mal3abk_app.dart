@@ -10,7 +10,6 @@ import 'core/offline/network_status.dart';
 import 'core/routes/app_navigator.dart';
 import 'core/routes/app_router.dart';
 import 'core/routes/navigation_logger_observer.dart';
-import 'core/routes/routes.dart';
 import 'core/theme/app_system_ui.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/offline_banner_widget.dart';
@@ -36,7 +35,9 @@ class Mal3abkApp extends StatelessWidget {
         navigatorKey: AppNavigator.navigatorKey,
         onGenerateTitle: (context) => 'app.name'.tr(context: context),
         theme: AppTheme.light,
-        initialRoute: AppRoutes.splash,
+        // Leave the initial route to the platform. Android/iOS pass an
+        // incoming app/universal link here on a cold start; forcing `/splash`
+        // discards the invite before AppRouter can queue it for the shell.
         onGenerateInitialRoutes: AppRouter.onGenerateInitialRoutes,
         onGenerateRoute: AppRouter.onGenerateRoute,
         navigatorObservers: [_navigationLoggerObserver],

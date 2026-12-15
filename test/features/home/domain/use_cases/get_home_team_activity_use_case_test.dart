@@ -47,6 +47,7 @@ void main() {
       final played = testMatch(
         id: 'played',
         startUtc: testNow.subtract(const Duration(hours: 3)),
+        bookingId: 'booking-1',
       );
       final next = testMatch(id: 'next');
       when(

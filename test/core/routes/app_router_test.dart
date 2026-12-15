@@ -16,9 +16,23 @@ void main() {
     });
 
     test('starts at the splash screen for a normal launch', () {
-      final routes = AppRouter.onGenerateInitialRoutes(AppRoutes.splash);
+      final routes = AppRouter.onGenerateInitialRoutes('/');
 
       expect(routes.single.settings.name, AppRoutes.splash);
+    });
+
+    test('queues a custom-scheme invite from a cold start', () {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      AppNavigator.reset();
+      addTearDown(AppNavigator.reset);
+
+      final routes = AppRouter.onGenerateInitialRoutes(
+        'malabak://app/join/BJYFLU',
+      );
+
+      expect(routes.single.settings.name, AppRoutes.splash);
+      expect(AppNavigator.pendingLink?.route, AppRoutes.joinTeamByCode);
+      expect(AppNavigator.pendingLink?.arguments, 'BJYFLU');
     });
 
     test('starts at the splash screen for an unknown deep link', () {

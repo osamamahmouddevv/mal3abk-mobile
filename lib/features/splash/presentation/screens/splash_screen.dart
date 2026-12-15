@@ -5,11 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/widgets/app_state_screen.dart';
 import '../../../auth/presentation/cubit/logout_cubit.dart';
 import '../../../auth/presentation/cubit/logout_state.dart';
 import '../cubit/splash_cubit.dart';
 import '../cubit/splash_state.dart';
-import '../widgets/splash_body_widget.dart';
 import '../widgets/splash_lock_bloc_builder.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -48,7 +48,7 @@ class SplashScreen extends StatelessWidget {
         body: SafeArea(
           child: Column(
             children: [
-              Expanded(child: SplashBodyWidget()),
+              Expanded(child: AppStateContent(mode: AppStateScreenMode.splash)),
               SplashLockBlocBuilder(),
             ],
           ),

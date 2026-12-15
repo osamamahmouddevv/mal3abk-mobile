@@ -23,6 +23,7 @@ import 'team_matchup_header_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'match_booking_action_widget.dart';
 import 'match_payment_warning_widget.dart';
+import 'match_attendance_card_widget.dart';
 
 class MatchDetailsBlocBuilder extends StatelessWidget {
   const MatchDetailsBlocBuilder({required this.matchId, super.key});
@@ -78,6 +79,8 @@ class MatchDetailsBlocBuilder extends StatelessWidget {
                       formatTime: (utc) => CairoTime.time(utc, lang),
                     ),
                   ),
+                  hSpace(14),
+                  MatchAttendanceCardWidget(matchId: matchId),
                   hSpace(14),
                   if (match.isHourTaken && match.venueId != null) ...[
                     MatchHourTakenCardWidget(

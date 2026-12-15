@@ -11,6 +11,7 @@ import '../models/complete_profile_request_body.dart';
 import '../models/create_upload_request_body.dart';
 import '../models/my_profile_model.dart';
 import '../models/public_player_profile_model.dart';
+import '../models/player_search_result_model.dart';
 
 class ProfileRepoImpl implements ProfileRepo {
   ProfileRepoImpl({required this.profileApiService, required this.dio});
@@ -33,6 +34,10 @@ class ProfileRepoImpl implements ProfileRepo {
   @override
   Future<ApiResult<PublicPlayerProfileModel>> getPlayerProfile(String userId) =>
       _guard(() => profileApiService.getPlayerProfile(userId));
+
+  @override
+  Future<ApiResult<List<PlayerSearchResultModel>>> searchPlayers(String query) =>
+      _guard(() => profileApiService.searchPlayers(query, 20));
 
   @override
   Future<ApiResult<MyProfileModel>> completeProfile(

@@ -93,6 +93,7 @@ abstract final class MatchProgress {
     final deadline =
         match.bookingDeadlineUtc ??
         match.scheduledStartUtc.subtract(const Duration(hours: 1));
+    final bookingExpired = !booked && !cancelled && nowUtc.isAfter(deadline);
     final show = formatTime ?? (DateTime utc) => utc.toIso8601String();
     final withdrawingTeam = match.cancelledByTeamId == match.homeTeamId
         ? match.homeTeamName
@@ -115,6 +116,12 @@ abstract final class MatchProgress {
         pitch,
         ProgressStepState.failed,
         note: 'note_hour_taken',
+      );
+    } else if (bookingExpired) {
+      pitchStep = const ProgressStep(
+        pitch,
+        ProgressStepState.failed,
+        note: 'note_cancelled_not_booked',
       );
     } else {
       pitchStep = ProgressStep(
@@ -174,6 +181,12 @@ abstract final class MatchProgress {
         result,
         ProgressStepState.current,
         note: 'note_enter_result',
+      );
+    } else if (bookingExpired) {
+      resultStep = const ProgressStep(
+        result,
+        ProgressStepState.failed,
+        note: 'note_cancelled_not_booked',
       );
     } else {
       resultStep = const ProgressStep(result, ProgressStepState.upcoming);

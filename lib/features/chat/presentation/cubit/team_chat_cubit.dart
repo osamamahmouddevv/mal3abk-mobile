@@ -6,6 +6,7 @@ import '../../../../core/services/realtime_service.dart';
 import '../../data/apis/chat_api_service.dart';
 import '../../data/models/chat_message_model.dart';
 import '../../data/models/chat_message_page_model.dart';
+import '../../data/models/report_chat_message_request.dart';
 import '../../data/models/send_chat_message_request.dart';
 import '../../../teams/data/apis/teams_api_service.dart';
 import '../../../teams/data/models/team_member_model.dart';
@@ -22,6 +23,7 @@ class TeamChatState {
     this.replyTo,
     this.typingUserName,
     this.teamName,
+    this.otherTeamOnline = false,
     this.members = const [],
     this.error,
   });
@@ -35,6 +37,7 @@ class TeamChatState {
   final ChatMessageModel? replyTo;
   final String? typingUserName;
   final String? teamName;
+  final bool otherTeamOnline;
   final List<TeamMemberModel> members;
   final String? error;
 
@@ -50,6 +53,7 @@ class TeamChatState {
     String? typingUserName,
     bool clearTypingUser = false,
     String? teamName,
+    bool? otherTeamOnline,
     List<TeamMemberModel>? members,
     String? error,
     bool clearError = false,
@@ -65,6 +69,7 @@ class TeamChatState {
         ? null
         : typingUserName ?? this.typingUserName,
     teamName: teamName ?? this.teamName,
+    otherTeamOnline: otherTeamOnline ?? this.otherTeamOnline,
     members: members ?? this.members,
     error: clearError ? null : error ?? this.error,
   );
@@ -83,6 +88,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     _bannedSubscription = realtime.chatUserBannedUpdates.listen(_onBanned);
     _reactionSubscription = realtime.chatReactionUpdates.listen(_onReaction);
     _typingSubscription = realtime.chatTypingUpdates.listen(_onTyping);
+    _presenceSubscription = realtime.chatPresenceUpdates.listen(_onPresence);
   }
 
   final ChatApiService api;
@@ -93,13 +99,22 @@ class TeamChatCubit extends Cubit<TeamChatState> {
   late final StreamSubscription<ChatUserBannedUpdate> _bannedSubscription;
   late final StreamSubscription<ChatReactionUpdate> _reactionSubscription;
   late final StreamSubscription<ChatTypingUpdate> _typingSubscription;
+  late final StreamSubscription<ChatPresenceUpdate> _presenceSubscription;
   String? _teamId;
+  String? _otherTeamId;
+  String? _roomId;
+  bool _isDirect = false;
   DateTime? _nextBeforeUtc;
   String? _nextBeforeId;
 
   Future<void> load(String teamId) async {
     _teamId = teamId;
-    emit(state.copyWith(isLoading: true, clearError: true));
+    _otherTeamId = null;
+    _roomId = null;
+    _isDirect = false;
+    emit(
+      state.copyWith(isLoading: true, clearError: true, otherTeamOnline: false),
+    );
     try {
       final results = await Future.wait([
         api.getTeamMessages(teamId, pageSize: 20),
@@ -128,6 +143,43 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     }
   }
 
+  Future<void> loadDirect(String teamId, String otherTeamId) async {
+    _teamId = teamId;
+    _otherTeamId = otherTeamId;
+    _roomId = null;
+    _isDirect = true;
+    emit(
+      state.copyWith(isLoading: true, clearError: true, otherTeamOnline: false),
+    );
+    try {
+      final room = await api.getTeamDirectRoom(teamId, otherTeamId);
+      final page = await api.getTeamDirectMessages(
+        teamId,
+        otherTeamId,
+        pageSize: 20,
+      );
+      _roomId = room.roomId;
+      emit(
+        state.copyWith(
+          messages: page.items.reversed.toList(),
+          isLoading: false,
+          isMuted: false,
+          teamName: room.otherTeamName,
+          members: const [],
+          hasMore: page.nextBeforeUtc != null && page.nextBeforeId != null,
+        ),
+      );
+      _nextBeforeUtc = page.nextBeforeUtc;
+      _nextBeforeId = page.nextBeforeId;
+      await api.markTeamDirectRead(teamId, otherTeamId);
+      await realtime.joinTeamDirectChat(teamId, otherTeamId);
+    } catch (_) {
+      emit(
+        state.copyWith(isLoading: false, error: 'تعذر تحميل المحادثة الخاصة'),
+      );
+    }
+  }
+
   Future<void> loadOlder() async {
     final teamId = _teamId;
     if (teamId == null ||
@@ -139,12 +191,20 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     }
     emit(state.copyWith(isLoadingMore: true));
     try {
-      final page = await api.getTeamMessages(
-        teamId,
-        beforeUtc: _nextBeforeUtc!.toIso8601String(),
-        beforeId: _nextBeforeId,
-        pageSize: 20,
-      );
+      final page = _isDirect
+          ? await api.getTeamDirectMessages(
+              teamId,
+              _otherTeamId!,
+              beforeUtc: _nextBeforeUtc!.toIso8601String(),
+              beforeId: _nextBeforeId,
+              pageSize: 20,
+            )
+          : await api.getTeamMessages(
+              teamId,
+              beforeUtc: _nextBeforeUtc!.toIso8601String(),
+              beforeId: _nextBeforeId,
+              pageSize: 20,
+            );
       final older = page.items.reversed.toList();
       emit(
         state.copyWith(
@@ -170,15 +230,15 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     if (teamId == null || text.isEmpty || state.isSending) return;
     emit(state.copyWith(isSending: true, clearError: true));
     try {
-      final message = await api.sendTeamMessage(
-        teamId,
-        SendChatMessageRequest(
-          body: text,
-          replyToMessageId: state.replyTo?.id,
-          mentionedUserIds: mentionedUserIds,
-          mentionedTeamIds: mentionedTeamIds,
-        ),
+      final request = SendChatMessageRequest(
+        body: text,
+        replyToMessageId: state.replyTo?.id,
+        mentionedUserIds: mentionedUserIds,
+        mentionedTeamIds: mentionedTeamIds,
       );
+      final message = _isDirect
+          ? await api.sendTeamDirectMessage(teamId, _otherTeamId!, request)
+          : await api.sendTeamMessage(teamId, request);
       _onCreated(
         ChatMessageUpdate(
           id: message.id,
@@ -209,7 +269,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
 
   Future<void> toggleMute() async {
     final teamId = _teamId;
-    if (teamId == null) return;
+    if (teamId == null || _isDirect) return;
     if (state.isMuted) {
       await api.clearTeamMute(teamId);
       emit(state.copyWith(isMuted: false));
@@ -223,6 +283,18 @@ class TeamChatCubit extends Cubit<TeamChatState> {
       emit(state.copyWith(replyTo: message));
   void clearReply() => emit(state.copyWith(clearReply: true));
 
+  Future<bool> reportMessage(ChatMessageModel message) async {
+    try {
+      await api.reportMessage(
+        message.id,
+        const ReportChatMessageRequest(reason: 'رسالة مخالفة لسياسات الشات'),
+      );
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> toggleReaction(ChatMessageModel message, String reaction) async {
     final current = message.reactions
         .where((item) => item.reactedByMe)
@@ -233,7 +305,15 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     _replaceReactions(message.id, result.items);
   }
 
-  void setTyping(bool value) => realtime.sendTeamTyping(_teamId ?? '', value);
+  void setTyping(bool value) {
+    final teamId = _teamId;
+    if (teamId == null) return;
+    if (_isDirect) {
+      realtime.sendTeamDirectTyping(teamId, _otherTeamId!, value);
+    } else {
+      realtime.sendTeamTyping(teamId, value);
+    }
+  }
 
   void _replaceReactions(String messageId, List<ChatReactionModel> reactions) {
     emit(
@@ -250,7 +330,9 @@ class TeamChatCubit extends Cubit<TeamChatState> {
   }
 
   void _onReaction(ChatReactionUpdate update) {
-    if (!update.isGlobal && update.teamId == _teamId) {
+    if (!update.isGlobal &&
+        ((_isDirect && update.roomId == _roomId) ||
+            (!_isDirect && update.teamId == _teamId))) {
       _replaceReactions(update.messageId, [
         for (final item in update.items)
           ChatReactionModel(
@@ -263,7 +345,9 @@ class TeamChatCubit extends Cubit<TeamChatState> {
   }
 
   void _onTyping(ChatTypingUpdate update) {
-    if (!update.isGlobal && update.teamId == _teamId) {
+    if (!update.isGlobal &&
+        ((_isDirect && update.roomId == _roomId) ||
+            (!_isDirect && update.teamId == _teamId))) {
       emit(
         state.copyWith(
           typingUserName: update.isTyping ? update.displayName : null,
@@ -273,10 +357,19 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     }
   }
 
+  void _onPresence(ChatPresenceUpdate update) {
+    if (!_isDirect ||
+        update.roomId != _roomId ||
+        update.teamId != _otherTeamId) {
+      return;
+    }
+    emit(state.copyWith(otherTeamOnline: update.isOnline));
+  }
+
   void _onCreated(ChatMessageUpdate update) {
     if (_teamId == null ||
         update.isGlobal ||
-        update.teamId != _teamId ||
+        (_isDirect ? update.roomId != _roomId : update.teamId != _teamId) ||
         state.messages.any((message) => message.id == update.id)) {
       return;
     }
@@ -304,7 +397,10 @@ class TeamChatCubit extends Cubit<TeamChatState> {
 
   void _onDeleted(ChatMessageDeletedUpdate update) {
     final messages = state.messages
-        .where((message) => message.id != update.messageId)
+        .where(
+          (message) =>
+              message.id != update.messageId || message.roomId != update.roomId,
+        )
         .toList();
     if (messages.length != state.messages.length) {
       emit(state.copyWith(messages: messages));
@@ -323,12 +419,19 @@ class TeamChatCubit extends Cubit<TeamChatState> {
   @override
   Future<void> close() async {
     final teamId = _teamId;
-    if (teamId != null) await realtime.leaveTeamChat(teamId);
+    if (teamId != null) {
+      if (_isDirect) {
+        await realtime.leaveTeamDirectChat(teamId, _otherTeamId!);
+      } else {
+        await realtime.leaveTeamChat(teamId);
+      }
+    }
     await _messageSubscription.cancel();
     await _deletedSubscription.cancel();
     await _bannedSubscription.cancel();
     await _reactionSubscription.cancel();
     await _typingSubscription.cancel();
+    await _presenceSubscription.cancel();
     return super.close();
   }
 }

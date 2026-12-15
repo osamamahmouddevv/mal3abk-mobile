@@ -1,26 +1,29 @@
-// The chat composer contains runtime styling values from ScreenUtil/theme.
+// The chat screen intentionally keeps its responsive values at runtime.
 // ignore_for_file: prefer_const_constructors
 
-import 'package:flutter/material.dart';
 import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
-import '../../../../core/utils/cairo_time.dart';
+import '../../../../core/widgets/custom_app_bar_widget.dart';
+import '../../data/models/chat_message_model.dart';
 import '../cubit/global_chat_cubit.dart';
 import '../widgets/chat_composer.dart';
-import '../widgets/chat_loading_skeleton_widget.dart';
-import 'team_chat_screen.dart';
+import '../widgets/chat_message_actions_sheet.dart';
+import '../widgets/chat_message_list.dart';
+import '../widgets/chat_scope_tabs_widget.dart';
 import 'chat_settings_screen.dart';
-import '../widgets/chat_reaction_picker_widget.dart';
-import '../widgets/chat_typing_indicator_widget.dart';
-import '../../../../core/routes/routes.dart';
 
 class GlobalChatScreen extends StatefulWidget {
-  const GlobalChatScreen({super.key});
+  const GlobalChatScreen({super.key, this.teamId});
+
+  final String? teamId;
 
   @override
   State<GlobalChatScreen> createState() => _GlobalChatScreenState();
@@ -30,28 +33,56 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
   late final GlobalChatCubit _chatCubit;
-  Timer? _typingTimer;
   bool _loadingOlderRequest = false;
+  Timer? _typingTimer;
 
   @override
   void initState() {
     super.initState();
     _chatCubit = context.read<GlobalChatCubit>();
-    _scrollController.addListener(() {
-      if (_scrollController.position.pixels <= 80 && !_loadingOlderRequest) {
-        _loadingOlderRequest = true;
-        _chatCubit.loadOlder().whenComplete(() {
-          _loadingOlderRequest = false;
-        });
-      }
-    });
+    _scrollController.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    if (_scrollController.hasClients &&
+        _scrollController.position.pixels <= 80 &&
+        !_loadingOlderRequest) {
+      _loadingOlderRequest = true;
+      _chatCubit.loadOlder().whenComplete(() => _loadingOlderRequest = false);
+    }
+  }
+
+  Future<void> _handleAction(
+    ({ChatMessageModel message, ChatMessageAction action}) value,
+  ) async {
+    final action = value.action;
+    switch (action.type) {
+      case ChatMessageActionType.reaction:
+        if (action.reaction != null) {
+          await _chatCubit.toggleReaction(value.message, action.reaction!);
+        }
+      case ChatMessageActionType.reply:
+        _chatCubit.replyTo(value.message);
+      case ChatMessageActionType.report:
+        final sent = await _chatCubit.reportMessage(value.message);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              sent ? 'تم إرسال البلاغ للمراجعة' : 'تعذر إرسال البلاغ',
+            ),
+          ),
+        );
+    }
   }
 
   @override
   void dispose() {
     _typingTimer?.cancel();
     _chatCubit.setTyping(false);
-    _scrollController.dispose();
+    _scrollController
+      ..removeListener(_onScroll)
+      ..dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -59,19 +90,23 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.pageBackground,
-    appBar: AppBar(
-      title: Text('المحادثة العامة', style: AppTextStyles.font18SemiBold),
-      centerTitle: true,
-      backgroundColor: AppColors.pageBackground,
-      elevation: 0,
-      scrolledUnderElevation: 0,
+    appBar: CustomAppBarWidget(
+      title: 'المحادثة العامة',
+      subtitle: 'لاعبين ملعبك من كل مصر',
       actions: [
         IconButton(
-          tooltip: 'إعدادات الشات',
           onPressed: () => Navigator.pushNamed(
             context,
             AppRoutes.chatSettings,
             arguments: const ChatSettingsArgs.global(),
+          ),
+          tooltip: 'إعدادات الشات',
+          style: IconButton.styleFrom(
+            backgroundColor: AppColors.white,
+            foregroundColor: AppColors.brandNavy,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14.r),
+            ),
           ),
           icon: const Icon(Icons.settings_outlined),
         ),
@@ -79,20 +114,36 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
     ),
     body: Column(
       children: [
+        ChatScopeTabsWidget(
+          isTeamSelected: false,
+          onTeamTap: () {
+            if (widget.teamId case final teamId?) {
+              Navigator.pushReplacementNamed(
+                context,
+                AppRoutes.teamChat,
+                arguments: teamId,
+              );
+              return;
+            }
+            Navigator.pushNamed(context, AppRoutes.myTeams);
+          },
+          onGlobalTap: () {},
+        ),
         Padding(
-          padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 8.h),
+          padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 0),
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 11.h),
             decoration: BoxDecoration(
               color: AppColors.goldLight,
               borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(color: AppColors.goldBorder),
             ),
             child: Row(
               children: [
                 Icon(
-                  Icons.verified_user_outlined,
+                  Icons.shield_outlined,
                   color: AppColors.goldDark,
-                  size: 20.w,
+                  size: 20.r,
                 ),
                 SizedBox(width: 8.w),
                 Expanded(
@@ -107,179 +158,113 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
         ),
         Expanded(
           child: BlocBuilder<GlobalChatCubit, GlobalChatState>(
-            builder: (context, state) {
-              if (state.isLoading) {
-                return const ChatLoadingSkeletonWidget();
-              }
-              if (state.messages.isEmpty) {
-                return const ChatEmptyState(
-                  title: 'المحادثة لسه فاضية',
-                  subtitle: 'ابدأ موضوع مفيد مع لاعبين ملعبك في كل مصر.',
-                );
-              }
-              return ListView.builder(
-                controller: _scrollController,
-                padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 18.h),
-                itemCount:
-                    state.messages.length + (state.isLoadingMore ? 1 : 0),
-                itemBuilder: (messageContext, index) {
-                  if (state.isLoadingMore && index == 0) {
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: 10.h),
-                      child: Center(
-                        child: SizedBox(
-                          width: 20.r,
-                          height: 20.r,
-                          child: const CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
-                        ),
-                      ),
-                    );
-                  }
-                  final message =
-                      state.messages[index - (state.isLoadingMore ? 1 : 0)];
-                  return TweenAnimationBuilder<double>(
-                    key: ValueKey(message.id),
-                    tween: Tween(begin: 0, end: 1),
-                    duration: const Duration(milliseconds: 360),
-                    curve: Curves.easeOutCubic,
-                    builder: (_, value, child) => Opacity(
-                      opacity: value,
-                      child: Transform.translate(
-                        offset: Offset(0, (1 - value) * 12.h),
-                        child: child,
-                      ),
-                    ),
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onLongPress: () async {
-                        final reaction = await ChatReactionPickerWidget.show(
-                          context,
-                        );
-                        if (reaction != null && context.mounted) {
-                          await context.read<GlobalChatCubit>().toggleReaction(
-                            message,
-                            reaction,
-                          );
-                        }
-                      },
-                      child: Align(
-                        alignment: message.isMine
-                            ? AlignmentDirectional.centerEnd
-                            : AlignmentDirectional.centerStart,
-                        child: Container(
-                          constraints: BoxConstraints(maxWidth: 300.w),
-                          margin: EdgeInsets.only(bottom: 10.h),
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16.w,
-                            vertical: 12.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: message.isMine
-                                ? AppColors.brandNavy
-                                : AppColors.white,
-                            borderRadius: BorderRadiusDirectional.only(
-                              topStart: Radius.circular(18.r),
-                              topEnd: Radius.circular(18.r),
-                              bottomEnd: Radius.circular(18.r),
-                              bottomStart: Radius.circular(5.r),
-                            ),
-                            boxShadow: const [
-                              BoxShadow(
-                                color: AppColors.navyShadow12,
-                                blurRadius: 16,
-                                offset: Offset(0, 6),
-                              ),
-                            ],
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                message.senderName ?? 'لاعب',
-                                style: AppTextStyles.font12SemiBold.copyWith(
-                                  color: message.isMine
-                                      ? AppColors.white60
-                                      : AppColors.brandNavy,
-                                ),
-                              ),
-                              SizedBox(height: 4.h),
-                              Text(
-                                message.body,
-                                style: AppTextStyles.font15Regular.copyWith(
-                                  color: message.isMine
-                                      ? AppColors.textWhite
-                                      : AppColors.textPrimary,
-                                ),
-                              ),
-                              Align(
-                                alignment: AlignmentDirectional.centerEnd,
-                                child: Text(
-                                  CairoTime.dayAndTime(
-                                    message.createdAtUtc,
-                                    context.locale.languageCode,
-                                  ),
-                                  style: AppTextStyles.font11Regular.copyWith(
-                                    color: message.isMine
-                                        ? AppColors.onNavyMuted
-                                        : AppColors.textSecondary,
-                                  ),
-                                ),
-                              ),
-                              ChatReactionsRow(
-                                reactions: [
-                                  for (final item in message.reactions)
-                                    (
-                                      reaction: item.reaction,
-                                      count: item.count,
-                                      reactedByMe: item.reactedByMe,
-                                    ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              );
-            },
+            builder: (context, state) => ChatMessageList(
+              messages: state.messages,
+              isLoading: state.isLoading,
+              isLoadingMore: state.isLoadingMore,
+              error: state.error,
+              scrollController: _scrollController,
+              locale: context.locale.languageCode,
+              emptyTitle: 'المحادثة لسه فاضية',
+              emptySubtitle: 'ابدأ موضوع مفيد مع لاعبين ملعبك في كل مصر.',
+              onRetry: _chatCubit.load,
+              onAction: _handleAction,
+            ),
           ),
-        ),
-        BlocBuilder<GlobalChatCubit, GlobalChatState>(
-          buildWhen: (previous, current) =>
-              previous.typingUserName != current.typingUserName,
-          builder: (context, state) => state.typingUserName == null
-              ? const SizedBox.shrink()
-              : ChatTypingIndicatorWidget(displayName: state.typingUserName!),
         ),
         SafeArea(
           child: Padding(
             padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 14.h),
-            child: ChatComposer(
-              controller: _controller,
-              onTextChanged: (value) {
-                _typingTimer?.cancel();
-                _typingTimer = Timer(const Duration(milliseconds: 250), () {
-                  if (mounted) {
-                    context.read<GlobalChatCubit>().setTyping(
-                      value.trim().isNotEmpty,
-                    );
-                  }
-                });
-              },
-              onSend: () {
-                final text = _controller.text;
-                _controller.clear();
-                _typingTimer?.cancel();
-                context.read<GlobalChatCubit>().setTyping(false);
-                context.read<GlobalChatCubit>().send(text);
-              },
+            child: BlocBuilder<GlobalChatCubit, GlobalChatState>(
+              builder: (context, state) => Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (state.replyTo != null)
+                    _ReplyComposerBanner(
+                      message: state.replyTo!,
+                      onClose: _chatCubit.clearReply,
+                    ),
+                  if (state.typingUserName != null)
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.only(
+                          bottom: 5.h,
+                          end: 8.w,
+                        ),
+                        child: Text(
+                          '${state.typingUserName} يكتب...',
+                          style: AppTextStyles.font12Regular.copyWith(
+                            color: AppColors.brandNavy,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ChatComposer(
+                    controller: _controller,
+                    isSending: state.isSending,
+                    onTextChanged: (value) {
+                      _typingTimer?.cancel();
+                      _typingTimer = Timer(
+                        const Duration(milliseconds: 250),
+                        () => mounted
+                            ? _chatCubit.setTyping(value.trim().isNotEmpty)
+                            : null,
+                      );
+                    },
+                    onSend: () {
+                      final text = _controller.text;
+                      _controller.clear();
+                      _typingTimer?.cancel();
+                      _chatCubit.setTyping(false);
+                      _chatCubit.send(text);
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),
+      ],
+    ),
+  );
+}
+
+class _ReplyComposerBanner extends StatelessWidget {
+  const _ReplyComposerBanner({required this.message, required this.onClose});
+  final ChatMessageModel message;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    margin: EdgeInsets.only(bottom: 7.h),
+    padding: EdgeInsetsDirectional.only(
+      start: 12.w,
+      end: 5.w,
+      top: 6.h,
+      bottom: 6.h,
+    ),
+    decoration: BoxDecoration(
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(13.r),
+      border: BorderDirectional(
+        start: BorderSide(color: AppColors.brandRed, width: 3.w),
+      ),
+    ),
+    child: Row(
+      children: [
+        const Icon(Icons.reply_rounded, color: AppColors.brandNavy, size: 18),
+        SizedBox(width: 7.w),
+        Expanded(
+          child: Text(
+            'الرد على ${message.senderName ?? 'الرسالة'}: ${message.body}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.font12Regular,
+          ),
+        ),
+        IconButton(onPressed: onClose, icon: const Icon(Icons.close, size: 18)),
       ],
     ),
   );

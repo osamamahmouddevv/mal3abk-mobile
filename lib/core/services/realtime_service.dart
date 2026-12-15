@@ -241,6 +241,35 @@ class ChatTypingUpdate {
   final String? teamId;
 }
 
+class ChatPresenceUpdate {
+  const ChatPresenceUpdate({
+    required this.roomId,
+    required this.userId,
+    required this.teamId,
+    required this.isOnline,
+  });
+
+  static ChatPresenceUpdate? fromHub(Object? payload) {
+    if (payload is! Map ||
+        payload['roomId'] is! String ||
+        payload['userId'] is! String ||
+        payload['teamId'] is! String) {
+      return null;
+    }
+    return ChatPresenceUpdate(
+      roomId: payload['roomId'] as String,
+      userId: payload['userId'] as String,
+      teamId: payload['teamId'] as String,
+      isOnline: payload['isOnline'] as bool? ?? false,
+    );
+  }
+
+  final String roomId;
+  final String userId;
+  final String teamId;
+  final bool isOnline;
+}
+
 class ChatMentionUpdate {
   const ChatMentionUpdate({required this.targetId, required this.type});
 
@@ -306,6 +335,7 @@ abstract class RealtimeService {
       const Stream.empty();
   Stream<ChatReactionUpdate> get chatReactionUpdates => const Stream.empty();
   Stream<ChatTypingUpdate> get chatTypingUpdates => const Stream.empty();
+  Stream<ChatPresenceUpdate> get chatPresenceUpdates => const Stream.empty();
 
   /// Fires after a dropped connection is back: updates sent meanwhile were
   /// missed, so screens reload what they show.
@@ -353,11 +383,13 @@ class SignalRRealtimeService implements RealtimeService {
   final _chatBanned = StreamController<ChatUserBannedUpdate>.broadcast();
   final _chatReactions = StreamController<ChatReactionUpdate>.broadcast();
   final _chatTyping = StreamController<ChatTypingUpdate>.broadcast();
+  final _chatPresence = StreamController<ChatPresenceUpdate>.broadcast();
   final _reconnected = StreamController<void>.broadcast();
 
   /// Venue days being watched, re-joined after every reconnect.
   final Set<(String, String)> _watched = {};
   final Set<String> _watchedTeams = {};
+  final Set<(String, String)> _watchedDirectTeams = {};
   bool _watchingGlobalChat = false;
 
   HubConnection? _connection;
@@ -384,6 +416,8 @@ class SignalRRealtimeService implements RealtimeService {
   Stream<ChatReactionUpdate> get chatReactionUpdates => _chatReactions.stream;
   @override
   Stream<ChatTypingUpdate> get chatTypingUpdates => _chatTyping.stream;
+  @override
+  Stream<ChatPresenceUpdate> get chatPresenceUpdates => _chatPresence.stream;
 
   @override
   Stream<void> get reconnected => _reconnected.stream;
@@ -419,6 +453,7 @@ class SignalRRealtimeService implements RealtimeService {
   Future<void> disconnect() async {
     _watched.clear();
     _watchedTeams.clear();
+    _watchedDirectTeams.clear();
     _watchingGlobalChat = false;
     final connection = _connection;
     _connection = null;
@@ -470,6 +505,34 @@ class SignalRRealtimeService implements RealtimeService {
     }
   }
 
+  Future<void> joinTeamDirectChat(String teamId, String otherTeamId) async {
+    _watchedDirectTeams.add((teamId, otherTeamId));
+    final connection = await _ensureChatConnected();
+    if (connection == null) return;
+    try {
+      await connection.invoke(
+        'JoinTeamDirectRoom',
+        args: [teamId, otherTeamId],
+      );
+    } on Exception catch (e) {
+      AppLogger.w('Live direct team chat unavailable: ${e.runtimeType}');
+    }
+  }
+
+  Future<void> leaveTeamDirectChat(String teamId, String otherTeamId) async {
+    _watchedDirectTeams.remove((teamId, otherTeamId));
+    final connection = _chatConnection;
+    if (connection?.state != HubConnectionState.Connected) return;
+    try {
+      await connection!.invoke(
+        'LeaveTeamDirectRoom',
+        args: [teamId, otherTeamId],
+      );
+    } on Exception {
+      // The room is dropped with the connection anyway.
+    }
+  }
+
   @override
   Future<void> sendGlobalTyping(bool isTyping) async {
     final connection = await _ensureChatConnected();
@@ -487,6 +550,23 @@ class SignalRRealtimeService implements RealtimeService {
     if (connection == null) return;
     try {
       await connection.invoke('SendTeamTyping', args: [teamId, isTyping]);
+    } on Exception {
+      // The connection may already be gone; the next send will reconnect.
+    }
+  }
+
+  Future<void> sendTeamDirectTyping(
+    String teamId,
+    String otherTeamId,
+    bool isTyping,
+  ) async {
+    final connection = await _ensureChatConnected();
+    if (connection == null) return;
+    try {
+      await connection.invoke(
+        'SendTeamDirectTyping',
+        args: [teamId, otherTeamId, isTyping],
+      );
     } on Exception {
       // The connection may already be gone; the next send will reconnect.
     }
@@ -619,6 +699,18 @@ class SignalRRealtimeService implements RealtimeService {
       final update = ChatTypingUpdate.fromHub(args?.firstOrNull);
       if (update != null) _chatTyping.add(update);
     });
+    connection.on('ChatPresenceChanged', (args) {
+      final update = ChatPresenceUpdate.fromHub(args?.firstOrNull);
+      if (update != null) _chatPresence.add(update);
+    });
+    connection.on('ChatPresenceSnapshot', (args) {
+      final payload = args?.firstOrNull;
+      if (payload is! List) return;
+      for (final item in payload) {
+        final update = ChatPresenceUpdate.fromHub(item);
+        if (update != null) _chatPresence.add(update);
+      }
+    });
     connection.onreconnected(({connectionId}) async {
       if (_watchingGlobalChat) {
         try {
@@ -630,6 +722,16 @@ class SignalRRealtimeService implements RealtimeService {
       for (final teamId in _watchedTeams.toList()) {
         try {
           await connection.invoke('JoinTeamRoom', args: [teamId]);
+        } on Exception {
+          /* Retried on reconnect. */
+        }
+      }
+      for (final (teamId, otherTeamId) in _watchedDirectTeams.toList()) {
+        try {
+          await connection.invoke(
+            'JoinTeamDirectRoom',
+            args: [teamId, otherTeamId],
+          );
         } on Exception {
           /* Retried on reconnect. */
         }
@@ -653,5 +755,35 @@ class SignalRRealtimeService implements RealtimeService {
       throw StateError('No realtime ticket');
     }
     return ticket;
+  }
+}
+
+extension DirectChatRealtime on RealtimeService {
+  Future<void> joinTeamDirectChat(String teamId, String otherTeamId) {
+    final service = this;
+    if (service is SignalRRealtimeService) {
+      return service.joinTeamDirectChat(teamId, otherTeamId);
+    }
+    return Future.value();
+  }
+
+  Future<void> leaveTeamDirectChat(String teamId, String otherTeamId) {
+    final service = this;
+    if (service is SignalRRealtimeService) {
+      return service.leaveTeamDirectChat(teamId, otherTeamId);
+    }
+    return Future.value();
+  }
+
+  Future<void> sendTeamDirectTyping(
+    String teamId,
+    String otherTeamId,
+    bool isTyping,
+  ) {
+    final service = this;
+    if (service is SignalRRealtimeService) {
+      return service.sendTeamDirectTyping(teamId, otherTeamId, isTyping);
+    }
+    return Future.value();
   }
 }

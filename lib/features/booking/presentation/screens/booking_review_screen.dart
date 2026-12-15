@@ -14,6 +14,7 @@ class BookingReviewScreen extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final agreedToPolicy = useState(false);
+    final bookingForTeam = useState(false);
     // The price may still be missing (slow or lost answer): ask again rather
     // than wait on a quote nobody is fetching.
     useEffect(() {
@@ -25,6 +26,10 @@ class BookingReviewScreen extends HookWidget {
       child: BookingReviewBlocBuilder(
         agreedToPolicy: agreedToPolicy.value,
         onAgreedChanged: (v) => agreedToPolicy.value = v,
+        bookingForTeam: bookingForTeam.value,
+        onBookingForTeamChanged: (v) => bookingForTeam.value = v,
+        showTeamOption: true,
+        teamBookingEnabled: cubit.canBookForTeam,
       ),
     );
   }

@@ -37,6 +37,7 @@ class _ExploreApiService implements ExploreApiService {
     String? sort,
     int? page,
     int? pageSize,
+    bool? covered,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -55,6 +56,7 @@ class _ExploreApiService implements ExploreApiService {
       r'sort': sort,
       r'page': page,
       r'pageSize': pageSize,
+      r'covered': covered,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
@@ -354,6 +356,7 @@ class _ExploreApiService implements ExploreApiService {
     String? pitchType,
     String? surface,
     String? facilities,
+    bool? covered,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -368,6 +371,7 @@ class _ExploreApiService implements ExploreApiService {
       r'pitchType': pitchType,
       r'surface': surface,
       r'facilities': facilities,
+      r'covered': covered,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

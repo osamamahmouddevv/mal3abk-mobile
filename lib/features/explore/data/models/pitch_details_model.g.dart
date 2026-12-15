@@ -24,6 +24,7 @@ PitchDetailsModel _$PitchDetailsModelFromJson(
   customHours: (json['customHours'] as List<dynamic>?)
       ?.map((e) => OpeningHoursDayModel.fromJson(e as Map<String, dynamic>))
       .toList(),
+  isCovered: json['isCovered'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$PitchDetailsModelToJson(PitchDetailsModel instance) =>
@@ -39,4 +40,5 @@ Map<String, dynamic> _$PitchDetailsModelToJson(PitchDetailsModel instance) =>
       'baseHourlyPrice': instance.baseHourlyPrice,
       'currency': instance.currency,
       'customHours': instance.customHours,
+      'isCovered': instance.isCovered,
     };

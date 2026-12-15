@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/services/realtime_service.dart';
 import '../../data/apis/chat_api_service.dart';
 import '../../data/models/chat_message_model.dart';
+import '../../data/models/report_chat_message_request.dart';
 import '../../data/models/send_chat_message_request.dart';
 
 class GlobalChatState {
@@ -15,6 +16,7 @@ class GlobalChatState {
     this.isMuted = false,
     this.isLoadingMore = false,
     this.hasMore = false,
+    this.replyTo,
     this.error,
     this.typingUserName,
   });
@@ -25,6 +27,7 @@ class GlobalChatState {
   final bool isMuted;
   final bool isLoadingMore;
   final bool hasMore;
+  final ChatMessageModel? replyTo;
   final String? error;
   final String? typingUserName;
 
@@ -35,6 +38,8 @@ class GlobalChatState {
     bool? isMuted,
     bool? isLoadingMore,
     bool? hasMore,
+    ChatMessageModel? replyTo,
+    bool clearReply = false,
     String? error,
     bool clearError = false,
     String? typingUserName,
@@ -46,6 +51,7 @@ class GlobalChatState {
     isMuted: isMuted ?? this.isMuted,
     isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     hasMore: hasMore ?? this.hasMore,
+    replyTo: clearReply ? null : replyTo ?? this.replyTo,
     error: clearError ? null : error ?? this.error,
     typingUserName: clearTypingUser
         ? null
@@ -150,6 +156,23 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
 
   void setTyping(bool value) => realtime.sendGlobalTyping(value);
 
+  void replyTo(ChatMessageModel message) =>
+      emit(state.copyWith(replyTo: message));
+
+  void clearReply() => emit(state.copyWith(clearReply: true));
+
+  Future<bool> reportMessage(ChatMessageModel message) async {
+    try {
+      await api.reportMessage(
+        message.id,
+        const ReportChatMessageRequest(reason: 'رسالة مخالفة لسياسات الشات'),
+      );
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   void _onReaction(ChatReactionUpdate update) {
     if (update.isGlobal) {
       emit(
@@ -200,7 +223,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
     emit(state.copyWith(isSending: true, clearError: true));
     try {
       final message = await api.sendGlobalMessage(
-        SendChatMessageRequest(body: text),
+        SendChatMessageRequest(body: text, replyToMessageId: state.replyTo?.id),
       );
       _onCreated(
         ChatMessageUpdate(
@@ -223,7 +246,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
               .toList(growable: false),
         ),
       );
-      emit(state.copyWith(isSending: false));
+      emit(state.copyWith(isSending: false, clearReply: true));
     } catch (_) {
       emit(state.copyWith(isSending: false, error: 'تعذر إرسال الرسالة'));
     }

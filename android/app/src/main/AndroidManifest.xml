@@ -57,7 +57,7 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="malabak"
+                <data android:scheme="${INVITE_SCHEME}"
                       android:host="app"
                       android:pathPrefix="/join/"/>
             </intent-filter>

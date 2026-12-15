@@ -50,6 +50,9 @@ void main() {
         testChallenge(id: 'c5', status: ChallengeStatus.expired),
       ]),
     );
+    when(
+      () => teams.getPendingCaptaincyOffer(testTeamId),
+    ).thenAnswer((_) async => const ApiResult.success(null));
   });
 
   void profileAs(int? role) => when(

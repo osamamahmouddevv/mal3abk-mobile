@@ -190,7 +190,7 @@ void main() {
   group('MatchDetailsModel', () {
     test('the result can be reported only once the match started', () {
       final details = MatchDetailsModel(
-        match: testMatch(startUtc: testNow),
+        match: testMatch(startUtc: testNow, bookingId: 'booking-1'),
         myTeam: teamWithRole('team-1', 1),
       );
 
@@ -200,6 +200,44 @@ void main() {
       );
       expect(details.canSubmitResult(testNow), isTrue);
     });
+
+    test('the result cannot be reported when the pitch was not booked', () {
+      final details = MatchDetailsModel(
+        match: testMatch(startUtc: testNow.subtract(const Duration(hours: 1))),
+        myTeam: teamWithRole('team-1', 1),
+      );
+
+      expect(details.canSubmitResult(testNow), isFalse);
+    });
+
+    test(
+      'the result cannot be reported after the six-hour submission window',
+      () {
+        final start = testNow.subtract(const Duration(hours: 8));
+        final match = MatchModel(
+          id: 'match-1',
+          homeTeamId: 'team-1',
+          homeTeamName: 'فريق النجوم',
+          awayTeamId: otherTeamId,
+          awayTeamName: 'فريق الصقور',
+          scheduledStartUtc: start,
+          scheduledEndUtc: start.add(const Duration(minutes: 90)),
+          durationMinutes: 90,
+          status: MatchModel.inProgress,
+          outcome: 'None',
+          resultStatus: MatchModel.resultNone,
+          bookingId: 'booking-1',
+        );
+
+        expect(
+          MatchDetailsModel(
+            match: match,
+            myTeam: teamWithRole('team-1', 1),
+          ).canSubmitResult(testNow),
+          isFalse,
+        );
+      },
+    );
 
     test('only the opponent of the reporting team verifies', () {
       final pending = testMatch(

@@ -3,13 +3,16 @@ import '../../../../core/network/api_result.dart';
 import '../../data/models/external_venue_suggestion_model.dart';
 import '../../data/models/global_challenges_page_model.dart';
 import '../../data/models/match_model.dart';
+import '../../data/models/match_attendance_model.dart';
 import '../../data/models/match_page_model.dart';
 import '../../data/models/respond_to_challenge_request_body.dart';
 import '../../data/models/cancel_challenge_request_body.dart';
+import '../../data/models/challenge_event_model.dart';
 import '../../data/models/cancel_match_request_body.dart';
 import '../../data/models/send_challenge_request_body.dart';
 import '../../data/models/team_challenge_model.dart';
 import '../../data/models/verify_match_result_request_body.dart';
+import '../../data/models/update_match_attendance_request_body.dart';
 
 abstract class MatchesRepo {
   Future<ApiResult<TeamChallengeModel>> sendChallenge(
@@ -17,6 +20,10 @@ abstract class MatchesRepo {
   );
 
   Future<ApiResult<TeamChallengeModel>> getChallenge(String challengeId);
+
+  Future<ApiResult<List<ChallengeEventModel>>> getChallengeHistory(
+    String challengeId,
+  );
 
   Future<ApiResult<TeamChallengeModel>> respondToChallenge(
     String challengeId,
@@ -44,6 +51,15 @@ abstract class MatchesRepo {
   });
 
   Future<ApiResult<MatchModel>> getMatch(String matchId);
+
+  Future<ApiResult<MatchAttendanceSummaryModel>> getMatchAttendance(
+    String matchId,
+  );
+
+  Future<ApiResult<MatchAttendanceSummaryModel>> updateMatchAttendance(
+    String matchId,
+    UpdateMatchAttendanceRequestBody body,
+  );
 
   Future<ApiResult<void>> cancelMatch(
     String matchId, {

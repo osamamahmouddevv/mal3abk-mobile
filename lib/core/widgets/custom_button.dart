@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../app/app_spaces.dart';
+import 'fade_slide_in_widget.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_motion.dart';
 import '../styles/app_text_styles.dart';
@@ -30,6 +31,7 @@ class CustomButton extends StatelessWidget {
     this.boxShadow,
     this.loadingBallColor,
     this.loadingPatternColor,
+    this.animateIn = true,
   });
 
   final String text;
@@ -49,6 +51,7 @@ class CustomButton extends StatelessWidget {
   final List<BoxShadow>? boxShadow;
   final Color? loadingBallColor;
   final Color? loadingPatternColor;
+  final bool animateIn;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +89,7 @@ class CustomButton extends StatelessWidget {
       fg = fg.withValues(alpha: 0.6);
     }
 
-    return PressScaleWidget(
+    final button = PressScaleWidget(
       enabled: enabled && !isLoading,
       child: Material(
         color: Colors.transparent,
@@ -148,6 +151,8 @@ class CustomButton extends StatelessWidget {
         ),
       ),
     );
+
+    return animateIn ? FadeSlideInWidget(child: button) : button;
   }
 
   static Color _resolveBallColor(CustomButtonType type, Color bg) {
