@@ -111,10 +111,14 @@ class ChatMessageBubble extends StatelessWidget {
                         ),
                     ],
                   ),
-                  Text(
-                    CairoTime.dayAndTime(message.createdAtUtc, locale),
-                    style: AppTextStyles.font10Regular.copyWith(
-                      color: mutedColor,
+                  Flexible(
+                    child: Text(
+                      CairoTime.dayAndTime(message.createdAtUtc, locale),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.font10Regular.copyWith(
+                        color: mutedColor,
+                      ),
                     ),
                   ),
                 ],

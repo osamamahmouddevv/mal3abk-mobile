@@ -89,13 +89,14 @@ class ChatMessageListState extends State<ChatMessageList> {
 
     return ListView.builder(
       controller: widget.scrollController,
+      reverse: true,
       padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 18.h),
       itemCount: widget.messages.length + (widget.isLoadingMore ? 1 : 0),
       itemBuilder: (messageContext, index) {
-        if (widget.isLoadingMore && index == 0) {
+        if (widget.isLoadingMore && index == widget.messages.length) {
           return const _OlderMessagesLoading();
         }
-        final message = widget.messages[index - (widget.isLoadingMore ? 1 : 0)];
+        final message = widget.messages[widget.messages.length - 1 - index];
         final replyMessage = message.replyToMessageId == null
             ? null
             : widget.messages.cast<ChatMessageModel?>().firstWhere(

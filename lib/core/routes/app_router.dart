@@ -122,6 +122,7 @@ import '../../features/teams/presentation/screens/rankings_screen.dart';
 import '../../features/teams/presentation/screens/team_profile_screen.dart';
 import '../../features/chat/presentation/screens/team_chat_screen.dart';
 import '../../features/chat/presentation/screens/global_chat_screen.dart';
+import '../../features/chat/presentation/screens/chat_settings_args.dart';
 import '../../features/chat/presentation/screens/chat_settings_screen.dart';
 import '../../features/chat/presentation/cubit/team_chat_cubit.dart';
 import '../../features/chat/presentation/cubit/global_chat_cubit.dart';
@@ -571,7 +572,7 @@ class AppRouter {
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => BlocProvider<GlobalChatCubit>(
-            create: (_) => sl<GlobalChatCubit>()..load(),
+            create: (_) => sl<GlobalChatCubit>()..load(teamId: teamId),
             child: GlobalChatScreen(teamId: teamId as String?),
           ),
         );
@@ -585,7 +586,7 @@ class AppRouter {
           return MaterialPageRoute(
             settings: settings,
             builder: (_) => BlocProvider<GlobalChatCubit>(
-              create: (_) => sl<GlobalChatCubit>()..load(),
+              create: (_) => sl<GlobalChatCubit>()..load(teamId: args.teamId),
               child: ChatSettingsScreen(args: args),
             ),
           );

@@ -83,6 +83,7 @@ class GetHomeTeamActivityUseCase {
         return ApiResult.success(
           HomeTeamActivityModel(
             hasTeams: true,
+            firstTeamId: teams.first.id,
             challengeAwaitingReply: challenges.firstOrNull,
             matchAwaitingResult: awaitingResult,
             nextMatch: next,

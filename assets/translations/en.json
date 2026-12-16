@@ -2531,6 +2531,17 @@
   "chat": {
     "composer_placeholder": "Write a message ...",
     "team_tab": "My team",
-    "global_tab": "Global chat"
+    "global_tab": "Global chat",
+    "settings_title": "Chat settings",
+    "settings_notifications_title": "Notifications",
+    "settings_mute_global": "Mute global chat notifications",
+    "settings_mute_team": "Mute team notifications",
+    "settings_policies_title": "Group policies",
+    "settings_policy_respect": "Respect everyone in the group and keep the conversation polite.",
+    "settings_policy_abuse": "No insults, inappropriate content, or abuse.",
+    "settings_policy_spam": "No spam or unauthorized advertising.",
+    "settings_policy_private_data": "Do not share phone numbers or personal data.",
+    "settings_policy_report": "Report a message when it breaks the rules.",
+    "settings_done": "Done"
   }
 }

@@ -7,14 +7,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../cubit/global_chat_cubit.dart';
 import '../cubit/team_chat_cubit.dart';
 import '../widgets/chat_loading_skeleton_widget.dart';
-
-class ChatSettingsArgs {
-  const ChatSettingsArgs.global() : isGlobal = true, teamId = null;
-  const ChatSettingsArgs.team(this.teamId) : isGlobal = false;
-
-  final bool isGlobal;
-  final String? teamId;
-}
+import 'chat_settings_args.dart';
 
 class ChatSettingsScreen extends StatelessWidget {
   const ChatSettingsScreen({required this.args, super.key});

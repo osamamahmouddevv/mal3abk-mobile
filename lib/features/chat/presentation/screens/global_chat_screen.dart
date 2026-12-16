@@ -18,7 +18,8 @@ import '../widgets/chat_composer.dart';
 import '../widgets/chat_message_actions_sheet.dart';
 import '../widgets/chat_message_list.dart';
 import '../widgets/chat_scope_tabs_widget.dart';
-import 'chat_settings_screen.dart';
+import '../widgets/chat_settings_sheet_widget.dart';
+import 'chat_settings_args.dart';
 
 class GlobalChatScreen extends StatefulWidget {
   const GlobalChatScreen({super.key, this.teamId});
@@ -45,10 +46,30 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
 
   void _onScroll() {
     if (_scrollController.hasClients &&
-        _scrollController.position.pixels <= 80 &&
+        _scrollController.position.maxScrollExtent > 0 &&
+        _scrollController.position.pixels >=
+            _scrollController.position.maxScrollExtent - 80 &&
         !_loadingOlderRequest) {
+      final previousOffset = _scrollController.offset;
+      final previousMaxScrollExtent =
+          _scrollController.position.maxScrollExtent;
       _loadingOlderRequest = true;
-      _chatCubit.loadOlder().whenComplete(() => _loadingOlderRequest = false);
+      _chatCubit.loadOlder().whenComplete(() {
+        _loadingOlderRequest = false;
+        if (!mounted || !_scrollController.hasClients) return;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || !_scrollController.hasClients) return;
+          final addedExtent =
+              _scrollController.position.maxScrollExtent -
+              previousMaxScrollExtent;
+          if (addedExtent <= 0) return;
+          final targetOffset = (previousOffset + addedExtent).clamp(
+            0.0,
+            _scrollController.position.maxScrollExtent,
+          );
+          _scrollController.jumpTo(targetOffset);
+        });
+      });
     }
   }
 
@@ -95,10 +116,9 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
       subtitle: 'لاعبين ملعبك من كل مصر',
       actions: [
         IconButton(
-          onPressed: () => Navigator.pushNamed(
-            context,
-            AppRoutes.chatSettings,
-            arguments: const ChatSettingsArgs.global(),
+          onPressed: () => ChatSettingsSheetWidget.show(
+            context: context,
+            args: ChatSettingsArgs.global(teamId: widget.teamId),
           ),
           tooltip: 'إعدادات الشات',
           style: IconButton.styleFrom(
@@ -114,21 +134,16 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
     ),
     body: Column(
       children: [
-        ChatScopeTabsWidget(
-          isTeamSelected: false,
-          onTeamTap: () {
-            if (widget.teamId case final teamId?) {
-              Navigator.pushReplacementNamed(
-                context,
-                AppRoutes.teamChat,
-                arguments: teamId,
-              );
-              return;
-            }
-            Navigator.pushNamed(context, AppRoutes.myTeams);
-          },
-          onGlobalTap: () {},
-        ),
+        if (widget.teamId case final teamId?)
+          ChatScopeTabsWidget(
+            isTeamSelected: false,
+            onTeamTap: () => Navigator.pushReplacementNamed(
+              context,
+              AppRoutes.teamChat,
+              arguments: teamId,
+            ),
+            onGlobalTap: () {},
+          ),
         Padding(
           padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 0),
           child: Container(

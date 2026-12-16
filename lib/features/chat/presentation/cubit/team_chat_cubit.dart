@@ -18,6 +18,7 @@ class TeamChatState {
     this.isLoading = false,
     this.isSending = false,
     this.isMuted = false,
+    this.isGlobalMuted = false,
     this.isLoadingMore = false,
     this.hasMore = false,
     this.replyTo,
@@ -32,6 +33,7 @@ class TeamChatState {
   final bool isLoading;
   final bool isSending;
   final bool isMuted;
+  final bool isGlobalMuted;
   final bool isLoadingMore;
   final bool hasMore;
   final ChatMessageModel? replyTo;
@@ -46,6 +48,7 @@ class TeamChatState {
     bool? isLoading,
     bool? isSending,
     bool? isMuted,
+    bool? isGlobalMuted,
     bool? isLoadingMore,
     bool? hasMore,
     ChatMessageModel? replyTo,
@@ -62,6 +65,7 @@ class TeamChatState {
     isLoading: isLoading ?? this.isLoading,
     isSending: isSending ?? this.isSending,
     isMuted: isMuted ?? this.isMuted,
+    isGlobalMuted: isGlobalMuted ?? this.isGlobalMuted,
     isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     hasMore: hasMore ?? this.hasMore,
     replyTo: clearReply ? null : replyTo ?? this.replyTo,
@@ -112,23 +116,35 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     _otherTeamId = null;
     _roomId = null;
     _isDirect = false;
+    _nextBeforeUtc = null;
+    _nextBeforeId = null;
     emit(
-      state.copyWith(isLoading: true, clearError: true, otherTeamOnline: false),
+      state.copyWith(
+        messages: const [],
+        isLoading: true,
+        isGlobalMuted: false,
+        hasMore: false,
+        clearError: true,
+        otherTeamOnline: false,
+      ),
     );
     try {
       final results = await Future.wait([
         api.getTeamMessages(teamId, pageSize: 20),
         api.getTeamMute(teamId),
+        api.getGlobalMute(),
         teamsApi.getTeamProfile(teamId),
       ]);
       final page = results[0] as ChatMessagePageModel;
       final mute = results[1] as ChatMuteModel;
-      final profile = results[2] as TeamProfileModel;
+      final globalMute = results[2] as ChatMuteModel;
+      final profile = results[3] as TeamProfileModel;
       emit(
         state.copyWith(
           messages: page.items.reversed.toList(),
           isLoading: false,
           isMuted: mute.isMuted,
+          isGlobalMuted: globalMute.isMuted,
           teamName: profile.name,
           members: profile.roster,
           hasMore: page.nextBeforeUtc != null && page.nextBeforeId != null,
@@ -148,8 +164,16 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     _otherTeamId = otherTeamId;
     _roomId = null;
     _isDirect = true;
+    _nextBeforeUtc = null;
+    _nextBeforeId = null;
     emit(
-      state.copyWith(isLoading: true, clearError: true, otherTeamOnline: false),
+      state.copyWith(
+        messages: const [],
+        isLoading: true,
+        hasMore: false,
+        clearError: true,
+        otherTeamOnline: false,
+      ),
     );
     try {
       final room = await api.getTeamDirectRoom(teamId, otherTeamId);
@@ -205,12 +229,21 @@ class TeamChatCubit extends Cubit<TeamChatState> {
               beforeId: _nextBeforeId,
               pageSize: 20,
             );
-      final older = page.items.reversed.toList();
+      final previousBeforeUtc = _nextBeforeUtc;
+      final previousBeforeId = _nextBeforeId;
+      final existingIds = state.messages.map((message) => message.id).toSet();
+      final older = page.items.reversed
+          .where((message) => existingIds.add(message.id))
+          .toList(growable: false);
+      final hasCursor = page.nextBeforeUtc != null && page.nextBeforeId != null;
+      final cursorAdvanced =
+          page.nextBeforeUtc != previousBeforeUtc ||
+          page.nextBeforeId != previousBeforeId;
       emit(
         state.copyWith(
           messages: [...older, ...state.messages],
           isLoadingMore: false,
-          hasMore: page.nextBeforeUtc != null && page.nextBeforeId != null,
+          hasMore: hasCursor && cursorAdvanced,
         ),
       );
       _nextBeforeUtc = page.nextBeforeUtc;
@@ -276,6 +309,16 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     } else {
       final mute = await api.setTeamMute(teamId);
       emit(state.copyWith(isMuted: mute.isMuted));
+    }
+  }
+
+  Future<void> toggleGlobalMute() async {
+    if (state.isGlobalMuted) {
+      await api.clearGlobalMute();
+      emit(state.copyWith(isGlobalMuted: false));
+    } else {
+      final mute = await api.setGlobalMute();
+      emit(state.copyWith(isGlobalMuted: mute.isMuted));
     }
   }
 

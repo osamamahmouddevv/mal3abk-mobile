@@ -14,6 +14,7 @@ class GlobalChatState {
     this.isLoading = false,
     this.isSending = false,
     this.isMuted = false,
+    this.isTeamMuted = false,
     this.isLoadingMore = false,
     this.hasMore = false,
     this.replyTo,
@@ -25,6 +26,7 @@ class GlobalChatState {
   final bool isLoading;
   final bool isSending;
   final bool isMuted;
+  final bool isTeamMuted;
   final bool isLoadingMore;
   final bool hasMore;
   final ChatMessageModel? replyTo;
@@ -36,6 +38,7 @@ class GlobalChatState {
     bool? isLoading,
     bool? isSending,
     bool? isMuted,
+    bool? isTeamMuted,
     bool? isLoadingMore,
     bool? hasMore,
     ChatMessageModel? replyTo,
@@ -49,6 +52,7 @@ class GlobalChatState {
     isLoading: isLoading ?? this.isLoading,
     isSending: isSending ?? this.isSending,
     isMuted: isMuted ?? this.isMuted,
+    isTeamMuted: isTeamMuted ?? this.isTeamMuted,
     isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     hasMore: hasMore ?? this.hasMore,
     replyTo: clearReply ? null : replyTo ?? this.replyTo,
@@ -81,16 +85,28 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
   DateTime? _nextBeforeUtc;
   String? _nextBeforeId;
 
-  Future<void> load() async {
-    emit(state.copyWith(isLoading: true, clearError: true));
+  Future<void> load({String? teamId}) async {
+    _nextBeforeUtc = null;
+    _nextBeforeId = null;
+    emit(
+      state.copyWith(
+        messages: const [],
+        isLoading: true,
+        isTeamMuted: false,
+        hasMore: false,
+        clearError: true,
+      ),
+    );
     try {
       final page = await api.getGlobalMessages(pageSize: 20);
       final mute = await api.getGlobalMute();
+      final teamMute = teamId == null ? null : await api.getTeamMute(teamId);
       emit(
         state.copyWith(
           messages: page.items.reversed.toList(),
           isLoading: false,
           isMuted: mute.isMuted,
+          isTeamMuted: teamMute?.isMuted ?? false,
           hasMore: page.nextBeforeUtc != null && page.nextBeforeId != null,
         ),
       );
@@ -119,12 +135,21 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
         beforeId: _nextBeforeId,
         pageSize: 20,
       );
-      final older = page.items.reversed.toList();
+      final previousBeforeUtc = _nextBeforeUtc;
+      final previousBeforeId = _nextBeforeId;
+      final existingIds = state.messages.map((message) => message.id).toSet();
+      final older = page.items.reversed
+          .where((message) => existingIds.add(message.id))
+          .toList(growable: false);
+      final hasCursor = page.nextBeforeUtc != null && page.nextBeforeId != null;
+      final cursorAdvanced =
+          page.nextBeforeUtc != previousBeforeUtc ||
+          page.nextBeforeId != previousBeforeId;
       emit(
         state.copyWith(
           messages: [...older, ...state.messages],
           isLoadingMore: false,
-          hasMore: page.nextBeforeUtc != null && page.nextBeforeId != null,
+          hasMore: hasCursor && cursorAdvanced,
         ),
       );
       _nextBeforeUtc = page.nextBeforeUtc;
@@ -214,6 +239,16 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
     } else {
       final mute = await api.setGlobalMute();
       emit(state.copyWith(isMuted: mute.isMuted));
+    }
+  }
+
+  Future<void> toggleTeamMute(String teamId) async {
+    if (state.isTeamMuted) {
+      await api.clearTeamMute(teamId);
+      emit(state.copyWith(isTeamMuted: false));
+    } else {
+      final mute = await api.setTeamMute(teamId);
+      emit(state.copyWith(isTeamMuted: mute.isMuted));
     }
   }
 

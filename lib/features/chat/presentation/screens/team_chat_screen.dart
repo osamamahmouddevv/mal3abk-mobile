@@ -18,7 +18,8 @@ import '../widgets/chat_composer.dart';
 import '../widgets/chat_message_actions_sheet.dart';
 import '../widgets/chat_message_list.dart';
 import '../widgets/chat_scope_tabs_widget.dart';
-import 'chat_settings_screen.dart';
+import '../widgets/chat_settings_sheet_widget.dart';
+import 'chat_settings_args.dart';
 
 class TeamDirectChatArgs {
   const TeamDirectChatArgs({required this.teamId, required this.otherTeamId});
@@ -58,10 +59,30 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
 
   void _onScroll() {
     if (_scrollController.hasClients &&
-        _scrollController.position.pixels <= 80 &&
+        _scrollController.position.maxScrollExtent > 0 &&
+        _scrollController.position.pixels >=
+            _scrollController.position.maxScrollExtent - 80 &&
         !_loadingOlderRequest) {
+      final previousOffset = _scrollController.offset;
+      final previousMaxScrollExtent =
+          _scrollController.position.maxScrollExtent;
       _loadingOlderRequest = true;
-      _chatCubit.loadOlder().whenComplete(() => _loadingOlderRequest = false);
+      _chatCubit.loadOlder().whenComplete(() {
+        _loadingOlderRequest = false;
+        if (!mounted || !_scrollController.hasClients) return;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || !_scrollController.hasClients) return;
+          final addedExtent =
+              _scrollController.position.maxScrollExtent -
+              previousMaxScrollExtent;
+          if (addedExtent <= 0) return;
+          final targetOffset = (previousOffset + addedExtent).clamp(
+            0.0,
+            _scrollController.position.maxScrollExtent,
+          );
+          _scrollController.jumpTo(targetOffset);
+        });
+      });
     }
   }
 
@@ -176,10 +197,9 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
       actions: [
         if (!widget.isDirect)
           _ChatSettingsButton(
-            onPressed: () => Navigator.pushNamed(
-              context,
-              AppRoutes.chatSettings,
-              arguments: ChatSettingsArgs.team(widget.teamId),
+            onPressed: () => ChatSettingsSheetWidget.show(
+              context: context,
+              args: ChatSettingsArgs.team(widget.teamId),
             ),
           ),
       ],

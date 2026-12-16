@@ -6,12 +6,14 @@ import '../../../matches/data/models/team_challenge_model.dart';
 class HomeTeamActivityModel {
   const HomeTeamActivityModel({
     required this.hasTeams,
+    this.firstTeamId,
     this.challengeAwaitingReply,
     this.matchAwaitingResult,
     this.nextMatch,
   });
 
   final bool hasTeams;
+  final String? firstTeamId;
   final TeamChallengeModel? challengeAwaitingReply;
   final MatchDetailsModel? matchAwaitingResult;
   final MatchModel? nextMatch;

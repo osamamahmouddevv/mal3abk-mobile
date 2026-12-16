@@ -199,6 +199,14 @@ void main() {
       expect(activity.hasTeams, isFalse);
       expect(activity.isQuiet, isTrue);
     });
+
+    test('12. firstTeamId keeps the team chat destination available', () {
+      const activity = HomeTeamActivityModel(
+        hasTeams: true,
+        firstTeamId: 'team-1',
+      );
+      expect(activity.firstTeamId, 'team-1');
+    });
   });
 
   group('PlayTimeModel Comprehensive Tests', () {

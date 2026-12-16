@@ -2540,6 +2540,17 @@
   "chat": {
     "composer_placeholder": "اكتب رسالة ...",
     "team_tab": "فريقي",
-    "global_tab": "المحادثة العامة"
+    "global_tab": "المحادثة العامة",
+    "settings_title": "إعدادات الشات",
+    "settings_notifications_title": "الإشعارات",
+    "settings_mute_global": "كتم إشعارات الشات العام",
+    "settings_mute_team": "كتم إشعارات الفريق",
+    "settings_policies_title": "سياسات الجروب",
+    "settings_policy_respect": "احترم كل أفراد الجروب وتكلم بأسلوب لائق.",
+    "settings_policy_abuse": "ممنوع الشتائم أو المحتوى المخِل أو أي إساءة.",
+    "settings_policy_spam": "ممنوع السبام والإعلانات غير المصرّح بها.",
+    "settings_policy_private_data": "لا تشارك أرقام الهاتف أو أي بيانات شخصية.",
+    "settings_policy_report": "استخدم الإبلاغ عند وجود رسالة مخالفة.",
+    "settings_done": "تمام"
   }
 }
