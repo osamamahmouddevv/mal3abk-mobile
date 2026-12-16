@@ -1,10 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/routes/routes.dart';
 import '../../../../core/widgets/fade_slide_in_widget.dart';
+import '../cubit/my_teams_cubit.dart';
+import '../cubit/my_teams_state.dart';
 import 'teams_action_card_widget.dart';
 
 /// "New team" and "join by code" as two cards under the teams title.
@@ -57,8 +60,17 @@ class TeamsQuickActionsWidget extends StatelessWidget {
               icon: Icons.forum_outlined,
               title: 'teams.list.global_chat'.tr(context: context),
               hint: 'teams.list.global_chat_hint'.tr(context: context),
-              onTap: () =>
-                  Navigator.of(context).pushNamed(AppRoutes.globalChat),
+              onTap: () {
+                final state = context.read<MyTeamsCubit>().state;
+                final teamId = switch (state) {
+                  MyTeamsSuccess(:final teams) when teams.isNotEmpty =>
+                    teams.first.id,
+                  _ => null,
+                };
+                Navigator.of(
+                  context,
+                ).pushNamed(AppRoutes.globalChat, arguments: teamId);
+              },
             ),
           ),
         ],

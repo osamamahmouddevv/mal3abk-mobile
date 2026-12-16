@@ -49,10 +49,14 @@ class Mal3abkApp extends StatelessWidget {
           create: (_) => sl<GovernoratesCubit>()..load(),
           child: AnnotatedRegion<SystemUiOverlayStyle>(
             value: AppSystemUi.onLight,
-            child: MaintenanceGate(
-              child: OfflineBannerWidget(
-                status: sl<NetworkStatus>().state,
-                child: child!,
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+              child: MaintenanceGate(
+                child: OfflineBannerWidget(
+                  status: sl<NetworkStatus>().state,
+                  child: child!,
+                ),
               ),
             ),
           ),

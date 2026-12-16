@@ -117,6 +117,7 @@ class CustomTextFormField extends StatelessWidget {
             obscureText: obscureText,
             minLines: minLines,
             maxLines: maxLines,
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             onChanged: onChanged,
             onTap: onTap,
             onFieldSubmitted: onFieldSubmitted,

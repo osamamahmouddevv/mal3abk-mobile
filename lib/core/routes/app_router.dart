@@ -618,13 +618,17 @@ class AppRouter {
         );
 
       case AppRoutes.invitePlayers:
-        final teamId = settings.arguments;
+        final args = settings.arguments;
+        final teamId = args is InvitePlayersArgs ? args.teamId : args;
         if (teamId is! String) return _errorRoute('Missing team id');
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => BlocProvider<TeamInviteCubit>(
             create: (_) => sl<TeamInviteCubit>()..load(teamId),
-            child: InvitePlayersScreen(teamId: teamId),
+            child: InvitePlayersScreen(
+              teamId: teamId,
+              teamName: args is InvitePlayersArgs ? args.teamName : null,
+            ),
           ),
         );
 

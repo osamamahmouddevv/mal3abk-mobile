@@ -13,6 +13,7 @@ import '../../../../core/widgets/bottom_action_bar_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../data/models/team_profile_model.dart';
 import '../cubit/team_action_cubit.dart';
+import '../screens/invite_players_screen.dart';
 
 class TeamProfileFooterWidget extends StatelessWidget {
   const TeamProfileFooterWidget({required this.profile, super.key});
@@ -108,7 +109,10 @@ class TeamProfileFooterWidget extends StatelessWidget {
                     textStyle: primaryStyle,
                     onTap: () => navigator.pushNamed(
                       AppRoutes.invitePlayers,
-                      arguments: profile.id,
+                      arguments: InvitePlayersArgs(
+                        teamId: profile.id,
+                        teamName: profile.name,
+                      ),
                     ),
                   )
                 : CustomButton(
