@@ -7,6 +7,7 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/media_url.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 
 class ProfileAvatarPickerWidget extends StatelessWidget {
   const ProfileAvatarPickerWidget({
@@ -61,11 +62,7 @@ class ProfileAvatarPickerWidget extends StatelessWidget {
                   if (isUploading)
                     const ColoredBox(
                       color: AppColors.navyShadow30,
-                      child: Center(
-                        child: CircularProgressIndicator.adaptive(
-                          valueColor: AlwaysStoppedAnimation(AppColors.white),
-                        ),
-                      ),
+                      child: Center(child: Mal3abakLoadingWidget()),
                     ),
                 ],
               ),

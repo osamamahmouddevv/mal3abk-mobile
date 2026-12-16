@@ -63,6 +63,20 @@ class DiscoverTeamCardWidget extends StatelessWidget {
                       ),
                       style: AppTextStyles.font12Regular,
                     ),
+                    if (team.minPreferredAge != null &&
+                        team.maxPreferredAge != null) ...[
+                      hSpace(4),
+                      Text(
+                        'teams.list.age_range_value'.tr(
+                          context: context,
+                          args: [
+                            team.minPreferredAge.toString(),
+                            team.maxPreferredAge.toString(),
+                          ],
+                        ),
+                        style: AppTextStyles.font11Regular,
+                      ),
+                    ],
                     hSpace(8),
                     Wrap(
                       spacing: 6.w,

@@ -8,6 +8,7 @@ import '../styles/app_text_styles.dart';
 import 'custom_button.dart';
 import 'fade_slide_in_widget.dart';
 import 'state_illustration_widget.dart';
+import 'mal3abak_loading_widget.dart';
 
 /// Full-area empty, error or loading state: an illustrated icon, a short
 /// title, one line of guidance and an optional next step.
@@ -45,62 +46,71 @@ class CustomStateWidget extends StatelessWidget {
         ? 'maintenance.description'.tr(context: context)
         : description;
 
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 40.h),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 300.w),
-          child: FadeSlideInWidget(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (isLoading) ...[
-                  RSizedBox(
-                    width: 48.w,
-                    height: 48.h,
-                    child: const CircularProgressIndicator(
-                      strokeWidth: 3,
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        AppColors.brandNavy,
-                      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final content = Padding(
+          padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 40.h),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 300.w),
+            child: FadeSlideInWidget(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (isLoading) ...[
+                    RSizedBox(
+                      width: 48.w,
+                      height: 48.h,
+                      child: const Mal3abakLoadingWidget(),
                     ),
+                    hSpace(24),
+                  ] else if (stateIcon != null) ...[
+                    StateIllustrationWidget(icon: stateIcon),
+                    hSpace(24),
+                  ],
+                  Text(
+                    title,
+                    style: AppTextStyles.font18Bold.copyWith(
+                      color: AppColors.textPrimary,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                  hSpace(24),
-                ] else if (stateIcon != null) ...[
-                  StateIllustrationWidget(icon: stateIcon),
-                  hSpace(24),
+                  hSpace(8),
+                  Text(
+                    stateDescription,
+                    style: AppTextStyles.font14Regular.copyWith(
+                      color: AppColors.textSecondary,
+                      height: 1.6,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  if (actionText != null && onActionTap != null) ...[
+                    hSpace(28),
+                    CustomButton(
+                      text: actionText!,
+                      onTap: onActionTap!,
+                      width: 200.w,
+                      height: 48.h,
+                    ),
+                  ],
+                  if (footer != null) ...[hSpace(20), footer!],
                 ],
-                Text(
-                  title,
-                  style: AppTextStyles.font18Bold.copyWith(
-                    color: AppColors.textPrimary,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                hSpace(8),
-                Text(
-                  stateDescription,
-                  style: AppTextStyles.font14Regular.copyWith(
-                    color: AppColors.textSecondary,
-                    height: 1.6,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                if (actionText != null && onActionTap != null) ...[
-                  hSpace(28),
-                  CustomButton(
-                    text: actionText!,
-                    onTap: onActionTap!,
-                    width: 200.w,
-                    height: 48.h,
-                  ),
-                ],
-                if (footer != null) ...[hSpace(20), footer!],
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+
+        return SingleChildScrollView(
+          physics: const ClampingScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: constraints.hasBoundedHeight
+                  ? constraints.maxHeight
+                  : 0,
+            ),
+            child: Center(child: content),
+          ),
+        );
+      },
     );
   }
 }

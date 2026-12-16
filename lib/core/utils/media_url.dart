@@ -9,7 +9,8 @@ class MediaUrl {
   static String? resolve(String? path, {String? baseUrl}) {
     if (path == null || path.isEmpty) return null;
     if (path.startsWith('http://') || path.startsWith('https://')) return path;
-    final effectiveBase = baseUrl ??
+    final effectiveBase =
+        baseUrl ??
         (sl.isRegistered<EnvConfig>() ? sl<EnvConfig>().baseUrl : '');
     if (effectiveBase.isEmpty) return path;
     final base = effectiveBase.endsWith('/')

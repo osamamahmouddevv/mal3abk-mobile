@@ -25,10 +25,7 @@ class AuthenticateWithFirebaseUseCase {
           access.isNotEmpty &&
           refresh != null &&
           refresh.isNotEmpty) {
-        await authRepo.saveSession(
-          accessToken: access,
-          refreshToken: refresh,
-        );
+        await authRepo.saveSession(accessToken: access, refreshToken: refresh);
       }
     }
 

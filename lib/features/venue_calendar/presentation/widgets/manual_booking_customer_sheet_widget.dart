@@ -9,6 +9,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_search_field_widget.dart';
 import '../../../../core/widgets/sheet_drag_handle_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../venue_shell/presentation/venue_format.dart';
 import '../../data/models/venue_customer_model.dart';
 import '../cubit/manual_booking_cubit.dart';
@@ -77,7 +78,7 @@ class ManualBookingCustomerSheetWidget extends HookWidget {
                     a.customersLoading != b.customersLoading,
                 builder: (context, state) {
                   if (state.customersLoading && state.customers.isEmpty) {
-                    return const Center(child: CircularProgressIndicator());
+                    return const Center(child: Mal3abakLoadingWidget());
                   }
                   if (state.customers.isEmpty) {
                     return Center(

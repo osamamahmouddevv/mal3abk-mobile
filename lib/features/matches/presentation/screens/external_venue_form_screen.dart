@@ -16,6 +16,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/egyptian_phone_input_formatter.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../../core/widgets/bottom_action_bar_widget.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
@@ -233,7 +234,7 @@ class ExternalVenueFormScreen extends HookWidget {
                       padding: EdgeInsets.all(14.r),
                       child: SizedBox.square(
                         dimension: 18.r,
-                        child: const CircularProgressIndicator(strokeWidth: 2),
+                        child: const Mal3abakLoadingWidget(),
                       ),
                     )
                   : IconButton(
@@ -306,9 +307,7 @@ class ExternalVenueFormScreen extends HookWidget {
                         child: locating.value
                             ? SizedBox.square(
                                 dimension: 18.r,
-                                child: const CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
+                                child: const Mal3abakLoadingWidget(),
                               )
                             : const Icon(Icons.my_location_rounded),
                       ),

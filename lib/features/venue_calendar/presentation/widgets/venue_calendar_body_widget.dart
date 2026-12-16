@@ -1,3 +1,4 @@
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -96,7 +97,7 @@ class VenueCalendarBodyWidget extends StatelessWidget {
                   onActionTap: cubit.load,
                 ),
               ),
-            if (state.isLoading) const LinearProgressIndicator(minHeight: 2),
+            if (state.isLoading) const Mal3abakLoadingWidget(),
             Expanded(
               child: state.view == VenueCalendarView.month
                   ? CalendarMonthGridWidget(

@@ -5,6 +5,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../data/models/chat_message_model.dart';
 import 'chat_loading_skeleton_widget.dart';
 import 'chat_message_actions_sheet.dart';
@@ -150,7 +151,7 @@ class _OlderMessagesLoading extends StatelessWidget {
       child: SizedBox(
         width: 22.r,
         height: 22.r,
-        child: const CircularProgressIndicator(strokeWidth: 2),
+        child: const Mal3abakLoadingWidget(),
       ),
     ),
   );

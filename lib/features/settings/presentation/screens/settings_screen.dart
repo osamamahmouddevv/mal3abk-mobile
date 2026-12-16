@@ -27,11 +27,11 @@ class SettingsScreen extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             children: [
+              const SettingsLanguageSectionWidget(),
+              hSpace(20),
               const NotificationPreferencesBlocBuilder(),
               hSpace(20),
               const ConsentsBlocBuilder(),
-              hSpace(20),
-              const SettingsLanguageSectionWidget(),
               hSpace(20),
               const SettingsAccountSectionWidget(),
             ],

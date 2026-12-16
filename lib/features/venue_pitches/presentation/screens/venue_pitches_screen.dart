@@ -1,3 +1,4 @@
+import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -108,7 +109,7 @@ class _PitchesTab extends StatelessWidget {
         if (state.loading) {
           return const ShimmerListSkeletonWidget(itemHeight: 90);
         }
-        return RefreshIndicator(
+        return BallRefreshIndicator(
           onRefresh: cubit.load,
           child: ListView(
             padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 32.h),

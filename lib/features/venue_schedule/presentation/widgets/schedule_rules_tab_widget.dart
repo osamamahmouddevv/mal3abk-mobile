@@ -53,26 +53,35 @@ class ScheduleRulesTabWidget extends HookWidget {
       builder: (context, state) => ListView(
         padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 32.h),
         children: [
-          option(t('min_duration'), r.minDurationMinutes, const [
-            (60, 'hour'),
-            (90, 'hour_half'),
-            (120, 'two_hours'),
-          ], (v) => r.copyWith(minDurationMinutes: v)),
-          option(t('max_duration'), r.maxDurationMinutes, const [
-            (60, 'hour'),
-            (120, 'two_hours'),
-            (180, 'three_hours'),
-          ], (v) => r.copyWith(maxDurationMinutes: v)),
-          option(t('increment'), r.incrementMinutes, const [
-            (30, 'half_hour'),
-            (60, 'hour'),
-          ], (v) => r.copyWith(incrementMinutes: v)),
-          option(t('min_notice'), r.minNoticeMinutes, const [
-            (0, 'now'),
-            (60, 'hour'),
-            (180, 'three_hours'),
-            (1440, 'day'),
-          ], (v) => r.copyWith(minNoticeMinutes: v)),
+          option(
+            t('min_duration'),
+            r.minDurationMinutes,
+            const [(60, 'hour'), (90, 'hour_half'), (120, 'two_hours')],
+            (v) => r.copyWith(minDurationMinutes: v),
+          ),
+          option(
+            t('max_duration'),
+            r.maxDurationMinutes,
+            const [(60, 'hour'), (120, 'two_hours'), (180, 'three_hours')],
+            (v) => r.copyWith(maxDurationMinutes: v),
+          ),
+          option(
+            t('increment'),
+            r.incrementMinutes,
+            const [(30, 'half_hour'), (60, 'hour')],
+            (v) => r.copyWith(incrementMinutes: v),
+          ),
+          option(
+            t('min_notice'),
+            r.minNoticeMinutes,
+            const [
+              (0, 'now'),
+              (60, 'hour'),
+              (180, 'three_hours'),
+              (1440, 'day'),
+            ],
+            (v) => r.copyWith(minNoticeMinutes: v),
+          ),
           option(t('max_advance'), r.maxAdvanceDays, const [
             (7, 'week'),
             (14, 'two_weeks'),

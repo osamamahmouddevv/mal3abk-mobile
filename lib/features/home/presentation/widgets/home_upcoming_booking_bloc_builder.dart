@@ -25,36 +25,35 @@ class HomeUpcomingBookingBlocBuilder extends StatelessWidget {
       builder: (context, state) => StateSwitcherWidget(
         stateKey: state.runtimeType,
         child: switch (state) {
-          MyBookingsSuccess(:final items) when items.isNotEmpty =>
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SectionHeaderWidget(
-                  title: 'home.upcoming_booking'.tr(context: context),
-                  actionText: 'home.bookings'.tr(context: context),
-                  onAction: () => MainShellScopeWidget.switchTab(
-                    context,
-                    MainShellScopeWidget.bookingsTab,
-                  ),
+          MyBookingsSuccess(:final items) when items.isNotEmpty => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SectionHeaderWidget(
+                title: 'home.upcoming_booking'.tr(context: context),
+                actionText: 'home.bookings'.tr(context: context),
+                onAction: () => MainShellScopeWidget.switchTab(
+                  context,
+                  MainShellScopeWidget.bookingsTab,
                 ),
-                hSpace(12),
-                HomeUpcomingBookingCardWidget(
-                  booking: items.reduce(
+              ),
+              hSpace(12),
+              HomeUpcomingBookingCardWidget(
+                booking: items.reduce(
+                  (a, b) => a.startAt.isBefore(b.startAt) ? a : b,
+                ),
+                onTap: () async {
+                  final cubit = context.read<MyBookingsCubit>();
+                  final next = items.reduce(
                     (a, b) => a.startAt.isBefore(b.startAt) ? a : b,
-                  ),
-                  onTap: () async {
-                    final cubit = context.read<MyBookingsCubit>();
-                    final next = items.reduce(
-                      (a, b) => a.startAt.isBefore(b.startAt) ? a : b,
-                    );
-                    await Navigator.of(
-                      context,
-                    ).pushNamed(AppRoutes.bookingDetails, arguments: next.id);
-                    await cubit.load(MyBookingsTab.upcoming);
-                  },
-                ),
-              ],
-            ),
+                  );
+                  await Navigator.of(
+                    context,
+                  ).pushNamed(AppRoutes.bookingDetails, arguments: next.id);
+                  await cubit.load(MyBookingsTab.upcoming);
+                },
+              ),
+            ],
+          ),
           MyBookingsSuccess() || MyBookingsError() => const SizedBox.shrink(),
           _ => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

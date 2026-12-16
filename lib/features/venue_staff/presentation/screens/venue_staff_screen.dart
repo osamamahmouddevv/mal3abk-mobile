@@ -1,3 +1,4 @@
+import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -86,7 +87,7 @@ class _Body extends HookWidget {
         if (state.loading) {
           return const ShimmerListSkeletonWidget(itemHeight: 80);
         }
-        return RefreshIndicator(
+        return BallRefreshIndicator(
           onRefresh: cubit.load,
           child: ListView(
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),

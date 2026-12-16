@@ -1,3 +1,4 @@
+import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,6 +12,7 @@ import '../../../../core/widgets/alert_banner_widget.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/shimmer_list_skeleton_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../notifications/data/apis/notifications_api_service.dart';
 import '../../../settings/presentation/cubit/notification_preferences_cubit.dart';
 import '../../../settings/presentation/widgets/notification_preferences_bloc_builder.dart';
@@ -66,7 +68,7 @@ class VenueNotificationsScreen extends StatelessWidget {
                     if (n.metrics.extentAfter < 300) cubit.loadMore();
                     return false;
                   },
-                  child: RefreshIndicator(
+                  child: BallRefreshIndicator(
                     onRefresh: cubit.load,
                     child: ListView(
                       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
@@ -151,7 +153,7 @@ class VenueNotificationsScreen extends StatelessWidget {
                           hSpace(8),
                         ],
                         if (state.loadingMore)
-                          const Center(child: CircularProgressIndicator()),
+                          const Center(child: Mal3abakLoadingWidget()),
                         hSpace(16),
                         Text(t('preferences'), style: AppTextStyles.font15Bold),
                         hSpace(8),

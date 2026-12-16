@@ -35,8 +35,7 @@ class SettingsSectionSkeletonWidget extends StatelessWidget {
             child: Column(
               children: [
                 for (var i = 0; i < rowCount; i++) ...[
-                  if (i > 0)
-                    const Divider(height: 1, color: AppColors.border),
+                  if (i > 0) const Divider(height: 1, color: AppColors.border),
                   Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: 16.w,

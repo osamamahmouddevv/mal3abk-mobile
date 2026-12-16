@@ -20,6 +20,7 @@ import '../../data/models/create_team_request_body.dart';
 import '../cubit/create_team_cubit.dart';
 import '../cubit/team_name_availability_cubit.dart';
 import 'create_team_submit_bloc_builder.dart';
+import 'team_age_range_picker_widget.dart';
 
 class CreateTeamFormWidget extends HookWidget {
   const CreateTeamFormWidget({super.key});
@@ -33,12 +34,16 @@ class CreateTeamFormWidget extends HookWidget {
       () => ValueNotifier<GovernorateModel?>(null),
     );
     final area = useMemoized(() => ValueNotifier<String?>(null));
+    final minAge = useMemoized(() => ValueNotifier<int?>(null));
+    final maxAge = useMemoized(() => ValueNotifier<int?>(null));
     final selectedGovernorate = useValueListenable(governorate);
     final isPublic = useState(true);
     useEffect(
       () => () {
         governorate.dispose();
         area.dispose();
+        minAge.dispose();
+        maxAge.dispose();
       },
       const [],
     );
@@ -114,6 +119,8 @@ class CreateTeamFormWidget extends HookWidget {
                 area: area,
               ),
               hSpace(14),
+              TeamAgeRangePickerWidget(minAge: minAge, maxAge: maxAge),
+              hSpace(14),
               Text(t('visibility'), style: AppTextStyles.font14SemiBold),
               hSpace(10),
               RadioOptionCardWidget(
@@ -143,6 +150,8 @@ class CreateTeamFormWidget extends HookWidget {
                 governorate: governorate.value?.nameAr ?? '',
                 city: governorate.value?.nameAr ?? '',
                 district: area.value,
+                minPreferredAge: minAge.value,
+                maxPreferredAge: maxAge.value,
               ),
               isPublic: isPublic.value,
             ),

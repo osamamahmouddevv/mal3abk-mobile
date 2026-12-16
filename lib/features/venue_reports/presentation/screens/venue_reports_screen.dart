@@ -1,3 +1,4 @@
+import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -17,6 +18,7 @@ import '../../../../core/widgets/alert_banner_widget.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/shimmer_list_skeleton_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../venue_shell/data/models/venue_model.dart';
 import '../../../venue_shell/presentation/cubit/venue_session_cubit.dart';
 import '../../../venue_shell/presentation/cubit/venue_session_state.dart';
@@ -83,7 +85,7 @@ class VenueReportsScreen extends StatelessWidget {
                     icon: state.exporting
                         ? const SizedBox.square(
                             dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: Mal3abakLoadingWidget(),
                           )
                         : const Icon(Icons.ios_share_rounded),
                   ),
@@ -139,7 +141,7 @@ class _Body extends StatelessWidget {
     return BlocBuilder<VenueReportsCubit, VenueReportsState>(
       builder: (context, state) {
         final r = state.report;
-        return RefreshIndicator(
+        return BallRefreshIndicator(
           onRefresh: cubit.load,
           child: ListView(
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
@@ -211,7 +213,7 @@ class _Body extends StatelessWidget {
                   padding: EdgeInsets.zero,
                 ),
               if (r != null) ...[
-                if (state.loading) const LinearProgressIndicator(minHeight: 2),
+                if (state.loading) const Mal3abakLoadingWidget(),
                 VenueSectionCardWidget(
                   title: t('money_title'),
                   child: Column(

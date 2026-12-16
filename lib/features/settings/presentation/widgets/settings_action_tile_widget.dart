@@ -3,6 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 
 class SettingsActionTileWidget extends StatelessWidget {
   const SettingsActionTileWidget({
@@ -31,11 +32,7 @@ class SettingsActionTileWidget extends StatelessWidget {
         style: AppTextStyles.font14SemiBold.copyWith(color: color),
       ),
       trailing: isLoading
-          ? CircularProgressIndicator(
-              strokeWidth: 2,
-              color: AppColors.brandNavy,
-              constraints: BoxConstraints.tightFor(width: 18.w, height: 18.w),
-            )
+          ? const Mal3abakLoadingWidget()
           : Icon(
               Directionality.of(context) == TextDirection.rtl
                   ? Icons.arrow_back_ios_new_rounded

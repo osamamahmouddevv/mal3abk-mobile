@@ -6,7 +6,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_text_styles.dart';
-import '../../../../core/widgets/custom_chip_widget.dart';
+import '../../../../core/styles/app_colors.dart';
 import '../cubit/account_action_cubit.dart';
 
 class SettingsLanguageSectionWidget extends StatelessWidget {
@@ -29,22 +29,45 @@ class SettingsLanguageSectionWidget extends StatelessWidget {
       children: [
         Text(
           'settings.language_section'.tr(context: context),
-          style: AppTextStyles.font15Bold,
+          style: AppTextStyles.font12SemiBold.copyWith(
+            color: AppColors.textSecondary,
+          ),
         ),
         hSpace(8),
-        Wrap(
+        Row(
           spacing: 8.w,
           children: [
-            CustomChipWidget(
-              label: 'common.arabic'.tr(context: context),
-              isSelected: current == 'ar',
-              onTap: () => select('ar'),
-            ),
-            CustomChipWidget(
-              label: 'common.english'.tr(context: context),
-              isSelected: current == 'en',
-              onTap: () => select('en'),
-            ),
+            for (final code in ['ar', 'en'])
+              Expanded(
+                child: SizedBox(
+                  height: 48.h,
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: current == code
+                          ? AppColors.brandNavy
+                          : AppColors.white,
+                      foregroundColor: current == code
+                          ? AppColors.white
+                          : AppColors.brandNavy,
+                      side: BorderSide(
+                        color: current == code
+                            ? AppColors.brandNavy
+                            : AppColors.border,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      textStyle: AppTextStyles.font14SemiBold,
+                    ),
+                    onPressed: () => select(code),
+                    child: Text(
+                      (code == 'ar' ? 'common.arabic' : 'common.english').tr(
+                        context: context,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ],

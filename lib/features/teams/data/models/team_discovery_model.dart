@@ -12,6 +12,8 @@ class TeamDiscoveryModel {
     required this.city,
     required this.governorate,
     this.district,
+    this.minPreferredAge,
+    this.maxPreferredAge,
     required this.rating,
     required this.memberCount,
     required this.matchesPlayed,
@@ -27,6 +29,8 @@ class TeamDiscoveryModel {
   final String city;
   final String governorate;
   final String? district;
+  final int? minPreferredAge;
+  final int? maxPreferredAge;
   final double rating;
   final int memberCount;
   final int matchesPlayed;

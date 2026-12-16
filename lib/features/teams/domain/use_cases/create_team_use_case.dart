@@ -46,6 +46,8 @@ class CreateTeamUseCase {
         governorate: body.governorate,
         district: body.district,
         logoUrl: body.logoUrl,
+        minPreferredAge: body.minPreferredAge,
+        maxPreferredAge: body.maxPreferredAge,
         isPublic: settings.isPublic,
         isRecruiting: settings.isRecruiting,
         isOpenForChallenges: settings.isOpenForChallenges,

@@ -186,8 +186,10 @@ class ApiConstants {
   static const String teamInvitationPreview =
       '/api/v1/teams/invitations/{code}';
   static const String teamInvitations = '/api/v1/teams/{id}/invitations';
-  static const String pendingTeamInvitations = '/api/v1/teams/{id}/invitations/pending';
-  static const String cancelTeamInvitation = '/api/v1/teams/{id}/invitations/{invitationId}';
+  static const String pendingTeamInvitations =
+      '/api/v1/teams/{id}/invitations/pending';
+  static const String cancelTeamInvitation =
+      '/api/v1/teams/{id}/invitations/{invitationId}';
   static const String teamJoinRequests = '/api/v1/teams/{id}/join-requests';
   static const String approveJoinRequest =
       '/api/v1/teams/{id}/join-requests/{requestId}/approve';

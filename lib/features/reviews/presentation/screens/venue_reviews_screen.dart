@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../data/models/review_models.dart';
 import '../cubit/reviews_cubit.dart';
 
@@ -30,7 +31,7 @@ class VenueReviewsScreen extends StatelessWidget {
           ),
           _ => Padding(
             padding: EdgeInsets.symmetric(vertical: 40.h),
-            child: const Center(child: CircularProgressIndicator()),
+            child: const Center(child: Mal3abakLoadingWidget()),
           ),
         },
       );

@@ -36,8 +36,15 @@ abstract class TeamsApiService {
   Future<TeamDiscoveryPageModel> discoverTeams({
     @Query('search') String? search,
     @Query('governorate') String? governorate,
+    @Query('city') String? city,
+    @Query('district') String? district,
+    @Query('minRating') double? minRating,
+    @Query('maxRating') double? maxRating,
+    @Query('minAge') int? minAge,
+    @Query('maxAge') int? maxAge,
     @Query('isRecruiting') bool? isRecruiting,
     @Query('isOpenForChallenges') bool? isOpenForChallenges,
+    @Query('sortBy') String? sortBy,
     @Query('page') int page = 1,
     @Query('pageSize') int pageSize = 10,
   });

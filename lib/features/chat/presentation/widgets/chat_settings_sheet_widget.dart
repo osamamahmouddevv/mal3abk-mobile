@@ -1,11 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_button.dart';
+import '../cubit/global_chat_cubit.dart';
+import '../cubit/team_chat_cubit.dart';
 import '../screens/chat_settings_args.dart';
 import 'chat_settings_notifications_widget.dart';
 import 'chat_settings_policy_card_widget.dart';
@@ -23,7 +26,15 @@ class ChatSettingsSheetWidget extends StatelessWidget {
     isScrollControlled: true,
     backgroundColor: AppColors.transparent,
     barrierColor: AppColors.brandNavy.withValues(alpha: 0.48),
-    builder: (_) => ChatSettingsSheetWidget(args: args),
+    builder: (_) => args.isGlobal
+        ? BlocProvider.value(
+            value: context.read<GlobalChatCubit>(),
+            child: ChatSettingsSheetWidget(args: args),
+          )
+        : BlocProvider.value(
+            value: context.read<TeamChatCubit>(),
+            child: ChatSettingsSheetWidget(args: args),
+          ),
   );
 
   @override

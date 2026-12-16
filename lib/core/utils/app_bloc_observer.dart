@@ -10,7 +10,9 @@ class AppBlocObserver extends BlocObserver {
   @override
   void onChange(BlocBase<dynamic> bloc, Change<dynamic> change) {
     super.onChange(bloc, change);
-    AppLogger.d('${bloc.runtimeType} state change: ${change.currentState.runtimeType} -> ${change.nextState.runtimeType}');
+    AppLogger.d(
+      '${bloc.runtimeType} state change: ${change.currentState.runtimeType} -> ${change.nextState.runtimeType}',
+    );
   }
 
   @override

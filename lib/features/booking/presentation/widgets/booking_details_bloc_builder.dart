@@ -37,7 +37,8 @@ class BookingDetailsBlocBuilder extends StatelessWidget {
             padding: EdgeInsets.all(16.r),
             children: [
               BookingPassHeroWidget(booking: booking),
-              if (booking.status.hasPass && booking.endAt.isBefore(DateTime.now().toUtc())) ...[
+              if (booking.status.hasPass &&
+                  booking.endAt.isBefore(DateTime.now().toUtc())) ...[
                 hSpace(12),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(context).pushNamed(

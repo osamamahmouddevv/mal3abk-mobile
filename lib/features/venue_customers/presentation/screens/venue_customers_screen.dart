@@ -1,3 +1,4 @@
+import '../../../../core/animations/ball_refresh_indicator.dart';
 import '../../../../core/widgets/load_more_footer_widget.dart';
 import 'dart:convert';
 
@@ -94,7 +95,7 @@ class VenueCustomersScreen extends StatelessWidget {
                   Expanded(
                     child: state.loading && state.items.isEmpty
                         ? const ShimmerListSkeletonWidget(itemHeight: 76)
-                        : RefreshIndicator(
+                        : BallRefreshIndicator(
                             onRefresh: cubit.load,
                             // Near the end of the list, the next 10 load.
                             child: NotificationListener<ScrollNotification>(

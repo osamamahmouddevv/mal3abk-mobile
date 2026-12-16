@@ -13,6 +13,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../chat/presentation/screens/team_chat_screen.dart';
 import '../../../teams/data/models/team_profile_model.dart';
 import '../../data/models/send_challenge_request_body.dart';
@@ -124,19 +125,26 @@ class ChallengeTeamScreen extends HookWidget {
                 onSelected: (id) => myTeamId.value = id,
               ),
               if (myTeamId.value != null) ...[
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: OutlinedButton.icon(
-                    onPressed: () => Navigator.pushNamed(
-                      context,
-                      AppRoutes.teamDirectChat,
-                      arguments: TeamDirectChatArgs(
-                        teamId: myTeamId.value!,
-                        otherTeamId: opponent.id,
-                      ),
+                FilledButton.tonalIcon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.lightSurface,
+                    foregroundColor: AppColors.brandNavy,
+                    minimumSize: Size.fromHeight(46.h),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14.r),
                     ),
-                    icon: const Icon(Icons.forum_outlined),
-                    label: const Text('تواصل مع الفريق قبل التحدي'),
+                  ),
+                  onPressed: () => Navigator.pushNamed(
+                    context,
+                    AppRoutes.teamDirectChat,
+                    arguments: TeamDirectChatArgs(
+                      teamId: myTeamId.value!,
+                      otherTeamId: opponent.id,
+                    ),
+                  ),
+                  icon: const Icon(Icons.forum_outlined),
+                  label: Text(
+                    'matches.challenge.contact_team'.tr(context: context),
                   ),
                 ),
                 hSpace(10),
@@ -193,61 +201,81 @@ class _TeamAvailabilityCard extends StatelessWidget {
   const _TeamAvailabilityCard();
 
   @override
-  Widget build(BuildContext context) =>
-      BlocBuilder<TeamAvailabilityCubit, TeamAvailabilityState>(
-        builder: (context, state) {
-          final child = switch (state) {
-            TeamAvailabilityLoading() => const SizedBox(
-              height: 42,
-              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+  Widget build(
+    BuildContext context,
+  ) => BlocBuilder<TeamAvailabilityCubit, TeamAvailabilityState>(
+    builder: (context, state) {
+      final child = switch (state) {
+        TeamAvailabilityLoading() => const SizedBox(
+          height: 42,
+          child: Center(child: Mal3abakLoadingWidget()),
+        ),
+        TeamAvailabilitySuccess(:final value) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'matches.challenge.available_times'.tr(context: context),
+              style: AppTextStyles.font14SemiBold,
             ),
-            TeamAvailabilitySuccess(:final value) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'المواعيد المتاحة لفريقك',
-                  style: AppTextStyles.font14SemiBold,
-                ),
-                const SizedBox(height: 8),
-                if (value.availableStartsUtc.isEmpty)
-                  Text(
-                    'الفريق مشغول في اليوم ده. اختار يومًا آخر.',
-                    style: AppTextStyles.font13Regular,
-                  )
-                else
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
+            const SizedBox(height: 8),
+            if (value.availableStartsUtc.isEmpty)
+              Text(
+                'matches.challenge.no_available_times'.tr(context: context),
+                style: AppTextStyles.font13Regular,
+              )
+            else
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final gap = 8.w;
+                  final columns =
+                      (constraints.maxWidth /
+                              (MediaQuery.textScalerOf(context).scale(76.sp) +
+                                  gap))
+                          .floor()
+                          .clamp(1, 3);
+                  final width =
+                      (constraints.maxWidth - gap * (columns - 1)) / columns;
+                  return Wrap(
+                    spacing: gap,
+                    runSpacing: gap,
                     children: [
                       for (final start in value.availableStartsUtc.take(12))
-                        Chip(
-                          label: Text(
-                            CairoTime.time(start, context.locale.languageCode),
+                        Container(
+                          width: width,
+                          alignment: Alignment.center,
+                          padding: EdgeInsets.symmetric(vertical: 8.h),
+                          decoration: BoxDecoration(
+                            color: AppColors.lightSurface,
+                            borderRadius: BorderRadius.circular(9.r),
                           ),
-                          visualDensity: VisualDensity.compact,
+                          child: Text(
+                            CairoTime.time(start, context.locale.languageCode),
+                            style: AppTextStyles.font13SemiBold,
+                            textAlign: TextAlign.center,
+                          ),
                         ),
                     ],
-                  ),
-              ],
-            ),
-            TeamAvailabilityError(:final message) => Text(
-              message,
-              style: AppTextStyles.font13Regular.copyWith(
-                color: AppColors.redText,
+                  );
+                },
               ),
-            ),
-            _ => const SizedBox.shrink(),
-          };
+          ],
+        ),
+        TeamAvailabilityError(:final message) => Text(
+          message,
+          style: AppTextStyles.font13Regular.copyWith(color: AppColors.redText),
+        ),
+        _ => const SizedBox.shrink(),
+      };
 
-          return Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.borderInput),
-            ),
-            child: child,
-          );
-        },
+      return Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.borderInput),
+        ),
+        child: child,
       );
+    },
+  );
 }

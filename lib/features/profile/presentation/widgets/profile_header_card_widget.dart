@@ -62,12 +62,12 @@ class ProfileHeaderCardWidget extends StatelessWidget {
                             backgroundColor: AppColors.brandRed,
                             foregroundImage:
                                 MediaUrl.resolve(overview.avatarUrl) == null
-                                    ? null
-                                    : CachedNetworkImageProvider(
-                                        MediaUrl.resolve(overview.avatarUrl)!,
-                                        maxWidth: 250,
-                                        maxHeight: 250,
-                                      ),
+                                ? null
+                                : CachedNetworkImageProvider(
+                                    MediaUrl.resolve(overview.avatarUrl)!,
+                                    maxWidth: 250,
+                                    maxHeight: 250,
+                                  ),
                             child: Text(
                               profile.fullName.initials,
                               style: AppTextStyles.font24Bold.copyWith(

@@ -12,11 +12,13 @@ import '../../data/models/team_summary_model.dart';
 import '../../data/models/team_name_availability_model.dart';
 import '../../data/models/captaincy_offer_model.dart';
 import '../../data/models/update_team_settings_request_body.dart';
+import '../../data/models/team_discovery_filters.dart';
 
 abstract class TeamsRepo {
   Future<ApiResult<List<TeamSummaryModel>>> getMyTeams();
   Future<ApiResult<TeamDiscoveryPageModel>> discoverTeams({
     String? search,
+    TeamDiscoveryFilters filters = const TeamDiscoveryFilters(),
     String? governorate,
     bool? isRecruiting,
     bool? isOpenForChallenges,

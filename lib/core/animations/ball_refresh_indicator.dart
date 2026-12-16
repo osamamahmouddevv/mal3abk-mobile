@@ -2,8 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../styles/app_colors.dart';
 import 'app_animations.dart';
+import '../styles/app_colors.dart';
+import '../widgets/spinning_ball_widget.dart';
 
 /// Pull to refresh with a football instead of a spinner: the ball rolls
 /// down with the finger, turning as it comes, and while the screen reloads
@@ -29,7 +30,7 @@ class BallRefreshIndicator extends StatefulWidget {
   /// Where the ball rests while the screen reloads.
   static const double restTop = 18;
 
-  static const double ballSize = 26;
+  static const double ballSize = 16;
 
   @override
   State<BallRefreshIndicator> createState() => _BallRefreshIndicatorState();
@@ -147,9 +148,7 @@ class _BallRefreshIndicatorState extends State<BallRefreshIndicator>
 
     // Rolling in: down from above the list, one and a half turns.
     var top = -size + (BallRefreshIndicator.restTop + size) * shown;
-    var turn = pull * math.pi * 3;
     var squash = 1.0;
-    var shadow = shown;
 
     if (_bounce.isAnimating) {
       // Keepy-up: a hop, a quick squash on touch, the shadow tightening as
@@ -157,9 +156,7 @@ class _BallRefreshIndicatorState extends State<BallRefreshIndicator>
       final t = _bounce.value;
       final height = math.sin(math.pi * t);
       top -= 14 * height;
-      turn += t * math.pi * 2;
       squash = 1 - 0.12 * math.pow(1 - height, 6);
-      shadow = 1 - 0.45 * height;
     }
 
     return SizedBox(
@@ -169,101 +166,25 @@ class _BallRefreshIndicatorState extends State<BallRefreshIndicator>
         child: Transform.scale(
           scale: 0.6 + 0.4 * fade,
           alignment: Alignment.topCenter,
-          child: CustomPaint(
-            painter: _BallPainter(
-              top: top,
-              size: size,
-              turn: turn,
-              squash: squash,
-              shadow: shadow,
-              armed: pull >= 1 && !_bounce.isAnimating,
+          child: Transform.translate(
+            offset: Offset(0, top),
+            child: Transform.scale(
+              scale: squash,
+              alignment: Alignment.center,
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: TickerMode(
+                  enabled: !AppAnimations.isReduced(context),
+                  child: const SpinningBallWidget(
+                    size: size,
+                    patternColor: AppColors.brandNavy,
+                  ),
+                ),
+              ),
             ),
           ),
         ),
       ),
     );
   }
-}
-
-/// A small classic football (white with navy patches) and its shadow.
-class _BallPainter extends CustomPainter {
-  const _BallPainter({
-    required this.top,
-    required this.size,
-    required this.turn,
-    required this.squash,
-    required this.shadow,
-    required this.armed,
-  });
-
-  final double top;
-  final double size;
-  final double turn;
-  final double squash;
-  final double shadow;
-  final bool armed;
-
-  @override
-  void paint(Canvas canvas, Size area) {
-    final r = size / 2;
-    final cx = area.width / 2;
-    final ground = BallRefreshIndicator.restTop + size + 4;
-
-    // Shadow on the "grass" under the resting point.
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(cx, ground),
-        width: size * 0.9 * shadow,
-        height: 4 * shadow,
-      ),
-      Paint()..color = AppColors.brandNavy.withValues(alpha: 0.12 * shadow),
-    );
-
-    canvas
-      ..save()
-      ..translate(cx, top + r)
-      ..scale(1 + (1 - squash) * 0.6, squash)
-      ..rotate(turn);
-
-    final outline = Paint()
-      ..color = AppColors.brandNavy
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4;
-    canvas.drawCircle(
-      Offset.zero,
-      r,
-      Paint()..color = armed ? AppColors.successLight : AppColors.white,
-    );
-
-    // Centre pentagon and the seams leaving its corners.
-    final patch = Path();
-    final seams = Path();
-    for (var i = 0; i < 5; i++) {
-      final a = -math.pi / 2 + i * 2 * math.pi / 5;
-      final corner = Offset(math.cos(a), math.sin(a)) * (r * 0.38);
-      if (i == 0) {
-        patch.moveTo(corner.dx, corner.dy);
-      } else {
-        patch.lineTo(corner.dx, corner.dy);
-      }
-      final edge = Offset(math.cos(a), math.sin(a)) * (r * 0.92);
-      seams
-        ..moveTo(corner.dx, corner.dy)
-        ..lineTo(edge.dx, edge.dy);
-    }
-    patch.close();
-    canvas
-      ..drawPath(patch, Paint()..color = AppColors.brandNavy)
-      ..drawPath(seams, outline..strokeWidth = 1)
-      ..drawCircle(Offset.zero, r, outline..strokeWidth = 1.4)
-      ..restore();
-  }
-
-  @override
-  bool shouldRepaint(_BallPainter old) =>
-      old.top != top ||
-      old.turn != turn ||
-      old.squash != squash ||
-      old.shadow != shadow ||
-      old.armed != armed;
 }

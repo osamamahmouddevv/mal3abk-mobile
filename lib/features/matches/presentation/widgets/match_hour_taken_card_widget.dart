@@ -12,6 +12,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_button.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../explore/data/models/venue_availability_model.dart';
 import '../../../explore/domain/use_cases/get_venue_availability_use_case.dart';
 import '../../data/models/match_details_model.dart';
@@ -214,7 +215,7 @@ class _FreeHoursSheet extends HookWidget {
               ),
               hSpace(12),
               if (hours == null || sending.value)
-                const Center(child: CircularProgressIndicator())
+                const Center(child: Mal3abakLoadingWidget())
               else if (hours.isEmpty)
                 Text(t('no_free_hours'), style: AppTextStyles.font13Regular)
               else

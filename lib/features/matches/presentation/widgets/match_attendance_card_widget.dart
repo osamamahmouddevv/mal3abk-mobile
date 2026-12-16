@@ -9,6 +9,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/initials_avatar_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../cubit/match_attendance_cubit.dart';
 import '../../data/models/match_attendance_model.dart';
 
@@ -99,7 +100,7 @@ class _SuccessCard extends StatelessWidget {
                 SizedBox(
                   width: 18.r,
                   height: 18.r,
-                  child: const CircularProgressIndicator(strokeWidth: 2),
+                  child: const Mal3abakLoadingWidget(),
                 ),
             ],
           ),

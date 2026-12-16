@@ -7,7 +7,7 @@ import '../styles/app_colors.dart';
 import '../styles/app_motion.dart';
 import '../styles/app_text_styles.dart';
 import 'press_scale_widget.dart';
-import 'spinning_ball_widget.dart';
+import 'mal3abak_loading_widget.dart';
 
 enum CustomButtonType { primary, secondary, outline, ghost }
 
@@ -114,14 +114,7 @@ class CustomButton extends StatelessWidget {
                       key: const ValueKey('loading'),
                       width: 24.w,
                       height: 24.h,
-                      child: SpinningBallWidget(
-                        size: 24.r,
-                        ballColor:
-                            loadingBallColor ?? _resolveBallColor(type, bg),
-                        patternColor:
-                            loadingPatternColor ??
-                            _resolvePatternColor(type, bg),
-                      ),
+                      child: const Mal3abakLoadingWidget(),
                     )
                   : Row(
                       key: const ValueKey('content'),
@@ -153,25 +146,5 @@ class CustomButton extends StatelessWidget {
     );
 
     return animateIn ? FadeSlideInWidget(child: button) : button;
-  }
-
-  static Color _resolveBallColor(CustomButtonType type, Color bg) {
-    if (type == CustomButtonType.outline || type == CustomButtonType.ghost) {
-      return AppColors.brandRed;
-    }
-    if (bg.computeLuminance() > 0.6) {
-      return AppColors.brandRed;
-    }
-    return AppColors.white;
-  }
-
-  static Color _resolvePatternColor(CustomButtonType type, Color bg) {
-    if (type == CustomButtonType.outline || type == CustomButtonType.ghost) {
-      return AppColors.white;
-    }
-    if (bg.computeLuminance() > 0.6) {
-      return AppColors.white;
-    }
-    return AppColors.brandRed;
   }
 }

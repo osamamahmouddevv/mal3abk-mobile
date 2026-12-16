@@ -11,6 +11,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/initials_avatar_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../profile/data/models/player_search_result_model.dart';
 import '../../../profile/domain/repos/profile_repo.dart';
 import '../../domain/repos/teams_repo.dart';
@@ -130,170 +131,171 @@ class _PlayerInviteSearchWidgetState extends State<PlayerInviteSearchWidget> {
                     },
                     icon: const Icon(Icons.close_rounded),
                   ),
-            filled: false,
             isDense: true,
             contentPadding: EdgeInsets.symmetric(
-              horizontal: 4.w,
-              vertical: 10.h,
+              horizontal: 14.w,
+              vertical: 12.h,
             ),
-            border: const UnderlineInputBorder(
-              borderSide: BorderSide(color: AppColors.brandNavy, width: 1.4),
+            filled: true,
+            fillColor: AppColors.white,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12.r),
+              borderSide: const BorderSide(color: AppColors.borderInput),
             ),
-            enabledBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: AppColors.brandNavy, width: 1.4),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12.r),
+              borderSide: const BorderSide(color: AppColors.borderInput),
             ),
-            focusedBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: AppColors.brandNavy, width: 1.8),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12.r),
+              borderSide: const BorderSide(
+                color: AppColors.brandNavy,
+                width: 1.5,
+              ),
             ),
             hintStyle: AppTextStyles.font14Regular.copyWith(
               color: AppColors.textMuted,
             ),
           ),
         ),
-        AnimatedSize(
-          duration: const Duration(milliseconds: 260),
-          curve: Curves.easeOutCubic,
-          child: !hasQuery
-              ? const SizedBox.shrink()
-              : _loading
-              ? Padding(
-                  padding: EdgeInsets.only(top: 16.h),
-                  child: const Center(child: CircularProgressIndicator()),
-                )
-              : _players.isEmpty
-              ? Padding(
-                  padding: EdgeInsets.only(top: 16.h),
-                  child: Text(
-                    'teams.invite.search_empty'.tr(context: context),
-                    style: AppTextStyles.font12Regular,
-                    textAlign: TextAlign.center,
-                  ),
-                )
-              : CustomCardWidget(
-                  padding: EdgeInsets.zero,
-                  borderRadius: 18,
-                  child: Column(
+        Padding(
+          padding: EdgeInsets.only(top: 10.h),
+          child: AnimatedSize(
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeOutCubic,
+            child: !hasQuery
+                ? const SizedBox.shrink()
+                : _loading
+                ? Padding(
+                    padding: EdgeInsets.only(top: 16.h),
+                    child: const Center(child: Mal3abakLoadingWidget()),
+                  )
+                : _players.isEmpty
+                ? Padding(
+                    padding: EdgeInsets.only(top: 16.h),
+                    child: Text(
+                      'teams.invite.search_empty'.tr(context: context),
+                      style: AppTextStyles.font12Regular,
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                : Column(
                     children: [
-                      for (final (index, player) in _players.indexed)
-                        TweenAnimationBuilder<double>(
-                          key: ValueKey(player.id),
-                          tween: Tween(begin: 0, end: 1),
-                          duration: const Duration(milliseconds: 260),
-                          builder: (_, value, child) => Opacity(
-                            opacity: value,
-                            child: Transform.translate(
-                              offset: Offset(0, (1 - value) * 8.h),
-                              child: child,
+                      for (final player in _players)
+                        Padding(
+                          padding: EdgeInsets.only(bottom: 8.h),
+                          child: TweenAnimationBuilder<double>(
+                            key: ValueKey(player.id),
+                            tween: Tween(begin: 0, end: 1),
+                            duration: const Duration(milliseconds: 260),
+                            builder: (_, value, child) => Opacity(
+                              opacity: value,
+                              child: Transform.translate(
+                                offset: Offset(0, (1 - value) * 8.h),
+                                child: child,
+                              ),
                             ),
-                          ),
-                          child: Column(
-                            children: [
-                              Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 12.w,
-                                  vertical: 10.h,
-                                ),
-                                child: Row(
-                                  children: [
-                                    if (player.avatarUrl != null)
-                                      CircleAvatar(
-                                        radius: 20.r,
-                                        backgroundImage: NetworkImage(
-                                          player.avatarUrl!,
-                                        ),
-                                      )
-                                    else
-                                      InitialsAvatarWidget(
-                                        initials:
-                                            player.fullName.characters.first,
-                                        color: AppColors.lightSurfaceDeep,
-                                        size: 40,
-                                        textStyle: AppTextStyles.font13Bold
-                                            .copyWith(
-                                              color: AppColors.brandNavy,
-                                            ),
+                            child: CustomCardWidget(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 10.h,
+                              ),
+                              borderRadius: 16,
+                              child: Row(
+                                children: [
+                                  if (player.avatarUrl != null)
+                                    CircleAvatar(
+                                      radius: 20.r,
+                                      backgroundImage: NetworkImage(
+                                        player.avatarUrl!,
                                       ),
-                                    hSpace(10),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
+                                    )
+                                  else
+                                    InitialsAvatarWidget(
+                                      initials:
+                                          player.fullName.characters.first,
+                                      color: AppColors.lightSurfaceDeep,
+                                      size: 40,
+                                      textStyle: AppTextStyles.font13Bold
+                                          .copyWith(color: AppColors.brandNavy),
+                                    ),
+                                  hSpace(10),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          player.fullName,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: AppTextStyles.font14SemiBold,
+                                        ),
+                                        if (player.city != null) ...[
+                                          hSpace(2),
                                           Text(
-                                            player.fullName,
+                                            player.city!,
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
-                                            style: AppTextStyles.font14SemiBold,
+                                            style: AppTextStyles.font11Regular,
                                           ),
-                                          if (player.city != null) ...[
-                                            hSpace(2),
-                                            Text(
-                                              player.city!,
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                              style:
-                                                  AppTextStyles.font11Regular,
-                                            ),
-                                          ],
                                         ],
-                                      ),
+                                      ],
                                     ),
-                                    FilledButton.tonal(
-                                      onPressed:
-                                          _sendingPlayerId == null &&
-                                              !_invitedPlayerIds.contains(
+                                  ),
+                                  FilledButton.tonal(
+                                    onPressed:
+                                        _sendingPlayerId == null &&
+                                            !_invitedPlayerIds.contains(
+                                              player.id,
+                                            )
+                                        ? () => _invite(player)
+                                        : null,
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor:
+                                          _invitedPlayerIds.contains(
                                                 player.id,
-                                              )
-                                          ? () => _invite(player)
-                                          : null,
-                                      style: FilledButton.styleFrom(
-                                        backgroundColor:
-                                            _invitedPlayerIds.contains(
-                                                  player.id,
-                                                ) ||
-                                                _sendingPlayerId == player.id
-                                            ? AppColors.successLight
-                                            : AppColors.redLight,
-                                        foregroundColor:
-                                            _invitedPlayerIds.contains(
-                                                  player.id,
-                                                ) ||
-                                                _sendingPlayerId == player.id
-                                            ? AppColors.successText
-                                            : AppColors.brandRed,
-                                        minimumSize: Size(68.w, 38.h),
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 10.w,
-                                        ),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            10.r,
-                                          ),
-                                        ),
+                                              ) ||
+                                              _sendingPlayerId == player.id
+                                          ? AppColors.successLight
+                                          : AppColors.redLight,
+                                      foregroundColor:
+                                          _invitedPlayerIds.contains(
+                                                player.id,
+                                              ) ||
+                                              _sendingPlayerId == player.id
+                                          ? AppColors.successText
+                                          : AppColors.brandRed,
+                                      minimumSize: Size(68.w, 38.h),
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 10.w,
                                       ),
-                                      child: Text(
-                                        _invitedPlayerIds.contains(player.id) ||
-                                                _sendingPlayerId == player.id
-                                            ? 'teams.invite.sent'.tr(
-                                                context: context,
-                                              )
-                                            : 'teams.invite.send'.tr(
-                                                context: context,
-                                              ),
-                                        style: AppTextStyles.font12SemiBold,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
                                       ),
                                     ),
-                                  ],
-                                ),
+                                    child: Text(
+                                      _invitedPlayerIds.contains(player.id) ||
+                                              _sendingPlayerId == player.id
+                                          ? 'teams.invite.sent'.tr(
+                                              context: context,
+                                            )
+                                          : 'teams.invite.send'.tr(
+                                              context: context,
+                                            ),
+                                      style: AppTextStyles.font12SemiBold,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              if (index < _players.length - 1)
-                                const Divider(height: 1),
-                            ],
+                            ),
                           ),
                         ),
                     ],
                   ),
-                ),
+          ),
         ),
       ],
     );

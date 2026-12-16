@@ -7,6 +7,7 @@ import '../styles/app_colors.dart';
 import '../styles/app_shadows.dart';
 import '../styles/app_text_styles.dart';
 import 'custom_button.dart';
+import 'mal3abak_loading_widget.dart';
 
 enum AppStateScreenMode { splash, forceUpdate, maintenance }
 
@@ -140,8 +141,22 @@ class _SplashContent extends StatelessWidget {
       children: [
         Image.asset(AppAssets.wordmarkWhite, width: 190.w),
         hSpace(9),
-        Text(
-          'Mal3abak',
+        Text.rich(
+          TextSpan(
+            children: [
+              const TextSpan(text: 'MAL'),
+              TextSpan(
+                text: '3',
+                style: TextStyle(
+                  color: AppColors.brandRed,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const TextSpan(text: 'ABK'),
+            ],
+          ),
+          textDirection: TextDirection.ltr,
           style: AppTextStyles.font12Regular.copyWith(
             color: AppColors.onNavyMuted,
             letterSpacing: 0.3,
@@ -151,10 +166,7 @@ class _SplashContent extends StatelessWidget {
         SizedBox(
           width: 20.r,
           height: 20.r,
-          child: const CircularProgressIndicator(
-            strokeWidth: 2.4,
-            valueColor: AlwaysStoppedAnimation<Color>(AppColors.white),
-          ),
+          child: const Mal3abakLoadingWidget(),
         ),
       ],
     ),

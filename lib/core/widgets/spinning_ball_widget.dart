@@ -30,10 +30,8 @@ class _SpinningBallWidgetState extends State<SpinningBallWidget>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    )..repeat();
+    _controller = AnimationController(vsync: this, duration: widget.duration)
+      ..repeat();
   }
 
   @override
@@ -61,10 +59,7 @@ class _SpinningBallWidgetState extends State<SpinningBallWidget>
 }
 
 class _LogoBallPainter extends CustomPainter {
-  const _LogoBallPainter({
-    required this.ballColor,
-    required this.patternColor,
-  });
+  const _LogoBallPainter({required this.ballColor, required this.patternColor});
 
   final Color ballColor;
   final Color patternColor;

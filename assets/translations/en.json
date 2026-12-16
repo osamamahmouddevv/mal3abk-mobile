@@ -462,6 +462,9 @@
       "per_hour_short": "/hr"
     },
     "slots": {
+      "duration": "Duration",
+      "one_hour": "1 hour",
+      "two_hours": "2 hours",
       "title": "Choose pitch & time",
       "section": "Times — {}",
       "booked": "Booked",
@@ -805,6 +808,16 @@
       "open_challenges": "Open to challenges",
       "recruiting": "Recruiting",
       "search_hint": "Search by team name",
+    "filters": "Filters",
+    "filters_title": "Filter teams",
+    "location": "Location",
+    "age_filter": "Age range",
+    "rating_filter": "Minimum rating",
+    "any_rating": "Any rating",
+    "nearest": "Teams nearest to me",
+    "apply_filters": "Apply filters",
+    "clear_filters": "Clear filters",
+    "age_range_value": "Ages {} - {}",
       "new_team_hint": "Build your squad and invite friends",
       "join_code_hint": "Got a code from a captain? Use it here",
       "global_chat": "Global chat",
@@ -836,6 +849,7 @@
       "meta": "{} · Captain: {} · {} players",
       "rank_badge": "#{} in {}",
       "request_join": "Ask to join",
+      "team_chat": "Team chat",
       "tactics": "Line-up board",
       "unranked": "Not ranked yet — needs confirmed matches",
       "upcoming": "Upcoming matches",
@@ -859,6 +873,8 @@
       "bio": "Short bio",
       "bio_hint": "A match every Saturday night. We play for fun but love to win.",
       "area": "Team area",
+    "age_range": "Preferred player age",
+    "age_range_hint": "Choose the team's age range",
       "visibility": "Who can see the team?",
       "public": "Public",
       "public_sub": "Shows in search and any captain can challenge you",
@@ -1034,6 +1050,9 @@
       "today": "Today"
     },
     "challenge": {
+      "contact_team": "Message the team before challenging",
+      "available_times": "Available times for your team",
+      "no_available_times": "Your team is busy that day. Choose another day.",
       "my_team": "Your team",
       "your_team": "Your team",
       "pick_team": "Challenge with which team?",
@@ -1327,6 +1346,7 @@
     }
   },
   "settings": {
+    "more_options": "More account settings",
     "title": "Settings",
     "notifications_section": "Notifications",
     "privacy_section": "Privacy",

@@ -21,9 +21,18 @@ class SettingsSwitchTileWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SwitchListTile(
       title: Text(title, style: AppTextStyles.font14SemiBold),
-      subtitle: Text(subtitle, style: AppTextStyles.font11Regular),
+      subtitle: Text(
+        subtitle,
+        style: AppTextStyles.font11Regular.copyWith(
+          color: AppColors.textSecondary,
+        ),
+      ),
       value: value,
-      activeThumbColor: AppColors.brandNavy,
+      activeThumbColor: AppColors.white,
+      activeTrackColor: AppColors.brandNavy,
+      inactiveThumbColor: AppColors.white,
+      inactiveTrackColor: AppColors.borderInput,
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
       onChanged: onChanged,
     );
   }

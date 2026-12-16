@@ -8,6 +8,7 @@ import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_bottom_nav_bar_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../auth/presentation/cubit/logout_cubit.dart';
 import '../../../settings/presentation/widgets/logout_bloc_listener.dart';
 import '../../../venue_bookings/presentation/screens/venue_bookings_screen.dart';
@@ -47,7 +48,7 @@ class VenueShellScreen extends HookWidget {
         builder: (context, state) => switch (state) {
           VenueSessionLoading() => const Scaffold(
             backgroundColor: AppColors.pageBackground,
-            body: Center(child: CircularProgressIndicator()),
+            body: Center(child: Mal3abakLoadingWidget()),
           ),
           VenueSessionError(:final message) => Scaffold(
             backgroundColor: AppColors.pageBackground,

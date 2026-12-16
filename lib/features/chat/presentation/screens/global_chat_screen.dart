@@ -12,6 +12,7 @@ import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
+import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../data/models/chat_message_model.dart';
 import '../cubit/global_chat_cubit.dart';
 import '../widgets/chat_composer.dart';
@@ -87,13 +88,11 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
       case ChatMessageActionType.report:
         final sent = await _chatCubit.reportMessage(value.message);
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              sent ? 'تم إرسال البلاغ للمراجعة' : 'تعذر إرسال البلاغ',
-            ),
-          ),
-        );
+        if (sent) {
+          AppTopSnackBar.showSuccess(context, 'تم إرسال البلاغ للمراجعة');
+        } else {
+          AppTopSnackBar.showError(context, 'تعذر إرسال البلاغ');
+        }
     }
   }
 

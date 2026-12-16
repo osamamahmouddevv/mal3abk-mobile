@@ -53,7 +53,9 @@ class BookingReviewPitchCardWidget extends StatelessWidget {
               label: 'booking.review.duration'.tr(context: context),
               value: 'matches.minutes'.tr(
                 context: context,
-                args: [pitch!.slotMinutes.toLocalizedDigits(lang)],
+                args: [
+                  end!.difference(start!).inMinutes.toLocalizedDigits(lang),
+                ],
               ),
             ),
         ],

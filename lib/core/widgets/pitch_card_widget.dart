@@ -76,10 +76,7 @@ class PitchCardWidget extends StatelessWidget {
                   height: 88.r,
                   color: AppColors.pitchGreenLight,
                   foregroundDecoration: BoxDecoration(
-                    border: Border.all(
-                      color: AppColors.navyShadow4,
-                      width: 1,
-                    ),
+                    border: Border.all(color: AppColors.navyShadow4, width: 1),
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                   child: resolvedUrl != null && resolvedUrl.isNotEmpty

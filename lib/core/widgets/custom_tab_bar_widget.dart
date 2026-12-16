@@ -72,24 +72,29 @@ class CustomTabBarWidget extends StatelessWidget {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                AnimatedDefaultTextStyle(
-                                  duration: duration,
-                                  curve: AppAnimations.standard,
-                                  style:
-                                      (isSelected
-                                              ? AppTextStyles.font14Bold
-                                              : AppTextStyles.font14Medium)
-                                          .copyWith(
-                                            fontSize: (large ? 15 : 14).sp,
-                                            color: isSelected
-                                                ? AppColors.brandNavy
-                                                : AppColors.textSecondary,
-                                          ),
-                                  child: AnimatedScale(
+                                Flexible(
+                                  child: AnimatedDefaultTextStyle(
                                     duration: duration,
                                     curve: AppAnimations.standard,
-                                    scale: isSelected ? 1 : 0.96,
-                                    child: Text(tabs[index]),
+                                    style:
+                                        (isSelected
+                                                ? AppTextStyles.font14Bold
+                                                : AppTextStyles.font14Medium)
+                                            .copyWith(
+                                              fontSize: (large ? 15 : 14).sp,
+                                              color: isSelected
+                                                  ? AppColors.brandNavy
+                                                  : AppColors.textSecondary,
+                                            ),
+                                    child: AnimatedScale(
+                                      duration: duration,
+                                      curve: AppAnimations.standard,
+                                      scale: isSelected ? 1 : 0.96,
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(tabs[index], maxLines: 1),
+                                      ),
+                                    ),
                                   ),
                                 ),
                                 if (count != null && count > 0) ...[

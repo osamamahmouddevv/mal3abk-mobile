@@ -21,7 +21,12 @@ class SettingsSectionCardWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(title, style: AppTextStyles.font15Bold),
+        Text(
+          title,
+          style: AppTextStyles.font12SemiBold.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
         hSpace(8),
         CustomCardWidget(
           padding: EdgeInsets.zero,

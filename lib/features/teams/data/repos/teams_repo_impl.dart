@@ -21,6 +21,7 @@ import '../models/transfer_captaincy_request_body.dart';
 import '../models/respond_captaincy_offer_request_body.dart';
 import '../models/update_member_role_request_body.dart';
 import '../models/update_team_settings_request_body.dart';
+import '../models/team_discovery_filters.dart';
 
 class TeamsRepoImpl implements TeamsRepo {
   TeamsRepoImpl({required this.teamsApiService});
@@ -41,18 +42,38 @@ class TeamsRepoImpl implements TeamsRepo {
   @override
   Future<ApiResult<TeamDiscoveryPageModel>> discoverTeams({
     String? search,
+    TeamDiscoveryFilters filters = const TeamDiscoveryFilters(),
     String? governorate,
     bool? isRecruiting,
     bool? isOpenForChallenges,
     int page = 1,
   }) async {
     try {
+      final effectiveFilters = TeamDiscoveryFilters(
+        city: filters.city,
+        governorate: governorate ?? filters.governorate,
+        district: filters.district,
+        minRating: filters.minRating,
+        maxRating: filters.maxRating,
+        minAge: filters.minAge,
+        maxAge: filters.maxAge,
+        isRecruiting: isRecruiting ?? filters.isRecruiting,
+        isOpenForChallenges: isOpenForChallenges ?? filters.isOpenForChallenges,
+        sortBy: filters.sortBy,
+      );
       return ApiResult.success(
         await teamsApiService.discoverTeams(
           search: search,
-          governorate: governorate,
-          isRecruiting: isRecruiting,
-          isOpenForChallenges: isOpenForChallenges,
+          governorate: effectiveFilters.governorate,
+          city: effectiveFilters.city,
+          district: effectiveFilters.district,
+          minRating: effectiveFilters.minRating,
+          maxRating: effectiveFilters.maxRating,
+          minAge: effectiveFilters.minAge,
+          maxAge: effectiveFilters.maxAge,
+          isRecruiting: effectiveFilters.isRecruiting,
+          isOpenForChallenges: effectiveFilters.isOpenForChallenges,
+          sortBy: effectiveFilters.sortBy,
           page: page,
         ),
       );

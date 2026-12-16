@@ -13,6 +13,7 @@ import '../../../../core/widgets/app_badge_widget.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../data/models/team_challenge_model.dart';
 import '../cubit/team_challenges_cubit.dart';
 import '../cubit/team_challenges_state.dart';
@@ -49,7 +50,7 @@ class _TeamChallengesScreenState extends State<TeamChallengesScreen> {
               );
             }
             if (state is! TeamChallengesSuccess) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(child: Mal3abakLoadingWidget());
             }
 
             final items = _filter == null

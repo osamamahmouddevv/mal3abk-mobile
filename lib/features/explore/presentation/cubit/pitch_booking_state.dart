@@ -30,11 +30,13 @@ class PitchBookingLoaded extends PitchBookingState {
     this.isSlotsLoading = false,
     this.slotFilter = PitchSlotFilter.all,
     this.selectedSlotTaken = false,
+    this.selectedDurationMinutes = 60,
   });
 
   /// Someone else just held or booked [selectedSlot] (a live update): the
   /// player has to pick another time.
   final bool selectedSlotTaken;
+  final int selectedDurationMinutes;
 
   final VenueAvailabilityModel availability;
   final int selectedPitchIndex;
@@ -95,6 +97,7 @@ class PitchBookingLoaded extends PitchBookingState {
     bool? isSlotsLoading,
     PitchSlotFilter? slotFilter,
     bool? selectedSlotTaken,
+    int? selectedDurationMinutes,
   }) {
     return PitchBookingLoaded(
       availability: availability ?? this.availability,
@@ -113,6 +116,8 @@ class PitchBookingLoaded extends PitchBookingState {
           : (bookingError ?? this.bookingError),
       isSlotsLoading: isSlotsLoading ?? this.isSlotsLoading,
       slotFilter: slotFilter ?? this.slotFilter,
+      selectedDurationMinutes:
+          selectedDurationMinutes ?? this.selectedDurationMinutes,
       // A different slot starts with no warning.
       selectedSlotTaken:
           selectedSlotTaken ??

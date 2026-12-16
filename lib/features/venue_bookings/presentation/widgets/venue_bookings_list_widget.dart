@@ -1,3 +1,4 @@
+import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,6 +14,7 @@ import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_search_field_widget.dart';
 import '../../../../core/widgets/custom_tab_bar_widget.dart';
 import '../../../../core/widgets/shimmer_list_skeleton_widget.dart';
+import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../venue_shell/data/models/my_permissions_model.dart';
 import '../../../venue_shell/presentation/cubit/venue_session_cubit.dart';
 import '../../../venue_shell/presentation/cubit/venue_session_state.dart';
@@ -67,7 +69,7 @@ class VenueBookingsListWidget extends StatelessWidget {
             VenueBookingsFiltersWidget(venue: session.venue, query: query),
             hSpace(8),
             Expanded(
-              child: RefreshIndicator(
+              child: BallRefreshIndicator(
                 onRefresh: cubit.refresh,
                 child: switch (state) {
                   VenueBookingsLoading() => const ShimmerListSkeletonWidget(
@@ -128,7 +130,7 @@ class VenueBookingsListWidget extends StatelessWidget {
                               child: Column(
                                 children: [
                                   if (state.isLoadingMore)
-                                    const CircularProgressIndicator(),
+                                    const Mal3abakLoadingWidget(),
                                   Text(
                                     'venue.bookings.showing'.tr(
                                       context: context,

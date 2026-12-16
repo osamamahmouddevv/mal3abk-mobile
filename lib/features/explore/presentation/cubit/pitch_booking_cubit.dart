@@ -131,13 +131,15 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
           availability: availability,
           selectedPitchIndex: validPitchIndex,
           selectedDayIndex: dayIndex,
-          selectedSlot: initialSlot,
+          selectedSlot: initialSlot == null
+              ? null
+              : _withDuration(initialSlot, 60),
         );
         emitIfOpen(loadedState);
         _watch(venueId, dateStr);
 
         if (initialSlot != null) {
-          await fetchQuoteForSlot(initialSlot);
+          await fetchQuoteForSlot(_withDuration(initialSlot, 60));
         }
       },
       failure: (failure) {
@@ -194,7 +196,9 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
             availability: availability,
             selectedPitchIndex: validPitchIndex,
             selectedDayIndex: dayIndex,
-            selectedSlot: initialSlot,
+            selectedSlot: initialSlot == null
+                ? null
+                : _withDuration(initialSlot, current.selectedDurationMinutes),
             // A day with nothing free must not keep the previous day's slot.
             clearSelectedSlot: initialSlot == null,
             clearQuote: true,
@@ -204,7 +208,9 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
         _watch(_currentVenueId!, dateStr);
 
         if (initialSlot != null) {
-          await fetchQuoteForSlot(initialSlot);
+          await fetchQuoteForSlot(
+            _withDuration(initialSlot, current.selectedDurationMinutes),
+          );
         }
       },
       failure: (failure) {
@@ -235,14 +241,18 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     emitIfOpen(
       current.copyWith(
         selectedPitchIndex: pitchIndex,
-        selectedSlot: nextSlot,
+        selectedSlot: nextSlot == null
+            ? null
+            : _withDuration(nextSlot, current.selectedDurationMinutes),
         clearQuote: true,
         clearQuoteError: true,
       ),
     );
 
     if (nextSlot != null) {
-      await fetchQuoteForSlot(nextSlot);
+      await fetchQuoteForSlot(
+        _withDuration(nextSlot, current.selectedDurationMinutes),
+      );
     }
   }
 
@@ -250,15 +260,47 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
     final current = state;
     if (current is! PitchBookingLoaded) return;
 
+    final adjusted = _withDuration(slot, current.selectedDurationMinutes);
     emitIfOpen(
       current.copyWith(
-        selectedSlot: slot,
+        selectedSlot: adjusted,
         clearQuote: true,
         clearQuoteError: true,
       ),
     );
 
-    await fetchQuoteForSlot(slot);
+    await fetchQuoteForSlot(adjusted);
+  }
+
+  Future<void> selectDuration(int minutes) async {
+    final current = state;
+    if (current is! PitchBookingLoaded || (minutes != 60 && minutes != 120)) {
+      return;
+    }
+    final slot = current.selectedSlot;
+    final adjusted = slot == null ? null : _withDuration(slot, minutes);
+    emitIfOpen(
+      current.copyWith(
+        selectedDurationMinutes: minutes,
+        selectedSlot: adjusted,
+        clearQuote: true,
+        clearQuoteError: true,
+        isQuoting: adjusted != null,
+      ),
+    );
+    if (adjusted != null) await fetchQuoteForSlot(adjusted);
+  }
+
+  SlotModel _withDuration(SlotModel slot, int minutes) {
+    final end = DateTime.parse(slot.startUtc).add(Duration(minutes: minutes));
+    return SlotModel(
+      startUtc: slot.startUtc,
+      endUtc: end.toUtc().toIso8601String(),
+      startLocal: slot.startLocal,
+      endLocal: slot.endLocal,
+      state: slot.state,
+      price: minutes == 60 ? slot.price : null,
+    );
   }
 
   /// Shows only the slots of [filter]; tapping the active filter again shows
@@ -307,7 +349,10 @@ class PitchBookingCubit extends Cubit<PitchBookingState>
 
     final updated = state;
     if (updated is! PitchBookingLoaded || request != _quoteRequest) return;
-    if (updated.selectedSlot?.startUtc != slot.startUtc) return;
+    if (updated.selectedSlot?.startUtc != slot.startUtc ||
+        updated.selectedSlot?.endUtc != slot.endUtc) {
+      return;
+    }
 
     result.when(
       success: (quote) {

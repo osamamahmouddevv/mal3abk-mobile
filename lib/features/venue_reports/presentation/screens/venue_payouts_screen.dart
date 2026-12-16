@@ -1,3 +1,4 @@
+import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -58,7 +59,7 @@ class VenuePayoutsScreen extends StatelessWidget {
             final s = (result as Success<VenuePayoutStatementModel>).data;
             final b = s.balance;
             String m(num v) => VenueFormat.money(context, v, b.currency);
-            return RefreshIndicator(
+            return BallRefreshIndicator(
               onRefresh: cubit.load,
               child: ListView(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),

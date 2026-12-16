@@ -11,6 +11,8 @@ class CreateTeamRequestBody {
     required this.governorate,
     this.district,
     this.logoUrl,
+    this.minPreferredAge,
+    this.maxPreferredAge,
     this.isPublic,
     this.isRecruiting,
     this.isOpenForChallenges,
@@ -22,6 +24,8 @@ class CreateTeamRequestBody {
   final String governorate;
   final String? district;
   final String? logoUrl;
+  final int? minPreferredAge;
+  final int? maxPreferredAge;
 
   /// Applied by the server at creation; null keeps its default (true).
   final bool? isPublic;

@@ -36,8 +36,9 @@ class ProfileRepoImpl implements ProfileRepo {
       _guard(() => profileApiService.getPlayerProfile(userId));
 
   @override
-  Future<ApiResult<List<PlayerSearchResultModel>>> searchPlayers(String query) =>
-      _guard(() => profileApiService.searchPlayers(query, 20));
+  Future<ApiResult<List<PlayerSearchResultModel>>> searchPlayers(
+    String query,
+  ) => _guard(() => profileApiService.searchPlayers(query, 20));
 
   @override
   Future<ApiResult<MyProfileModel>> completeProfile(

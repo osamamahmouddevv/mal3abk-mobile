@@ -52,19 +52,11 @@ class HomeNearbyPitchesSkeletonWidget extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        width: 120.w,
-                        height: 14.h,
-                        decoration: block,
-                      ),
+                      Container(width: 120.w, height: 14.h, decoration: block),
                       hSpace(8),
                       Container(width: 90.w, height: 11.h, decoration: block),
                       hSpace(8),
-                      Container(
-                        width: 100.w,
-                        height: 11.h,
-                        decoration: block,
-                      ),
+                      Container(width: 100.w, height: 11.h, decoration: block),
                     ],
                   ),
                 ),

@@ -55,8 +55,15 @@ class _TeamsApiService implements TeamsApiService {
   Future<TeamDiscoveryPageModel> discoverTeams({
     String? search,
     String? governorate,
+    String? city,
+    String? district,
+    double? minRating,
+    double? maxRating,
+    int? minAge,
+    int? maxAge,
     bool? isRecruiting,
     bool? isOpenForChallenges,
+    String? sortBy,
     int page = 1,
     int pageSize = 10,
   }) async {
@@ -64,8 +71,15 @@ class _TeamsApiService implements TeamsApiService {
     final queryParameters = <String, dynamic>{
       r'search': search,
       r'governorate': governorate,
+      r'city': city,
+      r'district': district,
+      r'minRating': minRating,
+      r'maxRating': maxRating,
+      r'minAge': minAge,
+      r'maxAge': maxAge,
       r'isRecruiting': isRecruiting,
       r'isOpenForChallenges': isOpenForChallenges,
+      r'sortBy': sortBy,
       r'page': page,
       r'pageSize': pageSize,
     };

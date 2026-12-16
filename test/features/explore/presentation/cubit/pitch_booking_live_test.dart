@@ -193,6 +193,31 @@ void main() {
   Future<void> settle() => Future<void>.delayed(Duration.zero);
 
   group('PitchBookingCubit quotes', () {
+    test(
+      'changing to two hours quotes the full interval and clears the old price',
+      () async {
+        when(
+          () => quote(any()),
+        ).thenAnswer((_) async => const ApiResult.success(_quote));
+        await cubit.loadAvailability(_venue);
+        final pending = Completer<ApiResult<BookingQuoteResponseModel>>();
+        when(() => quote(any())).thenAnswer((_) => pending.future);
+
+        final change = cubit.selectDuration(120);
+        expect(loaded().selectedDurationMinutes, 120);
+        expect(loaded().selectedSlot!.endUtc, '2026-11-20T09:00:00.000Z');
+        expect(loaded().quote, isNull);
+        final request =
+            verify(() => quote(captureAny())).captured.last
+                as BookingQuoteRequestBody;
+        expect(request.endUtc, loaded().selectedSlot!.endUtc);
+
+        pending.complete(const ApiResult.success(_quote));
+        await change;
+        expect(loaded().quote, _quote);
+      },
+    );
+
     test('a slow price for a slot the player left never lands on the new '
         'one', () async {
       final slow = Completer<ApiResult<BookingQuoteResponseModel>>();

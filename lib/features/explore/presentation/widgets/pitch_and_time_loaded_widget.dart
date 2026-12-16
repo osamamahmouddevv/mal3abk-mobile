@@ -62,7 +62,7 @@ class PitchAndTimeLoadedWidget extends StatelessWidget {
       return prices.isEmpty ? null : prices.reduce((a, b) => a < b ? a : b);
     }
 
-    final price = quote?.total ?? selected?.price;
+    final price = quote?.total;
 
     return Scaffold(
       backgroundColor: AppColors.pageBackground,
@@ -75,23 +75,19 @@ class PitchAndTimeLoadedWidget extends StatelessWidget {
                 CairoTime.time(CairoTime.parseUtc(selected.startUtc), lang),
                 'matches.minutes'.tr(
                   context: context,
-                  args: [pitch.slotMinutes.toLocalizedDigits(lang)],
+                  args: [state.selectedDurationMinutes.toLocalizedDigits(lang)],
                 ),
               ].join(' · '),
         price: price == null ? '—' : egp(price),
         ctaText: t('continue'),
         onTap: () {
-          if (selected == null || state.selectedSlotTaken) {
+          if (selected == null || state.selectedSlotTaken || quote == null) {
             AppTopSnackBar.showError(
               context,
-              state.selectedSlotTaken ? t('taken_live') : t('pick_slot'),
+              state.selectedSlotTaken
+                  ? t('taken_live')
+                  : (state.quoteError?.tr(context: context) ?? t('pick_slot')),
             );
-            return;
-          }
-          // No base price for this pitch: the server cannot quote it, so
-          // say so here instead of on a review screen that can't load.
-          if (selected.price == null && quote == null) {
-            AppTopSnackBar.showError(context, t('no_price'));
             return;
           }
           HapticFeedback.lightImpact();
@@ -246,6 +242,34 @@ class PitchAndTimeLoadedWidget extends StatelessWidget {
             activeFilter: state.slotFilter,
             onSelect: cubit.toggleSlotFilter,
           ),
+          hSpace(18),
+          Text(t('duration'), style: AppTextStyles.font15Bold),
+          hSpace(10),
+          Row(
+            children: [
+              for (final minutes in [60, 120]) ...[
+                if (minutes == 120) vSpace(8),
+                Expanded(
+                  child: SelectableTileWidget(
+                    title: t(minutes == 60 ? 'one_hour' : 'two_hours'),
+                    isSelected: state.selectedDurationMinutes == minutes,
+                    onTap: () => cubit.selectDuration(minutes),
+                    height: 48,
+                    borderRadius: 12,
+                  ),
+                ),
+              ],
+            ],
+          ),
+          if (state.quoteError != null) ...[
+            hSpace(8),
+            Text(
+              state.quoteError!.tr(context: context),
+              style: AppTextStyles.font12Regular.copyWith(
+                color: AppColors.redText,
+              ),
+            ),
+          ],
         ],
       ),
     );
