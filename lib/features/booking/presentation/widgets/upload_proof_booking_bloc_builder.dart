@@ -5,8 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../cubit/booking_details_cubit.dart';
 import '../cubit/booking_details_state.dart';
+import '../cubit/proof_upload_cubit.dart';
+import '../cubit/proof_upload_state.dart';
 import 'upload_proof_bloc_builder.dart';
 import 'upload_proof_skeleton_widget.dart';
+import 'upload_proof_submitted_widget.dart';
 
 class UploadProofBookingBlocBuilder extends StatelessWidget {
   const UploadProofBookingBlocBuilder({required this.bookingId, super.key});
@@ -15,6 +18,11 @@ class UploadProofBookingBlocBuilder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final uploadState = context.watch<ProofUploadCubit>().state;
+    if (uploadState is ProofUploadSuccess) {
+      return const UploadProofSubmittedWidget();
+    }
+
     return BlocBuilder<BookingDetailsCubit, BookingDetailsState>(
       builder: (context, state) => switch (state) {
         BookingDetailsSuccess(:final booking)
