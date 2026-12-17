@@ -9,6 +9,7 @@ import '../../../../core/di/service_locator.dart';
 import '../../../../core/network/api_result.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/utils/media_url.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/initials_avatar_widget.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
@@ -203,12 +204,11 @@ class _PlayerInviteSearchWidgetState extends State<PlayerInviteSearchWidget> {
                               borderRadius: 16,
                               child: Row(
                                 children: [
-                                  if (player.avatarUrl != null)
+                                  if (MediaUrl.resolve(player.avatarUrl)
+                                      case final avatarUrl?)
                                     CircleAvatar(
                                       radius: 20.r,
-                                      backgroundImage: NetworkImage(
-                                        player.avatarUrl!,
-                                      ),
+                                      backgroundImage: NetworkImage(avatarUrl),
                                     )
                                   else
                                     InitialsAvatarWidget(

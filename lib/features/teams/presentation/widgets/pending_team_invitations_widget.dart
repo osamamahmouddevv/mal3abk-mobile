@@ -7,6 +7,7 @@ import '../../../../core/di/service_locator.dart';
 import '../../../../core/network/api_result.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/utils/media_url.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/custom_skeleton_widget.dart';
 import '../../data/models/pending_team_invitation_model.dart';
@@ -172,6 +173,7 @@ class _InvitationRow extends StatelessWidget {
     final name =
         invitation.invitedPlayerName ??
         'teams.invite.pending_player'.tr(context: context);
+    final avatarUrl = MediaUrl.resolve(invitation.invitedPlayerAvatarUrl);
     return Padding(
       padding: EdgeInsets.only(top: 10.h),
       child: Row(
@@ -179,10 +181,8 @@ class _InvitationRow extends StatelessWidget {
           CircleAvatar(
             radius: 20.r,
             backgroundColor: AppColors.brandNavy,
-            backgroundImage: invitation.invitedPlayerAvatarUrl == null
-                ? null
-                : NetworkImage(invitation.invitedPlayerAvatarUrl!),
-            child: invitation.invitedPlayerAvatarUrl == null
+            backgroundImage: avatarUrl == null ? null : NetworkImage(avatarUrl),
+            child: avatarUrl == null
                 ? Text(
                     name.characters.first,
                     style: AppTextStyles.font13Bold.copyWith(

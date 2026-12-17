@@ -12,6 +12,7 @@ import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/fade_slide_in_widget.dart';
 import '../../../../core/widgets/plain_note_box_widget.dart';
+import '../widgets/pending_team_invitations_widget.dart';
 import '../widgets/team_invite_bloc_builder.dart';
 import '../widgets/player_invite_search_widget.dart';
 
@@ -69,6 +70,11 @@ class _InvitePlayersScreenState extends State<InvitePlayersScreen> {
               teamId: widget.teamId,
               onInvitationSent: () => setState(() => _sentInvitations++),
             ),
+          ),
+          hSpace(14),
+          PendingTeamInvitationsWidget(
+            key: ValueKey(_sentInvitations),
+            teamId: widget.teamId,
           ),
           if (_sentInvitations > 0) ...[
             hSpace(14),

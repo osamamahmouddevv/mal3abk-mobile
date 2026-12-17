@@ -31,10 +31,32 @@ class TeamProfileFooterWidget extends StatelessWidget {
     );
 
     if (!profile.isCallerMember) {
+      final hasInvite =
+          profile.pendingInviteCode != null &&
+          profile.pendingInviteCode!.isNotEmpty;
       return BottomActionBarWidget(
         child: Row(
           children: [
-            if (profile.isRecruiting)
+            if (hasInvite)
+              Expanded(
+                child: CustomButton(
+                  text: context.locale.languageCode == 'ar'
+                      ? 'قبول الدعوة'
+                      : 'Accept invitation',
+                  height: 54.h,
+                  borderRadius: 16,
+                  boxShadow: AppShadows.redGlow,
+                  textStyle: primaryStyle,
+                  onTap: () {
+                    HapticFeedback.lightImpact();
+                    navigator.pushNamed(
+                      AppRoutes.joinTeamByCode,
+                      arguments: profile.pendingInviteCode,
+                    );
+                  },
+                ),
+              )
+            else if (profile.isRecruiting)
               Expanded(
                 child: CustomButton(
                   text: 'teams.profile.request_join'.tr(context: context),
@@ -48,7 +70,8 @@ class TeamProfileFooterWidget extends StatelessWidget {
                   },
                 ),
               ),
-            if (profile.isRecruiting && profile.canBeChallenged) vSpace(8),
+            if ((hasInvite || profile.isRecruiting) && profile.canBeChallenged)
+              vSpace(8),
             if (profile.canBeChallenged)
               Expanded(
                 child: CustomButton(

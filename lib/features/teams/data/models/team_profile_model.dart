@@ -30,6 +30,7 @@ class TeamProfileModel {
     this.recentMatches = const [],
     this.upcomingMatches = const [],
     this.tactics,
+    this.pendingInviteCode,
   });
 
   final String id;
@@ -52,6 +53,7 @@ class TeamProfileModel {
   final List<MatchSummaryModel> recentMatches;
   final List<MatchSummaryModel> upcomingMatches;
   final TacticsBoardModel? tactics;
+  final String? pendingInviteCode;
 
   bool get isCaptain => callerRole == 1;
   bool get isLeader => callerRole == 1 || callerRole == 2;

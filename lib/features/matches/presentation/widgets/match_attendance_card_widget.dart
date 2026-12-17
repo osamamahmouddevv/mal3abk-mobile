@@ -7,6 +7,7 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/utils/media_url.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/initials_avatar_widget.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
@@ -275,7 +276,7 @@ class _PlayerRow extends StatelessWidget {
       padding: EdgeInsets.only(bottom: 7.h),
       child: Row(
         children: [
-          if (player.avatarUrl case final avatarUrl?)
+          if (MediaUrl.resolve(player.avatarUrl) case final avatarUrl?)
             CircleAvatar(
               radius: 14.r,
               backgroundColor: AppColors.lightSurface,

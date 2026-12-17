@@ -43,6 +43,7 @@ TeamProfileModel _$TeamProfileModelFromJson(
   tactics: json['tactics'] == null
       ? null
       : TacticsBoardModel.fromJson(json['tactics'] as Map<String, dynamic>),
+  pendingInviteCode: json['pendingInviteCode'] as String?,
 );
 
 Map<String, dynamic> _$TeamProfileModelToJson(TeamProfileModel instance) =>
