@@ -93,6 +93,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     _reactionSubscription = realtime.chatReactionUpdates.listen(_onReaction);
     _typingSubscription = realtime.chatTypingUpdates.listen(_onTyping);
     _presenceSubscription = realtime.chatPresenceUpdates.listen(_onPresence);
+    _readSubscription = realtime.chatRoomReadUpdates.listen(_onRoomRead);
   }
 
   final ChatApiService api;
@@ -104,6 +105,8 @@ class TeamChatCubit extends Cubit<TeamChatState> {
   late final StreamSubscription<ChatReactionUpdate> _reactionSubscription;
   late final StreamSubscription<ChatTypingUpdate> _typingSubscription;
   late final StreamSubscription<ChatPresenceUpdate> _presenceSubscription;
+  late final StreamSubscription<ChatRoomReadUpdate> _readSubscription;
+  final Map<String, DateTime> _liveReaders = {};
   String? _teamId;
   String? _otherTeamId;
   String? _roomId;
@@ -436,6 +439,47 @@ class TeamChatCubit extends Cubit<TeamChatState> {
           .toList(growable: false),
     );
     emit(state.copyWith(messages: [...state.messages, message]));
+    if (!update.isMine) {
+      if (_isDirect && _otherTeamId != null) {
+        unawaited(
+          api.markTeamDirectRead(_teamId!, _otherTeamId!).catchError((_) {}),
+        );
+      } else {
+        unawaited(api.markTeamRead(_teamId!).catchError((_) {}));
+      }
+    }
+  }
+
+  void _onRoomRead(ChatRoomReadUpdate update) {
+    if (update.isGlobal) return;
+    final matchesRoom = _isDirect
+        ? update.roomId == _roomId
+        : update.teamId == _teamId;
+    if (!matchesRoom) return;
+
+    final previousReadAt = _liveReaders[update.readerUserId];
+    if (previousReadAt != null && !update.readAtUtc.isAfter(previousReadAt)) {
+      return;
+    }
+    _liveReaders[update.readerUserId] = update.readAtUtc;
+
+    var changed = false;
+    final updated = state.messages.map((message) {
+      if (!message.isMine ||
+          message.senderUserId == update.readerUserId ||
+          message.createdAtUtc.isAfter(update.readAtUtc)) {
+        return message;
+      }
+      if (previousReadAt != null && !message.createdAtUtc.isAfter(previousReadAt)) {
+        return message;
+      }
+      changed = true;
+      return message.copyWithSeenCount(message.seenCount + 1);
+    }).toList();
+
+    if (changed) {
+      emit(state.copyWith(messages: updated));
+    }
   }
 
   void _onDeleted(ChatMessageDeletedUpdate update) {
@@ -475,6 +519,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     await _reactionSubscription.cancel();
     await _typingSubscription.cancel();
     await _presenceSubscription.cancel();
+    await _readSubscription.cancel();
     return super.close();
   }
 }

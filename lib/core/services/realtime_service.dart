@@ -319,6 +319,39 @@ class ChatUserBannedUpdate {
   final String? roomId;
 }
 
+class ChatRoomReadUpdate {
+  const ChatRoomReadUpdate({
+    required this.roomId,
+    required this.isGlobal,
+    required this.readerUserId,
+    required this.readAtUtc,
+    this.teamId,
+  });
+
+  static ChatRoomReadUpdate? fromHub(Object? payload) {
+    if (payload is! Map) return null;
+    final roomId = payload['roomId'];
+    final readerUserId = payload['readerUserId'];
+    final readAt = DateTime.tryParse('${payload['readAtUtc']}');
+    if (roomId is! String || readerUserId is! String || readAt == null) {
+      return null;
+    }
+    return ChatRoomReadUpdate(
+      roomId: roomId,
+      isGlobal: payload['isGlobal'] as bool? ?? false,
+      teamId: payload['teamId'] is String ? payload['teamId'] as String : null,
+      readerUserId: readerUserId,
+      readAtUtc: readAt.toUtc(),
+    );
+  }
+
+  final String roomId;
+  final bool isGlobal;
+  final String? teamId;
+  final String readerUserId;
+  final DateTime readAtUtc;
+}
+
 /// Live booking updates from the API's `/hubs/booking` (SignalR over
 /// WebSockets only).
 abstract class RealtimeService {
@@ -336,6 +369,7 @@ abstract class RealtimeService {
   Stream<ChatReactionUpdate> get chatReactionUpdates => const Stream.empty();
   Stream<ChatTypingUpdate> get chatTypingUpdates => const Stream.empty();
   Stream<ChatPresenceUpdate> get chatPresenceUpdates => const Stream.empty();
+  Stream<ChatRoomReadUpdate> get chatRoomReadUpdates => const Stream.empty();
 
   /// Fires after a dropped connection is back: updates sent meanwhile were
   /// missed, so screens reload what they show.
@@ -384,6 +418,7 @@ class SignalRRealtimeService implements RealtimeService {
   final _chatReactions = StreamController<ChatReactionUpdate>.broadcast();
   final _chatTyping = StreamController<ChatTypingUpdate>.broadcast();
   final _chatPresence = StreamController<ChatPresenceUpdate>.broadcast();
+  final _chatRoomReads = StreamController<ChatRoomReadUpdate>.broadcast();
   final _reconnected = StreamController<void>.broadcast();
 
   /// Venue days being watched, re-joined after every reconnect.
@@ -418,6 +453,9 @@ class SignalRRealtimeService implements RealtimeService {
   Stream<ChatTypingUpdate> get chatTypingUpdates => _chatTyping.stream;
   @override
   Stream<ChatPresenceUpdate> get chatPresenceUpdates => _chatPresence.stream;
+
+  @override
+  Stream<ChatRoomReadUpdate> get chatRoomReadUpdates => _chatRoomReads.stream;
 
   @override
   Stream<void> get reconnected => _reconnected.stream;
@@ -702,6 +740,10 @@ class SignalRRealtimeService implements RealtimeService {
     connection.on('ChatPresenceChanged', (args) {
       final update = ChatPresenceUpdate.fromHub(args?.firstOrNull);
       if (update != null) _chatPresence.add(update);
+    });
+    connection.on('ChatRoomRead', (args) {
+      final update = ChatRoomReadUpdate.fromHub(args?.firstOrNull);
+      if (update != null) _chatRoomReads.add(update);
     });
     connection.on('ChatPresenceSnapshot', (args) {
       final payload = args?.firstOrNull;

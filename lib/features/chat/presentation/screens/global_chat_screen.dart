@@ -17,6 +17,7 @@ import '../../data/models/chat_message_model.dart';
 import '../cubit/global_chat_cubit.dart';
 import '../widgets/chat_composer.dart';
 import '../widgets/chat_message_actions_sheet.dart';
+import '../widgets/chat_message_readers_sheet.dart';
 import '../widgets/chat_message_list.dart';
 import '../widgets/chat_scope_tabs_widget.dart';
 import '../widgets/chat_settings_sheet_widget.dart';
@@ -85,6 +86,12 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
         }
       case ChatMessageActionType.reply:
         _chatCubit.replyTo(value.message);
+      case ChatMessageActionType.seenBy:
+        await ChatMessageReadersSheet.show(
+          context,
+          api: _chatCubit.api,
+          message: value.message,
+        );
       case ChatMessageActionType.report:
         final sent = await _chatCubit.reportMessage(value.message);
         if (!mounted) return;

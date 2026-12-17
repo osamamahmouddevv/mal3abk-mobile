@@ -6,7 +6,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../data/models/chat_message_model.dart';
 import 'chat_reaction_picker_widget.dart';
 
-enum ChatMessageActionType { reaction, reply, report }
+enum ChatMessageActionType { reaction, reply, report, seenBy }
 
 class ChatMessageAction {
   const ChatMessageAction.reaction(String value)
@@ -17,6 +17,9 @@ class ChatMessageAction {
       reaction = null;
   const ChatMessageAction.report()
     : type = ChatMessageActionType.report,
+      reaction = null;
+  const ChatMessageAction.seenBy()
+    : type = ChatMessageActionType.seenBy,
       reaction = null;
 
   final ChatMessageActionType type;
@@ -112,6 +115,23 @@ class ChatMessageActionsSheet extends StatelessWidget {
               onTap: () =>
                   Navigator.of(context).pop(const ChatMessageAction.reply()),
             ),
+            if (message.isMine)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(
+                  Icons.done_all_rounded,
+                  color: Color(0xFF0284C7),
+                ),
+                title: Text(
+                  message.seenCount > 0
+                      ? 'مين شاف الرسالة (${message.seenCount})'
+                      : 'مين شاف الرسالة',
+                  style: AppTextStyles.font14SemiBold,
+                ),
+                onTap: () => Navigator.of(
+                  context,
+                ).pop(const ChatMessageAction.seenBy()),
+              ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(

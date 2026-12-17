@@ -144,6 +144,13 @@ class ChatApiService {
     await _dio.post<void>(ApiConstants.globalChatRead);
   }
 
+  Future<ChatMessageReadersModel> getMessageReaders(String messageId) async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      ApiConstants.chatMessageReaders.replaceFirst('{messageId}', messageId),
+    );
+    return ChatMessageReadersModel.fromJson(response.data!);
+  }
+
   Future<void> markTeamRead(String teamId) async {
     await _dio.post<void>(
       ApiConstants.teamChatRead.replaceFirst('{id}', teamId),

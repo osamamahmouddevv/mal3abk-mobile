@@ -112,13 +112,50 @@ class ChatMessageBubble extends StatelessWidget {
                     ],
                   ),
                   Flexible(
-                    child: Text(
-                      CairoTime.dayAndTime(message.createdAtUtc, locale),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.font10Regular.copyWith(
-                        color: mutedColor,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            CairoTime.dayAndTime(message.createdAtUtc, locale),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.font10Regular.copyWith(
+                              color: mutedColor,
+                            ),
+                          ),
+                        ),
+                        if (isMine) ...[
+                          SizedBox(width: 5.w),
+                          GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () =>
+                                onAction(const ChatMessageAction.seenBy()),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.done_all_rounded,
+                                  size: 14.r,
+                                  color: message.seenCount > 0
+                                      ? const Color(0xFF38BDF8)
+                                      : mutedColor,
+                                ),
+                                if (message.seenCount > 0) ...[
+                                  SizedBox(width: 2.w),
+                                  Text(
+                                    '${message.seenCount}',
+                                    style: AppTextStyles.font10Regular.copyWith(
+                                      color: const Color(0xFF38BDF8),
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                 ],

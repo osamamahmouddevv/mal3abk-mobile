@@ -227,6 +227,8 @@ class ApiConstants {
       '/api/v1/teams/{id}/chat-with/{otherTeamId}/read';
   static const String chatMessageReaction =
       '/api/v1/chat/messages/{messageId}/reaction';
+  static const String chatMessageReaders =
+      '/api/v1/chat/messages/{messageId}/readers';
   static const String reportChatMessage =
       '/api/v1/chat/messages/{messageId}/reports';
 

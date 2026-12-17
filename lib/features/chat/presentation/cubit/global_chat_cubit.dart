@@ -73,6 +73,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
     _bannedSubscription = realtime.chatUserBannedUpdates.listen(_onBanned);
     _reactionSubscription = realtime.chatReactionUpdates.listen(_onReaction);
     _typingSubscription = realtime.chatTypingUpdates.listen(_onTyping);
+    _readSubscription = realtime.chatRoomReadUpdates.listen(_onRoomRead);
   }
 
   final ChatApiService api;
@@ -82,6 +83,8 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
   late final StreamSubscription<ChatUserBannedUpdate> _bannedSubscription;
   late final StreamSubscription<ChatReactionUpdate> _reactionSubscription;
   late final StreamSubscription<ChatTypingUpdate> _typingSubscription;
+  late final StreamSubscription<ChatRoomReadUpdate> _readSubscription;
+  final Map<String, DateTime> _liveReaders = {};
   DateTime? _nextBeforeUtc;
   String? _nextBeforeId;
 
@@ -318,6 +321,36 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
         ],
       ),
     );
+    if (!update.isMine) {
+      unawaited(api.markGlobalRead().catchError((_) {}));
+    }
+  }
+
+  void _onRoomRead(ChatRoomReadUpdate update) {
+    if (!update.isGlobal) return;
+    final previousReadAt = _liveReaders[update.readerUserId];
+    if (previousReadAt != null && !update.readAtUtc.isAfter(previousReadAt)) {
+      return;
+    }
+    _liveReaders[update.readerUserId] = update.readAtUtc;
+
+    var changed = false;
+    final updated = state.messages.map((message) {
+      if (!message.isMine ||
+          message.senderUserId == update.readerUserId ||
+          message.createdAtUtc.isAfter(update.readAtUtc)) {
+        return message;
+      }
+      if (previousReadAt != null && !message.createdAtUtc.isAfter(previousReadAt)) {
+        return message;
+      }
+      changed = true;
+      return message.copyWithSeenCount(message.seenCount + 1);
+    }).toList();
+
+    if (changed) {
+      emit(state.copyWith(messages: updated));
+    }
   }
 
   void _onDeleted(ChatMessageDeletedUpdate update) {
@@ -342,6 +375,7 @@ class GlobalChatCubit extends Cubit<GlobalChatState> {
     await _bannedSubscription.cancel();
     await _reactionSubscription.cancel();
     await _typingSubscription.cancel();
+    await _readSubscription.cancel();
     return super.close();
   }
 }

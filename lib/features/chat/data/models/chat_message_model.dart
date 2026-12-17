@@ -11,6 +11,7 @@ class ChatMessageModel {
     this.replyToMessageId,
     this.mentions = const [],
     this.reactions = const [],
+    this.seenCount = 0,
   });
 
   factory ChatMessageModel.fromJson(Map<String, dynamic> json) =>
@@ -32,6 +33,7 @@ class ChatMessageModel {
             .whereType<Map<String, dynamic>>()
             .map(ChatReactionModel.fromJson)
             .toList(),
+        seenCount: (json['seenCount'] as num?)?.toInt() ?? 0,
       );
 
   final String id;
@@ -45,6 +47,7 @@ class ChatMessageModel {
   final String? replyToMessageId;
   final List<ChatMentionModel> mentions;
   final List<ChatReactionModel> reactions;
+  final int seenCount;
 
   ChatMessageModel copyWithReactions(List<ChatReactionModel> value) =>
       ChatMessageModel(
@@ -59,7 +62,23 @@ class ChatMessageModel {
         replyToMessageId: replyToMessageId,
         mentions: mentions,
         reactions: value,
+        seenCount: seenCount,
       );
+
+  ChatMessageModel copyWithSeenCount(int value) => ChatMessageModel(
+    id: id,
+    roomId: roomId,
+    senderUserId: senderUserId,
+    senderName: senderName,
+    isMine: isMine,
+    body: body,
+    createdAtUtc: createdAtUtc,
+    isDeleted: isDeleted,
+    replyToMessageId: replyToMessageId,
+    mentions: mentions,
+    reactions: reactions,
+    seenCount: value,
+  );
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -73,6 +92,7 @@ class ChatMessageModel {
     'replyToMessageId': replyToMessageId,
     'mentions': mentions.map((mention) => mention.toJson()).toList(),
     'reactions': reactions.map((reaction) => reaction.toJson()).toList(),
+    'seenCount': seenCount,
   };
 }
 
@@ -114,4 +134,45 @@ class ChatMentionModel {
   final String type;
 
   Map<String, dynamic> toJson() => {'targetId': targetId, 'type': type};
+}
+
+class ChatMessageReaderModel {
+  const ChatMessageReaderModel({
+    required this.userId,
+    required this.displayName,
+    required this.seenAtUtc,
+  });
+
+  factory ChatMessageReaderModel.fromJson(Map<String, dynamic> json) =>
+      ChatMessageReaderModel(
+        userId: json['userId'] as String,
+        displayName: (json['displayName'] as String?) ?? 'لاعب',
+        seenAtUtc: DateTime.parse(json['seenAtUtc'] as String).toUtc(),
+      );
+
+  final String userId;
+  final String displayName;
+  final DateTime seenAtUtc;
+}
+
+class ChatMessageReadersModel {
+  const ChatMessageReadersModel({
+    required this.messageId,
+    required this.totalCount,
+    required this.readers,
+  });
+
+  factory ChatMessageReadersModel.fromJson(Map<String, dynamic> json) =>
+      ChatMessageReadersModel(
+        messageId: json['messageId'] as String,
+        totalCount: (json['totalCount'] as num?)?.toInt() ?? 0,
+        readers: (json['readers'] as List<dynamic>? ?? const [])
+            .whereType<Map<String, dynamic>>()
+            .map(ChatMessageReaderModel.fromJson)
+            .toList(growable: false),
+      );
+
+  final String messageId;
+  final int totalCount;
+  final List<ChatMessageReaderModel> readers;
 }
