@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
@@ -17,6 +18,8 @@ class TeamMemberRowWidget extends StatelessWidget {
     required this.isCaptain,
     super.key,
     this.onOptions,
+    this.avatarUrl,
+    this.onAvatarTap,
   });
 
   final String initials;
@@ -24,6 +27,8 @@ class TeamMemberRowWidget extends StatelessWidget {
   final String details;
   final bool isCaptain;
   final VoidCallback? onOptions;
+  final String? avatarUrl;
+  final VoidCallback? onAvatarTap;
 
   @override
   Widget build(BuildContext context) {
@@ -35,18 +40,22 @@ class TeamMemberRowWidget extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 40.r,
-            height: 40.r,
-            alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: AppColors.lightSurface,
-              shape: BoxShape.circle,
-            ),
-            child: Text(
-              initials,
-              style: AppTextStyles.font14Bold.copyWith(
-                color: AppColors.brandNavy,
+          GestureDetector(
+            onTap: avatarUrl == null ? null : onAvatarTap,
+            child: ClipOval(
+              child: SizedBox(
+                width: 40.r,
+                height: 40.r,
+                child: avatarUrl == null
+                    ? _AvatarFallback(initials: initials)
+                    : CachedNetworkImage(
+                        imageUrl: avatarUrl!,
+                        fit: BoxFit.cover,
+                        placeholder: (_, _) =>
+                            _AvatarFallback(initials: initials),
+                        errorWidget: (_, _, _) =>
+                            _AvatarFallback(initials: initials),
+                      ),
               ),
             ),
           ),
@@ -85,4 +94,20 @@ class TeamMemberRowWidget extends StatelessWidget {
       ),
     );
   }
+}
+
+class _AvatarFallback extends StatelessWidget {
+  const _AvatarFallback({required this.initials});
+
+  final String initials;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    alignment: Alignment.center,
+    color: AppColors.lightSurface,
+    child: Text(
+      initials,
+      style: AppTextStyles.font14Bold.copyWith(color: AppColors.brandNavy),
+    ),
+  );
 }
