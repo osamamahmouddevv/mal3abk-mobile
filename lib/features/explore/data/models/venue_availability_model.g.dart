@@ -35,6 +35,7 @@ PitchSlotsModel _$PitchSlotsModelFromJson(Map<String, dynamic> json) =>
               ?.map((e) => SlotModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
+      maxDurationMinutes: (json['maxDurationMinutes'] as num?)?.toInt() ?? 180,
     );
 
 Map<String, dynamic> _$PitchSlotsModelToJson(PitchSlotsModel instance) =>
@@ -44,6 +45,7 @@ Map<String, dynamic> _$PitchSlotsModelToJson(PitchSlotsModel instance) =>
       'slotMinutes': instance.slotMinutes,
       'incrementMinutes': instance.incrementMinutes,
       'slots': instance.slots,
+      'maxDurationMinutes': instance.maxDurationMinutes,
     };
 
 VenueAvailabilityModel _$VenueAvailabilityModelFromJson(

@@ -192,6 +192,52 @@ class _TeamsApiService implements TeamsApiService {
   }
 
   @override
+  Future<void> submitFairPlayReport(
+    String reportedTeamId,
+    Map<String, dynamic> body,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
+    final _options = _setStreamType<void>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/teams/${reportedTeamId}/report',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    await _dio.fetch<void>(_options);
+  }
+
+  @override
+  Future<void> updateTeamProfile(
+    String teamId,
+    UpdateTeamProfileRequestBody body,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body.toJson());
+    final _options = _setStreamType<void>(
+      Options(method: 'PUT', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/teams/${teamId}/profile',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    await _dio.fetch<void>(_options);
+  }
+
+  @override
   Future<void> saveTactics(String teamId, TacticsBoardModel body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -328,7 +374,9 @@ class _TeamsApiService implements TeamsApiService {
   }
 
   @override
-  Future<List<PendingTeamInvitationModel>> getPendingInvitations(String teamId) async {
+  Future<List<PendingTeamInvitationModel>> getPendingInvitations(
+    String teamId,
+  ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -347,7 +395,10 @@ class _TeamsApiService implements TeamsApiService {
     late List<PendingTeamInvitationModel> _value;
     try {
       _value = _result.data!
-          .map((dynamic e) => PendingTeamInvitationModel.fromJson(e as Map<String, dynamic>))
+          .map(
+            (dynamic i) =>
+                PendingTeamInvitationModel.fromJson(i as Map<String, dynamic>),
+          )
           .toList();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
@@ -636,10 +687,11 @@ class _TeamsApiService implements TeamsApiService {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>?>(_options);
-    CaptaincyOfferModel? _value;
+    late CaptaincyOfferModel? _value;
     try {
-      final data = _result.data;
-      _value = data == null ? null : CaptaincyOfferModel.fromJson(data);
+      _value = _result.data == null
+          ? null
+          : CaptaincyOfferModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;

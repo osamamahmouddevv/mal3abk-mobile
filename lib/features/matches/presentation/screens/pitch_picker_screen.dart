@@ -23,6 +23,7 @@ import '../../../explore/domain/use_cases/explore_venues_use_case.dart';
 import '../../data/models/external_venue_suggestion_model.dart';
 import '../../domain/challenge_venue_choice.dart';
 import '../../domain/repos/matches_repo.dart';
+import '../widgets/challenge_venue_card_widget.dart';
 import '../widgets/pitch_picker_skeleton_widget.dart';
 import 'external_venue_form_screen.dart';
 
@@ -114,39 +115,6 @@ class PitchPickerScreen extends HookWidget {
       }
     }
 
-    Widget tile({
-      required IconData icon,
-      required Color color,
-      required String title,
-      required String subtitle,
-      required VoidCallback onTap,
-    }) => CustomCardWidget(
-      margin: EdgeInsets.only(bottom: 8.h),
-      borderRadius: 14,
-      onTap: () {
-        HapticFeedback.selectionClick();
-        onTap();
-      },
-      child: Row(
-        children: [
-          Icon(icon, color: color, size: 22.r),
-          vSpace(12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: AppTextStyles.font14SemiBold),
-                if (subtitle.isNotEmpty) ...[
-                  hSpace(2),
-                  Text(subtitle, style: AppTextStyles.font12Regular),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-
     return Scaffold(
       backgroundColor: AppColors.pageBackground,
       appBar: CustomAppBarWidget(title: t('pick_title')),
@@ -154,9 +122,11 @@ class PitchPickerScreen extends HookWidget {
         child: CustomButton(
           text: t('add_other'),
           type: CustomButtonType.outline,
-          height: 50.h,
-          borderRadius: 12,
-          icon: Icon(Icons.add_location_alt_rounded, size: 20.r),
+          height: 74.h,
+          borderRadius: 20,
+          dashedBorder: true,
+          borderColor: AppColors.borderInput,
+          icon: Icon(Icons.add_rounded, size: 24.r),
           onTap: addNew,
         ),
       ),
@@ -191,14 +161,15 @@ class PitchPickerScreen extends HookWidget {
                   ),
                 ),
               for (final v in shownVenues)
-                tile(
-                  icon: Icons.stadium_rounded,
-                  color: AppColors.pitchGreen,
-                  title: v.name,
+                ChallengeVenueCardWidget(
+                  venue: v,
                   subtitle: '${v.area}${distance(v.distanceKm)}',
-                  onTap: () => Navigator.of(
-                    context,
-                  ).pop(MalabakVenueChoice(id: v.venueId, name: v.name)),
+                  onSelect: () {
+                    HapticFeedback.selectionClick();
+                    Navigator.of(
+                      context,
+                    ).pop(MalabakVenueChoice(id: v.venueId, name: v.name));
+                  },
                 ),
               hSpace(16),
               Text(t('outside_title'), style: AppTextStyles.font15Bold),
@@ -208,14 +179,36 @@ class PitchPickerScreen extends HookWidget {
               if (suggestions.value!.isEmpty)
                 Text(t('none_outside'), style: AppTextStyles.font12Regular),
               for (final s in suggestions.value!)
-                tile(
-                  icon: Icons.place_rounded,
-                  color: AppColors.brandRed,
-                  title: s.name,
-                  subtitle:
-                      '${'matches.venue.times_played'.tr(context: context, args: [s.timesPlayed.toLocalizedDigits(lang)])}${distance(s.distanceKm)}',
-                  onTap: () =>
-                      Navigator.of(context).pop(ExternalVenueChoice(s.venue)),
+                CustomCardWidget(
+                  margin: EdgeInsets.only(bottom: 8.h),
+                  borderRadius: 14,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    Navigator.of(context).pop(ExternalVenueChoice(s.venue));
+                  },
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.place_rounded,
+                        color: AppColors.brandRed,
+                        size: 22.r,
+                      ),
+                      vSpace(12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(s.name, style: AppTextStyles.font14SemiBold),
+                            hSpace(2),
+                            Text(
+                              '${'matches.venue.times_played'.tr(context: context, args: [s.timesPlayed.toLocalizedDigits(lang)])}${distance(s.distanceKm)}',
+                              style: AppTextStyles.font12Regular,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
             ],
           ],

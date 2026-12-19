@@ -14,6 +14,7 @@ import 'team_disband_button_widget.dart';
 import 'team_join_requests_section_widget.dart';
 import 'team_members_card_widget.dart';
 import 'team_settings_card_widget.dart';
+import 'pending_team_invitations_widget.dart';
 
 class ManageMembersBlocBuilder extends StatelessWidget {
   const ManageMembersBlocBuilder({required this.teamId, super.key});
@@ -36,7 +37,11 @@ class ManageMembersBlocBuilder extends StatelessWidget {
                 hSpace(14),
               ],
               TeamMembersCardWidget(profile: dashboard.profile),
-              hSpace(14),
+              if (dashboard.profile.isLeader) ...[
+                hSpace(14),
+                PendingTeamInvitationsWidget(teamId: teamId),
+                hSpace(14),
+              ],
               Text(
                 'teams.settings.title'.tr(context: context),
                 style: AppTextStyles.font14Bold.copyWith(

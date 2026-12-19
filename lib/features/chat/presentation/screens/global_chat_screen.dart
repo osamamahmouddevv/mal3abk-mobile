@@ -96,9 +96,9 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
         final sent = await _chatCubit.reportMessage(value.message);
         if (!mounted) return;
         if (sent) {
-          AppTopSnackBar.showSuccess(context, 'تم إرسال البلاغ للمراجعة');
+          AppTopSnackBar.showSuccess(context, 'chat.report_sent'.tr());
         } else {
-          AppTopSnackBar.showError(context, 'تعذر إرسال البلاغ');
+          AppTopSnackBar.showError(context, 'chat.report_failed'.tr());
         }
     }
   }
@@ -118,15 +118,15 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.pageBackground,
     appBar: CustomAppBarWidget(
-      title: 'المحادثة العامة',
-      subtitle: 'لاعبين ملعبك من كل مصر',
+      title: 'chat.global_tab'.tr(),
+      subtitle: 'chat.global_subtitle'.tr(),
       actions: [
         IconButton(
           onPressed: () => ChatSettingsSheetWidget.show(
             context: context,
             args: ChatSettingsArgs.global(teamId: widget.teamId),
           ),
-          tooltip: 'إعدادات الشات',
+          tooltip: 'chat.settings_title'.tr(),
           style: IconButton.styleFrom(
             backgroundColor: AppColors.white,
             foregroundColor: AppColors.brandNavy,
@@ -169,7 +169,7 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Text(
-                    'احترم الجميع. الرسائل المخالفة يتم حذفها ومراجعتها.',
+                    'chat.global_policy_notice'.tr(),
                     style: AppTextStyles.font13Regular,
                   ),
                 ),
@@ -186,8 +186,8 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
               error: state.error,
               scrollController: _scrollController,
               locale: context.locale.languageCode,
-              emptyTitle: 'المحادثة لسه فاضية',
-              emptySubtitle: 'ابدأ موضوع مفيد مع لاعبين ملعبك في كل مصر.',
+              emptyTitle: 'chat.global_empty_title'.tr(),
+              emptySubtitle: 'chat.global_empty_subtitle'.tr(),
               onRetry: _chatCubit.load,
               onAction: _handleAction,
             ),
@@ -214,7 +214,9 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
                           end: 8.w,
                         ),
                         child: Text(
-                          '${state.typingUserName} يكتب...',
+                          'chat.typing'.tr(
+                            namedArgs: {'name': state.typingUserName!},
+                          ),
                           style: AppTextStyles.font12Regular.copyWith(
                             color: AppColors.brandNavy,
                           ),
@@ -279,7 +281,12 @@ class _ReplyComposerBanner extends StatelessWidget {
         SizedBox(width: 7.w),
         Expanded(
           child: Text(
-            'الرد على ${message.senderName ?? 'الرسالة'}: ${message.body}',
+            'chat.reply_preview'.tr(
+              namedArgs: {
+                'name': message.senderName ?? 'chat.message_fallback'.tr(),
+                'message': message.body,
+              },
+            ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.font12Regular,

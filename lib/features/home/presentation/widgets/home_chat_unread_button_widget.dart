@@ -79,8 +79,8 @@ class HomeChatUnreadButtonWidget extends StatelessWidget {
                       clipBehavior: Clip.none,
                       children: [
                         Icon(
-                          Icons.forum_outlined,
-                          size: 22.r,
+                          Icons.chat_bubble_outline,
+                          size: 26.r,
                           color: AppColors.brandNavy,
                         ),
                         if (unreadCount > 0)

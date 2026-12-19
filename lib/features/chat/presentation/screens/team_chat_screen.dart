@@ -101,7 +101,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
             padding: EdgeInsets.only(bottom: 24.h),
             children: [
               SwitchListTile(
-                title: const Text('منشن الفريق كله'),
+                title: Text('chat.mention_everyone'.tr()),
                 value: _mentionTeam,
                 onChanged: (value) {
                   setState(() => _mentionTeam = value);
@@ -110,7 +110,9 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
               ),
               ...state.members.map(
                 (member) => CheckboxListTile(
-                  title: Text(member.playerName ?? 'عضو في الفريق'),
+                  title: Text(
+                    member.playerName ?? 'chat.team_member_fallback'.tr(),
+                  ),
                   value: _mentionedUserIds.contains(member.playerId),
                   onChanged: (value) {
                     final next = {..._mentionedUserIds};
@@ -137,13 +139,13 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
         ..addAll(selected);
     });
     final mentionLabel = _mentionTeam
-        ? 'الفريق'
+        ? 'chat.team_fallback'.tr()
         : _chatCubit.state.members
               .where((member) => selected.contains(member.playerId))
               .map((member) => member.playerName)
               .firstWhere(
                 (name) => name != null && name.isNotEmpty,
-                orElse: () => 'عضو',
+                orElse: () => 'chat.member_fallback'.tr(),
               );
     final current = _controller.text;
     if (current.endsWith('@')) {
@@ -174,9 +176,9 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
         final sent = await _chatCubit.reportMessage(value.message);
         if (!mounted) return;
         if (sent) {
-          AppTopSnackBar.showSuccess(context, 'تم إرسال البلاغ للمراجعة');
+          AppTopSnackBar.showSuccess(context, 'chat.report_sent'.tr());
         } else {
-          AppTopSnackBar.showError(context, 'تعذر إرسال البلاغ');
+          AppTopSnackBar.showError(context, 'chat.report_failed'.tr());
         }
     }
   }
@@ -198,8 +200,8 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
     appBar: CustomAppBarWidget(
       title: _chatTitle,
       subtitle: widget.isDirect
-          ? 'محادثة خاصة بين الكابتنين'
-          : 'الكلام بين أفراد الفريق',
+          ? 'chat.direct_subtitle'.tr()
+          : 'chat.team_subtitle'.tr(),
       actions: [
         if (!widget.isDirect)
           _ChatSettingsButton(
@@ -231,8 +233,8 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
               error: state.error,
               scrollController: _scrollController,
               locale: context.locale.languageCode,
-              emptyTitle: 'ابدأوا كلامكم الأول',
-              emptySubtitle: 'خلي التواصل بين أفراد الفريق أسهل وأسرع.',
+              emptyTitle: 'chat.team_empty_title'.tr(),
+              emptySubtitle: 'chat.team_empty_subtitle'.tr(),
               onRetry: () => widget.isDirect
                   ? _chatCubit.loadDirect(widget.teamId, widget.otherTeamId!)
                   : _chatCubit.load(widget.teamId),
@@ -298,7 +300,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
 
   String get _chatTitle =>
       _chatCubit.state.teamName ??
-      (widget.isDirect ? 'محادثة خاصة' : 'محادثة الفريق');
+      (widget.isDirect ? 'chat.direct_title'.tr() : 'chat.team_title'.tr());
 }
 
 class _ChatSettingsButton extends StatelessWidget {
@@ -308,7 +310,7 @@ class _ChatSettingsButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IconButton(
     onPressed: onPressed,
-    tooltip: 'إعدادات الشات',
+    tooltip: 'chat.settings_title'.tr(),
     style: IconButton.styleFrom(
       backgroundColor: AppColors.white,
       foregroundColor: AppColors.brandNavy,
@@ -346,7 +348,12 @@ class _ReplyComposerBanner extends StatelessWidget {
         SizedBox(width: 7.w),
         Expanded(
           child: Text(
-            'الرد على ${message.senderName ?? 'الرسالة'}: ${message.body}',
+            'chat.reply_preview'.tr(
+              namedArgs: {
+                'name': message.senderName ?? 'chat.message_fallback'.tr(),
+                'message': message.body,
+              },
+            ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.font12Regular,
@@ -368,7 +375,7 @@ class _TypingLine extends StatelessWidget {
     child: Padding(
       padding: EdgeInsetsDirectional.only(bottom: 5.h, end: 8.w),
       child: Text(
-        '$name يكتب...',
+        'chat.typing'.tr(namedArgs: {'name': name}),
         style: AppTextStyles.font12Regular.copyWith(color: AppColors.brandNavy),
       ),
     ),

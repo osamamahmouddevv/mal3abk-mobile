@@ -44,6 +44,7 @@ class PlayerBookingSummaryModel {
     this.venueName,
     this.pitchName,
     this.venueCoverPhotoUrl,
+    this.rejectionReason,
   });
 
   final String id;
@@ -64,6 +65,7 @@ class PlayerBookingSummaryModel {
   final String? venueName;
   final String? pitchName;
   final String? venueCoverPhotoUrl;
+  final String? rejectionReason;
 
   DateTime get startAt => CairoTime.parseUtc(startUtc);
   DateTime get endAt => CairoTime.parseUtc(endUtc);

@@ -14,6 +14,7 @@ class TeamProfileModel {
     required this.name,
     this.description,
     this.logoUrl,
+    this.teamColor,
     required this.city,
     required this.governorate,
     this.district,
@@ -37,6 +38,7 @@ class TeamProfileModel {
   final String name;
   final String? description;
   final String? logoUrl;
+  final String? teamColor;
   final String city;
   final String governorate;
   final String? district;

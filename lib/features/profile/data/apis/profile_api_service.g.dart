@@ -138,7 +138,7 @@ class _ProfileApiService implements ProfileApiService {
     int limit,
   ) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{'q': query, 'limit': limit};
+    final queryParameters = <String, dynamic>{r'q': query, r'limit': limit};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<List<PlayerSearchResultModel>>(
@@ -155,7 +155,10 @@ class _ProfileApiService implements ProfileApiService {
     late List<PlayerSearchResultModel> _value;
     try {
       _value = _result.data!
-          .map((dynamic item) => PlayerSearchResultModel.fromJson(item as Map<String, dynamic>))
+          .map(
+            (dynamic i) =>
+                PlayerSearchResultModel.fromJson(i as Map<String, dynamic>),
+          )
           .toList();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);

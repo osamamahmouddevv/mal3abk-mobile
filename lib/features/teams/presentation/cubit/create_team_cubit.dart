@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/api_result.dart';
@@ -16,10 +18,15 @@ class CreateTeamCubit extends Cubit<CreateTeamState>
   Future<void> create(
     CreateTeamRequestBody body, {
     required bool isPublic,
+    Uint8List? logoBytes,
   }) async {
     if (state is CreateTeamLoading) return;
     emitIfOpen(const CreateTeamState.loading());
-    final result = await createTeamUseCase(body, isPublic: isPublic);
+    final result = await createTeamUseCase(
+      body,
+      isPublic: isPublic,
+      logoBytes: logoBytes,
+    );
     result.when(
       success: (created) => emitIfOpen(
         CreateTeamState.success(

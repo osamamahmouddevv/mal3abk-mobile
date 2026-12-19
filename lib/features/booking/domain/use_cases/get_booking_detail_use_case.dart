@@ -10,4 +10,8 @@ class GetBookingDetailUseCase {
   Future<ApiResult<PlayerBookingDetailModel>> call(String id) {
     return bookingRepo.getBookingDetail(id);
   }
+
+  Future<ApiResult<String?>> getLatestProofDownloadUrl(String id) {
+    return bookingRepo.getLatestProofDownloadUrl(id);
+  }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/styles/app_colors.dart';
@@ -54,7 +55,7 @@ class ChatMessageActionsSheet extends StatelessWidget {
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: Text(
-                message.senderName ?? 'الرسالة',
+                message.senderName ?? 'chat.message_fallback'.tr(),
                 style: AppTextStyles.font15SemiBold,
               ),
             ),
@@ -109,7 +110,7 @@ class ChatMessageActionsSheet extends StatelessWidget {
                 color: AppColors.brandNavy,
               ),
               title: Text(
-                'الرد على الرسالة',
+                'chat.reply'.tr(),
                 style: AppTextStyles.font14SemiBold,
               ),
               onTap: () =>
@@ -124,13 +125,14 @@ class ChatMessageActionsSheet extends StatelessWidget {
                 ),
                 title: Text(
                   message.seenCount > 0
-                      ? 'مين شاف الرسالة (${message.seenCount})'
-                      : 'مين شاف الرسالة',
+                      ? 'chat.seen_by_count'.tr(
+                          namedArgs: {'count': '${message.seenCount}'},
+                        )
+                      : 'chat.seen_by'.tr(),
                   style: AppTextStyles.font14SemiBold,
                 ),
-                onTap: () => Navigator.of(
-                  context,
-                ).pop(const ChatMessageAction.seenBy()),
+                onTap: () =>
+                    Navigator.of(context).pop(const ChatMessageAction.seenBy()),
               ),
             ListTile(
               contentPadding: EdgeInsets.zero,
@@ -139,7 +141,7 @@ class ChatMessageActionsSheet extends StatelessWidget {
                 color: AppColors.brandRed,
               ),
               title: Text(
-                'إبلاغ عن الرسالة',
+                'chat.report_message'.tr(),
                 style: AppTextStyles.font14SemiBold,
               ),
               onTap: () =>

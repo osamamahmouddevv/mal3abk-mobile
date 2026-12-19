@@ -32,36 +32,81 @@ class UploadProofDropzoneWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: hasFile ? AppColors.successLight : AppColors.white,
         borderRadius: radius,
-        border: Border.all(
-          color: hasFile ? AppColors.successGreen : AppColors.checkboxBorder,
-          width: 2,
-        ),
+        border: hasFile
+            ? Border.all(color: AppColors.successGreen, width: 2)
+            : null,
       ),
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: radius,
-          child: AnimatedSize(
-            duration: AppAnimations.duration(context, AppAnimations.slow),
-            curve: AppAnimations.standard,
-            alignment: Alignment.topCenter,
-            child: AnimatedSwitcher(
+      child: CustomPaint(
+        foregroundPainter: hasFile
+            ? null
+            : _DashedRoundedBorderPainter(
+                color: AppColors.checkboxBorder,
+                radius: radius,
+              ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: radius,
+            child: AnimatedSize(
               duration: AppAnimations.duration(context, AppAnimations.slow),
-              switchInCurve: AppAnimations.standard,
-              switchOutCurve: AppAnimations.exit,
-              child: hasFile
-                  ? UploadProofReadyReceiptWidget(
-                      key: const ValueKey('ready'),
-                      bytes: bytes,
-                    )
-                  : const UploadProofEmptyDropzoneWidget(
-                      key: ValueKey('empty'),
-                    ),
+              curve: AppAnimations.standard,
+              alignment: Alignment.topCenter,
+              child: AnimatedSwitcher(
+                duration: AppAnimations.duration(context, AppAnimations.slow),
+                switchInCurve: AppAnimations.standard,
+                switchOutCurve: AppAnimations.exit,
+                child: hasFile
+                    ? UploadProofReadyReceiptWidget(
+                        key: const ValueKey('ready'),
+                        bytes: bytes,
+                      )
+                    : const UploadProofEmptyDropzoneWidget(
+                        key: ValueKey('empty'),
+                      ),
+              ),
             ),
           ),
         ),
       ),
     );
   }
+}
+
+class _DashedRoundedBorderPainter extends CustomPainter {
+  const _DashedRoundedBorderPainter({
+    required this.color,
+    required this.radius,
+  });
+
+  final Color color;
+  final BorderRadius radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const strokeWidth = 2.0;
+    const dashLength = 8.0;
+    const gapLength = 5.0;
+    final rect = Offset.zero & size;
+    final rrect = radius.toRRect(rect).deflate(strokeWidth / 2);
+    final path = Path()..addRRect(rrect);
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth
+      ..strokeCap = StrokeCap.round;
+
+    for (final metric in path.computeMetrics()) {
+      var distance = 0.0;
+      while (distance < metric.length) {
+        final end = (distance + dashLength).clamp(0.0, metric.length);
+        canvas.drawPath(metric.extractPath(distance, end), paint);
+        distance = end + gapLength;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedRoundedBorderPainter oldDelegate) =>
+      color != oldDelegate.color || radius != oldDelegate.radius;
 }

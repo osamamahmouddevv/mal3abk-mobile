@@ -2,6 +2,10 @@
 
 part of 'player_search_result_model.dart';
 
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
 PlayerSearchResultModel _$PlayerSearchResultModelFromJson(
   Map<String, dynamic> json,
 ) => PlayerSearchResultModel(

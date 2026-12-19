@@ -21,6 +21,7 @@ import '../models/tactics_board_model.dart';
 import '../models/transfer_captaincy_request_body.dart';
 import '../models/update_member_role_request_body.dart';
 import '../models/update_team_settings_request_body.dart';
+import '../models/update_team_profile_request_body.dart';
 import '../models/respond_captaincy_offer_request_body.dart';
 
 part 'teams_api_service.g.dart';
@@ -60,6 +61,18 @@ abstract class TeamsApiService {
 
   @GET(ApiConstants.teamProfile)
   Future<TeamProfileModel> getTeamProfile(@Path('id') String teamId);
+
+  @POST(ApiConstants.teamFairPlayReport)
+  Future<void> submitFairPlayReport(
+    @Path('id') String reportedTeamId,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @PUT(ApiConstants.updateTeamProfile)
+  Future<void> updateTeamProfile(
+    @Path('id') String teamId,
+    @Body() UpdateTeamProfileRequestBody body,
+  );
 
   @PUT(ApiConstants.teamTactics)
   Future<void> saveTactics(

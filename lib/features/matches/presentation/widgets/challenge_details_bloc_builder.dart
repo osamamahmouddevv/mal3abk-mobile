@@ -4,8 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
+import '../../../../core/routes/routes.dart';
 import '../../../../core/widgets/alert_banner_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
+import '../../../chat/presentation/screens/team_chat_screen.dart';
 import '../../data/models/team_challenge_model.dart';
 import '../../domain/match_progress.dart';
 import '../cubit/challenge_details_cubit.dart';
@@ -16,6 +18,7 @@ import 'match_progress_widget.dart';
 import 'team_matchup_header_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'challenge_history_card_widget.dart';
+import 'deposit_commitment_report_button.dart';
 
 class ChallengeDetailsBlocBuilder extends StatelessWidget {
   const ChallengeDetailsBlocBuilder({required this.challengeId, super.key});
@@ -55,6 +58,25 @@ class ChallengeDetailsBlocBuilder extends StatelessWidget {
                     details.challenge,
                     canRespond: details.canRespond,
                   ),
+                  onPitchChat:
+                      details.challenge.status == ChallengeStatus.accepted &&
+                          details.myTeam != null
+                      ? () {
+                          final challenge = details.challenge;
+                          final otherTeamId =
+                              details.myTeam!.id == challenge.challengerTeamId
+                              ? challenge.challengedTeamId
+                              : challenge.challengerTeamId;
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.teamDirectChat,
+                            arguments: TeamDirectChatArgs(
+                              teamId: details.myTeam!.id,
+                              otherTeamId: otherTeamId,
+                            ),
+                          );
+                        }
+                      : null,
                 ),
                 hSpace(14),
                 ChallengeHistoryCardWidget(challengeId: challengeId),
@@ -69,6 +91,16 @@ class ChallengeDetailsBlocBuilder extends StatelessWidget {
                   hSpace(14),
                 ],
                 ChallengeInfoCardWidget(challenge: details.challenge),
+                if (details.challenge.status == ChallengeStatus.accepted &&
+                    details.myTeam?.isLeader == true) ...[
+                  hSpace(12),
+                  DepositCommitmentReportButton(
+                    challengeId: details.challenge.id,
+                    reporterTeamId: details.myTeam!.id,
+                    challengerTeamId: details.challenge.challengerTeamId,
+                    challengedTeamId: details.challenge.challengedTeamId,
+                  ),
+                ],
               ],
             ),
           ),

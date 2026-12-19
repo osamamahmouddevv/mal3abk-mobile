@@ -25,9 +25,18 @@ class DiscoverTeamsFiltersWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton.icon(
+    final tooltip = 'teams.list.filters'.tr(context: context);
+    return IconButton(
+      tooltip: tooltip,
       icon: const Icon(Icons.tune_rounded),
-      label: Text('teams.list.filters'.tr(context: context)),
+      style: IconButton.styleFrom(
+        minimumSize: Size(48.w, 44.h),
+        padding: EdgeInsets.zero,
+        backgroundColor: AppColors.white,
+        foregroundColor: AppColors.brandNavy,
+        side: const BorderSide(color: AppColors.borderInput),
+        shape: const StadiumBorder(),
+      ),
       onPressed: () async {
         final result = await showModalBottomSheet<TeamDiscoveryFilters>(
           context: context,

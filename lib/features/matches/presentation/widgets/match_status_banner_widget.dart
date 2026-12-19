@@ -10,11 +10,13 @@ class MatchStatusBannerWidget extends StatelessWidget {
   const MatchStatusBannerWidget({
     required this.details,
     required this.nowUtc,
+    this.showPreMatchHint = true,
     super.key,
   });
 
   final MatchDetailsModel details;
   final DateTime nowUtc;
+  final bool showPreMatchHint;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +51,7 @@ class MatchStatusBannerWidget extends StatelessWidget {
         match.isAwaitingResult &&
         match.isResultSubmissionExpired(nowUtc)) {
       banner = (t('submission_expired_note'), AlertBannerType.error);
-    } else if (details.canLead && match.isAwaitingResult) {
+    } else if (showPreMatchHint && details.canLead && match.isAwaitingResult) {
       banner = (t('not_started_note'), AlertBannerType.info);
     } else {
       banner = (null, AlertBannerType.info);

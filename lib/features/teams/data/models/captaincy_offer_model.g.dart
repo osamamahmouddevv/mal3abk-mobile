@@ -2,6 +2,10 @@
 
 part of 'captaincy_offer_model.dart';
 
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
 CaptaincyOfferModel _$CaptaincyOfferModelFromJson(Map<String, dynamic> json) =>
     CaptaincyOfferModel(
       id: json['id'] as String,

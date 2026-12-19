@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import '../../../../core/network/api_constants.dart';
 import '../../../../core/network/api_failure_mapper.dart';
 import '../../../../core/network/api_result.dart';
 import '../../domain/repos/booking_repo.dart';
@@ -75,6 +76,32 @@ class BookingRepoImpl implements BookingRepo {
     try {
       final response = await bookingApiService.getBookingDetail(id);
       return ApiResult.success(response);
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<String?>> getLatestProofDownloadUrl(String id) async {
+    try {
+      final response = await dio.get<dynamic>(
+        ApiConstants.bookingProofs.replaceFirst('{id}', id),
+      );
+      final proofs = response.data;
+      if (proofs is! List) return const ApiResult.success(null);
+      for (final item in proofs) {
+        if (item is Map<String, dynamic> &&
+            item['downloadUrl'] is String &&
+            (item['downloadUrl'] as String).isNotEmpty) {
+          return ApiResult.success(item['downloadUrl'] as String);
+        }
+        if (item is Map &&
+            item['downloadUrl'] is String &&
+            (item['downloadUrl'] as String).isNotEmpty) {
+          return ApiResult.success(item['downloadUrl'] as String);
+        }
+      }
+      return const ApiResult.success(null);
     } catch (e, st) {
       return ApiResult.failure(ApiFailureMapper.map(e, st));
     }

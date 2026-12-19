@@ -19,8 +19,7 @@ class ProgressStep {
   final List<String> noteArgs;
 }
 
-/// Where a challenge or match stands: sent → time agreed → pitch booked (only
-/// for a pitch outside Mal3abk, which the teams book themselves) → result.
+/// Where a challenge or match stands: sent → time agreed → pitch booked → result.
 abstract final class MatchProgress {
   static const sent = 'sent';
   static const agreed = 'agreed';
@@ -31,7 +30,6 @@ abstract final class MatchProgress {
     TeamChallengeModel challenge, {
     required bool canRespond,
   }) {
-    final external = challenge.proposedExternalVenue != null;
     final ProgressStep agreedStep;
     switch (challenge.status) {
       case ChallengeStatus.pending:
@@ -70,11 +68,13 @@ abstract final class MatchProgress {
     return [
       const ProgressStep(sent, ProgressStepState.done),
       agreedStep,
-      if (external)
+      if (accepted)
         ProgressStep(
           pitch,
-          accepted ? ProgressStepState.current : ProgressStepState.upcoming,
-          note: accepted ? 'note_follow_in_match' : null,
+          challenge.isPitchBooked
+              ? ProgressStepState.done
+              : ProgressStepState.current,
+          note: challenge.isPitchBooked ? null : 'note_pitch_pending',
         ),
       const ProgressStep(result, ProgressStepState.upcoming),
     ];
@@ -93,8 +93,9 @@ abstract final class MatchProgress {
     final deadline =
         match.bookingDeadlineUtc ??
         match.scheduledStartUtc.subtract(const Duration(hours: 1));
-    final bookingExpired = !booked && !cancelled && nowUtc.isAfter(deadline);
+    final bookingExpired = !booked && !cancelled && !nowUtc.isBefore(deadline);
     final show = formatTime ?? (DateTime utc) => utc.toIso8601String();
+    final notBookedArgs = [show(match.scheduledStartUtc), show(deadline)];
     final withdrawingTeam = match.cancelledByTeamId == match.homeTeamId
         ? match.homeTeamName
         : match.awayTeamName;
@@ -104,10 +105,11 @@ abstract final class MatchProgress {
       pitchStep = const ProgressStep(pitch, ProgressStepState.done);
     } else if (cancelled &&
         match.cancellationKind == MatchModel.cancelNotBooked) {
-      pitchStep = const ProgressStep(
+      pitchStep = ProgressStep(
         pitch,
         ProgressStepState.failed,
         note: 'note_cancelled_not_booked',
+        noteArgs: notBookedArgs,
       );
     } else if (cancelled) {
       pitchStep = const ProgressStep(pitch, ProgressStepState.upcoming);
@@ -118,17 +120,20 @@ abstract final class MatchProgress {
         note: 'note_hour_taken',
       );
     } else if (bookingExpired) {
-      pitchStep = const ProgressStep(
+      pitchStep = ProgressStep(
         pitch,
         ProgressStepState.failed,
         note: 'note_cancelled_not_booked',
+        noteArgs: notBookedArgs,
       );
     } else {
       pitchStep = ProgressStep(
         pitch,
         ProgressStepState.current,
         note: isMember ? 'note_book_by' : 'note_pitch_pending',
-        noteArgs: isMember ? [show(deadline)] : const [],
+        noteArgs: isMember
+            ? [show(deadline), show(match.scheduledStartUtc)]
+            : const [],
       );
     }
 
@@ -181,12 +186,6 @@ abstract final class MatchProgress {
         result,
         ProgressStepState.current,
         note: 'note_enter_result',
-      );
-    } else if (bookingExpired) {
-      resultStep = const ProgressStep(
-        result,
-        ProgressStepState.failed,
-        note: 'note_cancelled_not_booked',
       );
     } else {
       resultStep = const ProgressStep(result, ProgressStepState.upcoming);

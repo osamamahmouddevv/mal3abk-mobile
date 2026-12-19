@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
@@ -82,7 +83,7 @@ class ChatMessageBubble extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.only(bottom: 3.h),
                   child: Text(
-                    message.senderName ?? 'لاعب',
+                    message.senderName ?? 'chat.player_fallback'.tr(),
                     style: AppTextStyles.font12SemiBold.copyWith(
                       color: AppColors.brandNavy,
                     ),

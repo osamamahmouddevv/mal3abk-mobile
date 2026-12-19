@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/styles/app_colors.dart';
@@ -53,7 +54,7 @@ class ChatMessageReadersSheet extends StatelessWidget {
                   height: 140.h,
                   child: Center(
                     child: Text(
-                      'تعذر تحميل قائمة المشاهدات',
+                      'chat.readers_load_failed'.tr(),
                       style: AppTextStyles.font14Regular.copyWith(
                         color: AppColors.textSecondary,
                       ),
@@ -76,7 +77,9 @@ class ChatMessageReadersSheet extends StatelessWidget {
                       ),
                       SizedBox(width: 8.w),
                       Text(
-                        'شوهدت بواسطة (${data.totalCount})',
+                        'chat.readers_title'.tr(
+                          namedArgs: {'count': '${data.totalCount}'},
+                        ),
                         style: AppTextStyles.font16Bold,
                       ),
                     ],
@@ -88,7 +91,7 @@ class ChatMessageReadersSheet extends StatelessWidget {
                       padding: EdgeInsets.symmetric(vertical: 28.h),
                       child: Center(
                         child: Text(
-                          'مفيش حد شاف الرسالة دي لسه',
+                          'chat.readers_empty'.tr(),
                           style: AppTextStyles.font14Regular.copyWith(
                             color: AppColors.textSecondary,
                           ),
@@ -114,14 +117,16 @@ class ChatMessageReadersSheet extends StatelessWidget {
                               child: Text(
                                 reader.displayName.isNotEmpty
                                     ? reader.displayName.characters.first
-                                    : 'ل',
+                                    : 'chat.reader_initial'.tr(),
                                 style: AppTextStyles.font13SemiBold.copyWith(
                                   color: AppColors.brandNavy,
                                 ),
                               ),
                             ),
                             title: Text(
-                              reader.displayName,
+                              reader.displayName.isEmpty
+                                  ? 'chat.player_fallback'.tr()
+                                  : reader.displayName,
                               style: AppTextStyles.font14SemiBold,
                             ),
                             trailing: Text(

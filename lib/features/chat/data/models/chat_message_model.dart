@@ -146,7 +146,7 @@ class ChatMessageReaderModel {
   factory ChatMessageReaderModel.fromJson(Map<String, dynamic> json) =>
       ChatMessageReaderModel(
         userId: json['userId'] as String,
-        displayName: (json['displayName'] as String?) ?? 'لاعب',
+        displayName: (json['displayName'] as String?) ?? '',
         seenAtUtc: DateTime.parse(json['seenAtUtc'] as String).toUtc(),
       );
 

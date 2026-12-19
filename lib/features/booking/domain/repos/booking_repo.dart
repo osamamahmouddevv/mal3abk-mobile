@@ -27,6 +27,8 @@ abstract class BookingRepo {
 
   Future<ApiResult<PlayerBookingDetailModel>> getBookingDetail(String id);
 
+  Future<ApiResult<String?>> getLatestProofDownloadUrl(String id);
+
   Future<ApiResult<UploadTicketModel>> getProofUploadUrl(String id);
 
   Future<ApiResult<void>> uploadMediaFile({

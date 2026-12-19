@@ -9,13 +9,13 @@ import '../../../../core/di/service_locator.dart';
 import '../../../../core/network/api_result.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
-import '../../../../core/utils/media_url.dart';
+import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
-import '../../../../core/widgets/initials_avatar_widget.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../profile/data/models/player_search_result_model.dart';
 import '../../../profile/domain/repos/profile_repo.dart';
 import '../../domain/repos/teams_repo.dart';
+import 'player_invite_row_widget.dart';
 
 class PlayerInviteSearchWidget extends StatefulWidget {
   const PlayerInviteSearchWidget({
@@ -88,14 +88,14 @@ class _PlayerInviteSearchWidgetState extends State<PlayerInviteSearchWidget> {
       success: (_) {
         setState(() => _invitedPlayerIds.add(player.id));
         widget.onInvitationSent?.call();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('teams.invite.player_sent'.tr(context: context)),
-          ),
+        AppTopSnackBar.showSuccess(
+          context,
+          'teams.invite.player_sent'.tr(context: context),
         );
       },
-      failure: (failure) => ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(failure.message.tr(context: context))),
+      failure: (failure) => AppTopSnackBar.showError(
+        context,
+        failure.message.tr(context: context),
       ),
     );
   }
@@ -180,13 +180,14 @@ class _PlayerInviteSearchWidgetState extends State<PlayerInviteSearchWidget> {
                       textAlign: TextAlign.center,
                     ),
                   )
-                : Column(
-                    children: [
-                      for (final player in _players)
-                        Padding(
-                          padding: EdgeInsets.only(bottom: 8.h),
-                          child: TweenAnimationBuilder<double>(
-                            key: ValueKey(player.id),
+                : CustomCardWidget(
+                    padding: EdgeInsets.zero,
+                    borderRadius: 18,
+                    child: Column(
+                      children: [
+                        for (var index = 0; index < _players.length; index++)
+                          TweenAnimationBuilder<double>(
+                            key: ValueKey(_players[index].id),
                             tween: Tween(begin: 0, end: 1),
                             duration: const Duration(milliseconds: 260),
                             builder: (_, value, child) => Opacity(
@@ -196,104 +197,18 @@ class _PlayerInviteSearchWidgetState extends State<PlayerInviteSearchWidget> {
                                 child: child,
                               ),
                             ),
-                            child: CustomCardWidget(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 12.w,
-                                vertical: 10.h,
+                            child: PlayerInviteRowWidget(
+                              player: _players[index],
+                              sent: _invitedPlayerIds.contains(
+                                _players[index].id,
                               ),
-                              borderRadius: 16,
-                              child: Row(
-                                children: [
-                                  if (MediaUrl.resolve(player.avatarUrl)
-                                      case final avatarUrl?)
-                                    CircleAvatar(
-                                      radius: 20.r,
-                                      backgroundImage: NetworkImage(avatarUrl),
-                                    )
-                                  else
-                                    InitialsAvatarWidget(
-                                      initials:
-                                          player.fullName.characters.first,
-                                      color: AppColors.lightSurfaceDeep,
-                                      size: 40,
-                                      textStyle: AppTextStyles.font13Bold
-                                          .copyWith(color: AppColors.brandNavy),
-                                    ),
-                                  hSpace(10),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          player.fullName,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: AppTextStyles.font14SemiBold,
-                                        ),
-                                        if (player.city != null) ...[
-                                          hSpace(2),
-                                          Text(
-                                            player.city!,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: AppTextStyles.font11Regular,
-                                          ),
-                                        ],
-                                      ],
-                                    ),
-                                  ),
-                                  FilledButton.tonal(
-                                    onPressed:
-                                        _sendingPlayerId == null &&
-                                            !_invitedPlayerIds.contains(
-                                              player.id,
-                                            )
-                                        ? () => _invite(player)
-                                        : null,
-                                    style: FilledButton.styleFrom(
-                                      backgroundColor:
-                                          _invitedPlayerIds.contains(
-                                                player.id,
-                                              ) ||
-                                              _sendingPlayerId == player.id
-                                          ? AppColors.successLight
-                                          : AppColors.redLight,
-                                      foregroundColor:
-                                          _invitedPlayerIds.contains(
-                                                player.id,
-                                              ) ||
-                                              _sendingPlayerId == player.id
-                                          ? AppColors.successText
-                                          : AppColors.brandRed,
-                                      minimumSize: Size(68.w, 38.h),
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 10.w,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(
-                                          10.r,
-                                        ),
-                                      ),
-                                    ),
-                                    child: Text(
-                                      _invitedPlayerIds.contains(player.id) ||
-                                              _sendingPlayerId == player.id
-                                          ? 'teams.invite.sent'.tr(
-                                              context: context,
-                                            )
-                                          : 'teams.invite.send'.tr(
-                                              context: context,
-                                            ),
-                                      style: AppTextStyles.font12SemiBold,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                              sending: _sendingPlayerId == _players[index].id,
+                              isLast: index == _players.length - 1,
+                              onInvite: () => _invite(_players[index]),
                             ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
           ),
         ),

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import '../../../../core/network/api_result.dart';
 import '../../../../core/network/app_api_failure.dart';
 import '../../data/models/create_team_request_body.dart';
@@ -19,6 +21,7 @@ class CreateTeamUseCase {
   Future<ApiResult<CreatedTeamModel>> call(
     CreateTeamRequestBody body, {
     required bool isPublic,
+    Uint8List? logoBytes,
   }) async {
     final name = body.name.trim();
     if (name.length < minNameLength || name.length > maxNameLength) {
@@ -36,6 +39,16 @@ class CreateTeamUseCase {
       isRecruiting: true,
       isOpenForChallenges: isPublic,
     );
+    String? logoMediaId;
+    if (logoBytes != null) {
+      final upload = await teamsRepo.uploadTeamLogo(logoBytes);
+      switch (upload) {
+        case Success(data: final mediaId):
+          logoMediaId = mediaId;
+        case ApiFailure(failure: final failure):
+          return ApiResult.failure(failure);
+      }
+    }
     final created = await teamsRepo.createTeam(
       CreateTeamRequestBody(
         name: name,
@@ -46,6 +59,8 @@ class CreateTeamUseCase {
         governorate: body.governorate,
         district: body.district,
         logoUrl: body.logoUrl,
+        logoMediaId: logoMediaId ?? body.logoMediaId,
+        teamColor: body.teamColor,
         minPreferredAge: body.minPreferredAge,
         maxPreferredAge: body.maxPreferredAge,
         isPublic: settings.isPublic,

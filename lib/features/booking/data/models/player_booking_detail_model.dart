@@ -60,12 +60,14 @@ class PlayerVenueModel {
     required this.address,
     this.latitude,
     this.longitude,
+    this.phoneNumber,
   });
 
   final String name;
   final String address;
   final double? latitude;
   final double? longitude;
+  final String? phoneNumber;
 
   bool get hasLocation => latitude != null && longitude != null;
 
@@ -86,6 +88,8 @@ class PlayerBookingDetailModel {
     required this.endUtc,
     required this.totalPrice,
     required this.depositAmount,
+    this.onlinePaidAmount = 0,
+    this.venuePayAmount = 0,
     required this.currency,
     required this.status,
     this.holdExpiresAtUtc,
@@ -108,6 +112,8 @@ class PlayerBookingDetailModel {
   final String endUtc;
   final double totalPrice;
   final double depositAmount;
+  final double onlinePaidAmount;
+  final double venuePayAmount;
   final String currency;
   @JsonKey(unknownEnumValue: BookingStatus.draft)
   final BookingStatus status;

@@ -7,12 +7,11 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
-import '../../../../core/utils/media_url.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
-import '../../../../core/widgets/initials_avatar_widget.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../cubit/match_attendance_cubit.dart';
 import '../../data/models/match_attendance_model.dart';
+import 'match_attendance_player_chip_widget.dart';
 
 class MatchAttendanceCardWidget extends StatelessWidget {
   const MatchAttendanceCardWidget({required this.matchId, super.key});
@@ -52,11 +51,6 @@ class _SuccessCard extends StatelessWidget {
         status: MatchAttendanceStatus.going,
         count: summary.goingCount,
         color: AppColors.successGreen,
-      ),
-      (
-        status: MatchAttendanceStatus.maybe,
-        count: summary.maybeCount,
-        color: AppColors.accentGold,
       ),
       (
         status: MatchAttendanceStatus.notGoing,
@@ -147,6 +141,7 @@ class _SuccessCard extends StatelessWidget {
                     ),
                   )
                 : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Row(
                         children: [
@@ -163,17 +158,14 @@ class _SuccessCard extends StatelessWidget {
                         ],
                       ),
                       hSpace(8),
-                      ...summary.items.take(8).map(_PlayerRow.new),
-                      if (summary.items.length > 8)
-                        Padding(
-                          padding: EdgeInsets.only(top: 6.h),
-                          child: Text(
-                            '+${(summary.items.length - 8).toLocalizedDigits(context.locale.languageCode)}',
-                            style: AppTextStyles.font12SemiBold.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ),
+                      Wrap(
+                        spacing: 6.w,
+                        runSpacing: 6.h,
+                        children: [
+                          for (final player in summary.items)
+                            MatchAttendancePlayerChipWidget(player: player),
+                        ],
+                      ),
                     ],
                   ),
           ),
@@ -260,57 +252,6 @@ class _StatusButton extends StatelessWidget {
   }
 }
 
-class _PlayerRow extends StatelessWidget {
-  const _PlayerRow(this.player);
-
-  final MatchAttendanceModel player;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = switch (player.status) {
-      MatchAttendanceStatus.going => AppColors.successGreen,
-      MatchAttendanceStatus.maybe => AppColors.accentGold,
-      _ => AppColors.brandRed,
-    };
-    return Padding(
-      padding: EdgeInsets.only(bottom: 7.h),
-      child: Row(
-        children: [
-          if (MediaUrl.resolve(player.avatarUrl) case final avatarUrl?)
-            CircleAvatar(
-              radius: 14.r,
-              backgroundColor: AppColors.lightSurface,
-              backgroundImage: NetworkImage(avatarUrl),
-            )
-          else
-            InitialsAvatarWidget(
-              initials: player.playerName.initials,
-              color: AppColors.brandNavy,
-              size: 28,
-              textStyle: AppTextStyles.font11Bold,
-            ),
-          vSpace(8),
-          Expanded(
-            child: Text(
-              player.playerName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.font13Regular.copyWith(
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ),
-          Container(
-            width: 7.r,
-            height: 7.r,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _LoadingCard extends StatelessWidget {
   const _LoadingCard();
 
@@ -325,7 +266,7 @@ class _LoadingCard extends StatelessWidget {
           hSpace(12),
           Row(
             children: List.generate(
-              3,
+              2,
               (_) => Expanded(
                 child: Padding(
                   padding: EdgeInsetsDirectional.only(end: 6.w),

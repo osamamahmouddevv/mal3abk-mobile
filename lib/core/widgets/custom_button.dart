@@ -32,6 +32,7 @@ class CustomButton extends StatelessWidget {
     this.loadingBallColor,
     this.loadingPatternColor,
     this.animateIn = true,
+    this.dashedBorder = false,
   });
 
   final String text;
@@ -52,6 +53,7 @@ class CustomButton extends StatelessWidget {
   final Color? loadingBallColor;
   final Color? loadingPatternColor;
   final bool animateIn;
+  final bool dashedBorder;
 
   @override
   Widget build(BuildContext context) {
@@ -73,10 +75,12 @@ class CustomButton extends StatelessWidget {
       case CustomButtonType.outline:
         bg = backgroundColor ?? Colors.transparent;
         fg = foregroundColor ?? AppColors.brandNavy;
-        border = Border.all(
-          color: borderColor ?? AppColors.borderInput,
-          width: 1.2,
-        );
+        if (!dashedBorder) {
+          border = Border.all(
+            color: borderColor ?? AppColors.borderInput,
+            width: 1.2,
+          );
+        }
         break;
       case CustomButtonType.ghost:
         bg = backgroundColor ?? Colors.transparent;
@@ -96,49 +100,57 @@ class CustomButton extends StatelessWidget {
         child: InkWell(
           onTap: (enabled && !isLoading) ? onTap : null,
           borderRadius: effectiveRadius,
-          child: Container(
-            width: width,
-            padding: padding ?? EdgeInsets.symmetric(horizontal: 16.w),
-            height: height ?? 52.h,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: bg,
-              borderRadius: effectiveRadius,
-              border: border,
-              boxShadow: boxShadow,
-            ),
-            child: AnimatedSwitcher(
-              duration: AppMotion.fast,
-              child: isLoading
-                  ? RSizedBox(
-                      key: const ValueKey('loading'),
-                      width: 24.w,
-                      height: 24.h,
-                      child: const Mal3abakLoadingWidget(),
-                    )
-                  : Row(
-                      key: const ValueKey('content'),
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (icon != null) ...[icon!, vSpace(8)],
-                        // Shrinks a long label to fit instead of overflowing.
-                        Flexible(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              text,
-                              maxLines: 1,
-                              style:
-                                  textStyle ??
-                                  AppTextStyles.font16SemiBold.copyWith(
-                                    color: fg,
-                                  ),
+          child: CustomPaint(
+            painter: dashedBorder
+                ? _DashedButtonBorderPainter(
+                    color: borderColor ?? AppColors.borderInput,
+                    borderRadius: effectiveRadius,
+                  )
+                : null,
+            child: Container(
+              width: width,
+              padding: padding ?? EdgeInsets.symmetric(horizontal: 16.w),
+              height: height ?? 52.h,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: bg,
+                borderRadius: effectiveRadius,
+                border: border,
+                boxShadow: boxShadow,
+              ),
+              child: AnimatedSwitcher(
+                duration: AppMotion.fast,
+                child: isLoading
+                    ? RSizedBox(
+                        key: const ValueKey('loading'),
+                        width: 24.w,
+                        height: 24.h,
+                        child: const Mal3abakLoadingWidget(),
+                      )
+                    : Row(
+                        key: const ValueKey('content'),
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          if (icon != null) ...[icon!, vSpace(8)],
+                          // Shrinks a long label to fit instead of overflowing.
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                text,
+                                maxLines: 1,
+                                style:
+                                    textStyle ??
+                                    AppTextStyles.font16SemiBold.copyWith(
+                                      color: fg,
+                                    ),
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
+                        ],
+                      ),
+              ),
             ),
           ),
         ),
@@ -147,4 +159,36 @@ class CustomButton extends StatelessWidget {
 
     return animateIn ? FadeSlideInWidget(child: button) : button;
   }
+}
+
+class _DashedButtonBorderPainter extends CustomPainter {
+  const _DashedButtonBorderPainter({
+    required this.color,
+    required this.borderRadius,
+  });
+
+  final Color color;
+  final BorderRadius borderRadius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final path = Path()..addRRect(borderRadius.toRRect(rect).deflate(0.7));
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4;
+    for (final metric in path.computeMetrics()) {
+      var distance = 0.0;
+      while (distance < metric.length) {
+        final end = (distance + 6).clamp(0.0, metric.length);
+        canvas.drawPath(metric.extractPath(distance, end), paint);
+        distance = end + 4;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedButtonBorderPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.borderRadius != borderRadius;
 }

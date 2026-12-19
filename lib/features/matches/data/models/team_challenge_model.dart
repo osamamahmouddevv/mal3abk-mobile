@@ -42,6 +42,7 @@ class TeamChallengeModel {
     required this.isMyTurn,
     this.declinedReason,
     this.matchId,
+    this.isPitchBooked = false,
   });
 
   final String id;
@@ -60,6 +61,9 @@ class TeamChallengeModel {
   final bool isMyTurn;
   final String? declinedReason;
   final String? matchId;
+
+  @JsonKey(defaultValue: false)
+  final bool isPitchBooked;
 
   bool get isOpen =>
       status == ChallengeStatus.pending ||

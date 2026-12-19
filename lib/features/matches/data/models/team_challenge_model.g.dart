@@ -28,6 +28,7 @@ TeamChallengeModel _$TeamChallengeModelFromJson(Map<String, dynamic> json) =>
       isMyTurn: json['isMyTurn'] as bool,
       declinedReason: json['declinedReason'] as String?,
       matchId: json['matchId'] as String?,
+      isPitchBooked: json['isPitchBooked'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$TeamChallengeModelToJson(TeamChallengeModel instance) =>
@@ -48,6 +49,7 @@ Map<String, dynamic> _$TeamChallengeModelToJson(TeamChallengeModel instance) =>
       'isMyTurn': instance.isMyTurn,
       'declinedReason': instance.declinedReason,
       'matchId': instance.matchId,
+      'isPitchBooked': instance.isPitchBooked,
     };
 
 const _$ChallengeStatusEnumMap = {

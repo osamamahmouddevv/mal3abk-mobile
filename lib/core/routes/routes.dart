@@ -29,6 +29,7 @@ class AppRoutes {
 
   static const String myTeams = '/my-teams';
   static const String teamProfile = '/team-profile';
+  static const String editTeamProfile = '/team-profile/edit';
   static const String teamChat = '/team-chat';
   static const String teamDirectChat = '/team-direct-chat';
   static const String globalChat = '/global-chat';

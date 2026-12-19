@@ -1,4 +1,3 @@
-import 'package:add_2_calendar/add_2_calendar.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -40,21 +39,20 @@ class BookingPassActionsWidget extends StatelessWidget {
       }
     }
 
-    Future<void> addToCalendar() async {
+    Future<void> callVenue() async {
       HapticFeedback.selectionClick();
-      await Add2Calendar.addEvent2Cal(
-        Event(
-          title: title,
-          description: 'booking.pass.calendar_note'.tr(
-            context: context,
-            args: [booking.reference],
-          ),
-          location: venue?.address,
-          startDate: booking.startAt,
-          endDate: booking.endAt,
-          timeZone: 'Africa/Cairo',
-        ),
+      final phone = venue?.phoneNumber?.trim();
+      if (phone == null || phone.isEmpty) return;
+      final opened = await launchUrl(
+        Uri(scheme: 'tel', path: phone),
+        mode: LaunchMode.externalApplication,
       );
+      if (!opened && context.mounted) {
+        AppTopSnackBar.showError(
+          context,
+          'booking.details.call_unavailable'.tr(context: context),
+        );
+      }
     }
 
     Future<void> share() async {
@@ -72,7 +70,8 @@ class BookingPassActionsWidget extends StatelessWidget {
     final actions = [
       if (venue?.hasLocation ?? false)
         (AppAssets.icDirections, 'directions', directions),
-      (AppAssets.icCalendar, 'calendar', addToCalendar),
+      if (venue?.phoneNumber?.isNotEmpty ?? false)
+        (AppAssets.icPhone, 'call', callVenue),
       (AppAssets.icShare, 'share', share),
     ];
 
@@ -83,7 +82,7 @@ class BookingPassActionsWidget extends StatelessWidget {
           Expanded(
             child: BookingQuickActionWidget(
               iconAsset: icon,
-              label: 'booking.pass.$key'.tr(context: context),
+              label: 'booking.details.$key'.tr(context: context),
               onTap: onTap,
             ),
           ),

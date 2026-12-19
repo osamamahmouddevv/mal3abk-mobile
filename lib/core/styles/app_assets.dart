@@ -53,6 +53,8 @@ class AppAssets {
   static const String icBell = 'assets/images/svgs/ic-bell.svg';
   static const String homeHeroPattern =
       'assets/images/svgs/home-hero-pattern.svg';
+  static const String homeSoccerBall =
+      'assets/images/svgs/home-soccer-ball.svg';
   static const String icCalendar = 'assets/images/svgs/ic-calendar.svg';
   static const String icCalendarWhite =
       'assets/images/svgs/ic-calendar-white.svg';

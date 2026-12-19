@@ -15,9 +15,9 @@ import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../../chat/presentation/screens/team_chat_screen.dart';
-import '../../../teams/data/models/team_profile_model.dart';
 import '../../data/models/send_challenge_request_body.dart';
 import '../../domain/challenge_venue_choice.dart';
+import '../models/team_challenge_opponent.dart';
 import '../cubit/send_challenge_cubit.dart';
 import '../cubit/team_availability_cubit.dart';
 import '../widgets/challenge_schedule_picker_widget.dart';
@@ -30,7 +30,7 @@ import '../widgets/team_matchup_header_widget.dart';
 class ChallengeTeamScreen extends HookWidget {
   const ChallengeTeamScreen({required this.opponent, super.key});
 
-  final TeamProfileModel opponent;
+  final TeamChallengeOpponent opponent;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +60,7 @@ class ChallengeTeamScreen extends HookWidget {
     }, [myTeamId.value, day.value, duration.value]);
 
     final kickOffUtc = CairoTime.toUtc(day.value, hour.value);
-    final rank = opponent.stats.rank;
+    final rank = opponent.rank;
     final summary = [
       CairoTime.dayAndTime(kickOffUtc, lang),
       'matches.minutes'.tr(
@@ -261,7 +261,7 @@ class _TeamAvailabilityCard extends StatelessWidget {
           ],
         ),
         TeamAvailabilityError(:final message) => Text(
-          message,
+          message.tr(),
           style: AppTextStyles.font13Regular.copyWith(color: AppColors.redText),
         ),
         _ => const SizedBox.shrink(),

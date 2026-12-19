@@ -3,9 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/extensions/app_display_extensions.dart';
+import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/utils/media_url.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
+import '../../../explore/presentation/screens/photo_gallery_screen.dart';
 import '../../data/models/team_profile_model.dart';
 import '../cubit/team_action_cubit.dart';
 import 'team_member_options_sheet_widget.dart';
@@ -39,6 +42,15 @@ class TeamMembersCardWidget extends StatelessWidget {
                 ),
               ].join(' · '),
               isCaptain: member.isCaptain,
+              avatarUrl: MediaUrl.resolve(member.avatarUrl),
+              onAvatarTap: () {
+                final avatarUrl = MediaUrl.resolve(member.avatarUrl);
+                if (avatarUrl == null) return;
+                Navigator.of(context).pushNamed(
+                  AppRoutes.photoGallery,
+                  arguments: PhotoGalleryArgs(photos: [avatarUrl]),
+                );
+              },
               onOptions:
                   member.isCaptain ||
                       (!profile.isCaptain && member.isViceCaptain)

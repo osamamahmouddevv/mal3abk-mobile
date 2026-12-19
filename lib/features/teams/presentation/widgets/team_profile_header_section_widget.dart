@@ -1,11 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/extensions/place_name_extension.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../data/models/team_profile_model.dart';
+import '../../../../core/routes/routes.dart';
+import '../cubit/team_dashboard_cubit.dart';
 import 'team_profile_hero_widget.dart';
 import 'team_stats_grid_widget.dart';
 
@@ -25,12 +28,9 @@ class TeamProfileHeaderSectionWidget extends StatelessWidget {
       children: [
         TeamProfileHeroWidget(
           initials: profile.name.initials,
-          avatarColor: profile.isCallerMember
-              ? AppColors.brandRed
-              : AppColors.white,
-          avatarTextColor: profile.isCallerMember
-              ? AppColors.white
-              : AppColors.brandNavy,
+          avatarColor: AppColors.teamColorFromHex(profile.teamColor),
+          avatarTextColor: AppColors.white,
+          logoUrl: profile.logoUrl,
           name: profile.name,
           meta: 'teams.profile.meta'.tr(
             context: context,
@@ -50,6 +50,17 @@ class TeamProfileHeaderSectionWidget extends StatelessWidget {
                 )
               : 'teams.profile.unranked'.tr(context: context),
           rankedBadge: ranked,
+          onEdit: profile.isLeader
+              ? () async {
+                  final updated = await Navigator.of(context).pushNamed<bool>(
+                    AppRoutes.editTeamProfile,
+                    arguments: profile,
+                  );
+                  if (updated == true && context.mounted) {
+                    context.read<TeamDashboardCubit>().load(profile.id);
+                  }
+                }
+              : null,
         ),
         Padding(
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),

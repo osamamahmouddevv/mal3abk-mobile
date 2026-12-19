@@ -11,6 +11,7 @@ class BookingDetailRowWidget extends StatelessWidget {
     super.key,
     this.isBold = false,
     this.valueStyle,
+    this.valueTrailing,
   });
 
   final String label;
@@ -21,6 +22,7 @@ class BookingDetailRowWidget extends StatelessWidget {
 
   /// Overrides the value style (e.g. semi-bold time, bold deposit).
   final TextStyle? valueStyle;
+  final Widget? valueTrailing;
 
   @override
   Widget build(BuildContext context) {
@@ -36,18 +38,29 @@ class BookingDetailRowWidget extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 1,
-              style:
-                  valueStyle ??
-                  (isBold
-                      ? AppTextStyles.font15Bold
-                      : AppTextStyles.font14Regular.copyWith(
-                          color: AppColors.textPrimary,
-                        )),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Flexible(
+                  child: Text(
+                    value,
+                    textAlign: TextAlign.end,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    style:
+                        valueStyle ??
+                        (isBold
+                            ? AppTextStyles.font15Bold
+                            : AppTextStyles.font14Regular.copyWith(
+                                color: AppColors.textPrimary,
+                              )),
+                  ),
+                ),
+                if (valueTrailing case final trailing?) ...[
+                  SizedBox(width: 8.w),
+                  trailing,
+                ],
+              ],
             ),
           ),
         ],

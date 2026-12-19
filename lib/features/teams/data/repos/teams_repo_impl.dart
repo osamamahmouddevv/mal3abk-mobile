@@ -1,5 +1,13 @@
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+
 import '../../../../core/network/api_failure_mapper.dart';
 import '../../../../core/network/api_result.dart';
+import '../../../../core/network/app_api_failure.dart';
+import '../../../../core/utils/image_sanitizer.dart';
+import '../../../profile/data/apis/profile_api_service.dart';
+import '../../../profile/data/models/create_upload_request_body.dart';
 import '../../domain/repos/teams_repo.dart';
 import '../apis/teams_api_service.dart';
 import '../models/accept_team_invitation_request_body.dart';
@@ -21,14 +29,22 @@ import '../models/transfer_captaincy_request_body.dart';
 import '../models/respond_captaincy_offer_request_body.dart';
 import '../models/update_member_role_request_body.dart';
 import '../models/update_team_settings_request_body.dart';
+import '../models/update_team_profile_request_body.dart';
 import '../models/team_discovery_filters.dart';
 
 class TeamsRepoImpl implements TeamsRepo {
-  TeamsRepoImpl({required this.teamsApiService});
+  TeamsRepoImpl({
+    required this.teamsApiService,
+    this.dio,
+    this.profileApiService,
+  });
 
   static const int pendingJoinRequestStatus = 1;
 
   final TeamsApiService teamsApiService;
+  final Dio? dio;
+  final ProfileApiService? profileApiService;
+  final ImageSanitizer imageSanitizer = const ImageSanitizer();
 
   @override
   Future<ApiResult<List<TeamSummaryModel>>> getMyTeams() async {
@@ -115,11 +131,88 @@ class TeamsRepoImpl implements TeamsRepo {
   }
 
   @override
+  Future<ApiResult<void>> submitFairPlayReport(
+    String reportedTeamId, {
+    required String reporterTeamId,
+    required int category,
+    required String description,
+    String? challengeId,
+  }) async {
+    try {
+      final body = <String, dynamic>{
+        'reporterTeamId': reporterTeamId,
+        'category': category,
+        'description': description,
+      };
+      if (challengeId != null) body['challengeId'] = challengeId;
+      await teamsApiService.submitFairPlayReport(reportedTeamId, body);
+      return const ApiResult.success(null);
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<void>> updateTeamProfile(
+    String teamId,
+    UpdateTeamProfileRequestBody body,
+  ) async {
+    try {
+      await teamsApiService.updateTeamProfile(teamId, body);
+      return const ApiResult.success(null);
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
   Future<ApiResult<TeamDetailModel>> createTeam(
     CreateTeamRequestBody body,
   ) async {
     try {
       return ApiResult.success(await teamsApiService.createTeam(body));
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
+  Future<ApiResult<String>> uploadTeamLogo(Uint8List bytes) async {
+    try {
+      final clean = await imageSanitizer.sanitize(bytes);
+      if (clean == null) {
+        return const ApiResult.failure(
+          AppApiFailure(message: 'errors.media.invalid_image'),
+        );
+      }
+      final uploadApi = profileApiService;
+      final uploadDio = dio;
+      if (uploadApi == null || uploadDio == null) {
+        return const ApiResult.failure(
+          AppApiFailure(message: 'errors.unknown'),
+        );
+      }
+      final ticket = await uploadApi.createUpload(
+        const CreateUploadRequestBody(purpose: MediaPurpose.teamLogo),
+      );
+      if (ticket.maxBytes != null && clean.length > ticket.maxBytes!) {
+        return const ApiResult.failure(
+          AppApiFailure(message: 'errors.media.too_large'),
+        );
+      }
+      await uploadDio.put<void>(
+        ticket.uploadUrl.startsWith('/') || ticket.uploadUrl.startsWith('http')
+            ? ticket.uploadUrl
+            : '/${ticket.uploadUrl}',
+        data: clean,
+        options: Options(
+          headers: {
+            Headers.contentTypeHeader: ImageSanitizer.contentType,
+            Headers.contentLengthHeader: clean.length,
+          },
+        ),
+      );
+      return ApiResult.success(ticket.mediaId);
     } catch (e, st) {
       return ApiResult.failure(ApiFailureMapper.map(e, st));
     }

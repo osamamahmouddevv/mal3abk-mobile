@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/network/api_result.dart';
+import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../data/repos/reviews_repo.dart';
 
 class SubmitVenueReviewScreen extends StatefulWidget {
@@ -30,7 +32,7 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('قيّم الملعب')),
+    appBar: AppBar(title: Text('reviews.submit.title'.tr())),
     body: Padding(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -38,7 +40,7 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen> {
         children: [
           Text(widget.venueName, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 24),
-          const Text('تقييمك يساعد لاعبين تانيين يختاروا صح'),
+          Text('reviews.submit.help'.tr()),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -59,9 +61,9 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen> {
             controller: comment,
             maxLength: 500,
             maxLines: 4,
-            decoration: const InputDecoration(
-              labelText: 'تعليق (اختياري)',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: 'reviews.submit.comment_hint'.tr(),
+              border: const OutlineInputBorder(),
             ),
           ),
           const Spacer(),
@@ -69,7 +71,9 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen> {
             width: double.infinity,
             child: FilledButton(
               onPressed: rating == 0 || sending ? null : _submit,
-              child: Text(sending ? 'جاري الإرسال...' : 'إرسال التقييم'),
+              child: Text(
+                sending ? 'common.sending'.tr() : 'reviews.submit.send'.tr(),
+              ),
             ),
           ),
         ],
@@ -87,15 +91,11 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen> {
     if (!mounted) return;
     switch (result) {
       case Success():
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('تم إرسال تقييمك للمراجعة')),
-        );
+        AppTopSnackBar.showSuccess(context, 'reviews.submit.success'.tr());
         Navigator.pop(context, true);
       case ApiFailure(failure: final failure):
         setState(() => sending = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(failure.message)));
+        AppTopSnackBar.showError(context, failure.message);
     }
   }
 }

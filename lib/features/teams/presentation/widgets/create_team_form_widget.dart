@@ -11,7 +11,6 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/bottom_action_bar_widget.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
-import '../../../../core/widgets/initials_avatar_widget.dart';
 import '../../../../core/widgets/plain_note_box_widget.dart';
 import '../../../../core/widgets/radio_option_card_widget.dart';
 import '../../../reference/data/models/governorate_model.dart';
@@ -20,6 +19,7 @@ import '../../data/models/create_team_request_body.dart';
 import '../cubit/create_team_cubit.dart';
 import '../cubit/team_name_availability_cubit.dart';
 import 'create_team_submit_bloc_builder.dart';
+import 'create_team_logo_picker_widget.dart';
 import 'team_age_range_picker_widget.dart';
 
 class CreateTeamFormWidget extends HookWidget {
@@ -38,6 +38,10 @@ class CreateTeamFormWidget extends HookWidget {
     final maxAge = useMemoized(() => ValueNotifier<int?>(null));
     final selectedGovernorate = useValueListenable(governorate);
     final isPublic = useState(true);
+    final logoBytes = useState<Uint8List?>(null);
+    final selectedTeamColorIndex = useState(
+      AppColors.teamCreationPalette.indexOf(AppColors.brandRed),
+    );
     useEffect(
       () => () {
         governorate.dispose();
@@ -63,15 +67,13 @@ class CreateTeamFormWidget extends HookWidget {
             physics: const BouncingScrollPhysics(),
             padding: EdgeInsets.fromLTRB(16.w, 18.h, 16.w, 18.h),
             children: [
-              Center(
-                child: InitialsAvatarWidget(
-                  initials: name.text.trim().isEmpty ? '؟' : name.text.initials,
-                  color: AppColors.brandRed,
-                  size: 76,
-                  textStyle: AppTextStyles.font22Bold.copyWith(
-                    color: AppColors.white,
-                  ),
-                ),
+              CreateTeamLogoPickerWidget(
+                initials: name.text.trim().isEmpty ? '؟' : name.text.initials,
+                imageBytes: logoBytes.value,
+                selectedColorIndex: selectedTeamColorIndex.value,
+                onPicked: (bytes) => logoBytes.value = bytes,
+                onColorSelected: (index) =>
+                    selectedTeamColorIndex.value = index,
               ),
               hSpace(14),
               Text('${t('name')} *', style: AppTextStyles.font14SemiBold),
@@ -152,8 +154,11 @@ class CreateTeamFormWidget extends HookWidget {
                 district: area.value,
                 minPreferredAge: minAge.value,
                 maxPreferredAge: maxAge.value,
+                teamColor: AppColors
+                    .teamCreationPaletteHex[selectedTeamColorIndex.value],
               ),
               isPublic: isPublic.value,
+              logoBytes: logoBytes.value,
             ),
           ),
         ),

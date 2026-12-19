@@ -4,6 +4,7 @@ import '../../../../core/network/api_result.dart';
 import '../../../../core/utils/idempotency_keys.dart';
 import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../domain/repos/booking_repo.dart';
+import '../../data/models/player_booking_detail_model.dart';
 import 'cancel_booking_state.dart';
 
 class CancelBookingCubit extends Cubit<CancelBookingState>
@@ -13,10 +14,19 @@ class CancelBookingCubit extends Cubit<CancelBookingState>
 
   final BookingRepo bookingRepo;
   final IdempotencyKeys _keys = IdempotencyKeys();
+  PlayerBookingDetailModel? bookingDetail;
 
   Future<void> loadPreview(String bookingId) async {
     emitIfOpen(const CancelBookingState.loading());
-    final result = await bookingRepo.getCancelPreview(bookingId);
+    bookingDetail = null;
+    final previewFuture = bookingRepo.getCancelPreview(bookingId);
+    final detailFuture = bookingRepo.getBookingDetail(bookingId);
+    final result = await previewFuture;
+    final detailResult = await detailFuture;
+    detailResult.when(
+      success: (detail) => bookingDetail = detail,
+      failure: (_) {},
+    );
     result.when(
       success: (preview) => emitIfOpen(CancelBookingState.ready(preview)),
       failure: (failure) =>

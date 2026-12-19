@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/styles/app_colors.dart';
 import '../../../../core/utils/location_names.dart';
 import '../../../reference/presentation/cubit/governorates_cubit.dart';
 import '../../../reference/presentation/cubit/governorates_state.dart';
@@ -64,7 +65,7 @@ class HomeLocationLabelBlocBuilder extends StatelessWidget {
             key: ValueKey(text),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.font16Bold,
+            style: AppTextStyles.font16Bold.copyWith(color: AppColors.white),
           ),
         );
       },
