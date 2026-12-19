@@ -37,7 +37,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.9'
+          flutter-version: '3.38.5'
           channel: 'stable'
           cache: true
 
@@ -90,14 +90,8 @@ jobs:
           printf 'MAPS_API_KEY = %s\n' "$MAPS_API_KEY_IOS" > ios/Flutter/Secrets.xcconfig
 
       - name: Install Dependencies
-        env:
-          TARGET_FLAVOR: ${{ github.event.inputs.target || 'dev' }}
         run: |
-          if [ "$TARGET_FLAVOR" = "prod" ]; then
-            shorebird flutter pub get
-          else
-            flutter pub get
-          fi
+          flutter pub get
           cd ios
           pod repo update
 
