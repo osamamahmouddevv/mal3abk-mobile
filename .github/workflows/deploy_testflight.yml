@@ -12,7 +12,7 @@ on:
           - dev
           - prod
       build_number:
-        description: 'Build Number (leave empty for automatic github.run_number)'
+        description: 'Production: use a build number above the latest TestFlight build'
         required: false
         default: ''
 
@@ -39,6 +39,12 @@ jobs:
         with:
           flutter-version: '3.44.9'
           channel: 'stable'
+          cache: true
+
+      - name: Set up Shorebird for production
+        if: github.event.inputs.target == 'prod'
+        uses: shorebirdtech/setup-shorebird@v1
+        with:
           cache: true
 
       - name: Install Apple Certificates & Provisioning Profile
@@ -84,26 +90,50 @@ jobs:
           printf 'MAPS_API_KEY = %s\n' "$MAPS_API_KEY_IOS" > ios/Flutter/Secrets.xcconfig
 
       - name: Install Dependencies
+        env:
+          TARGET_FLAVOR: ${{ github.event.inputs.target || 'dev' }}
         run: |
-          flutter pub get
+          if [ "$TARGET_FLAVOR" = "prod" ]; then
+            shorebird flutter pub get
+          else
+            flutter pub get
+          fi
           cd ios
           pod repo update
 
       - name: Build IPA for App Store / TestFlight
         id: build_ipa
+        env:
+          TARGET_FLAVOR: ${{ github.event.inputs.target || 'dev' }}
+          REQUESTED_BUILD_NUMBER: ${{ github.event.inputs.build_number || '' }}
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
         run: |
-          if [ -n "${{ github.event.inputs.build_number }}" ]; then
-            BUILD_NUM="${{ github.event.inputs.build_number }}"
+          if [ -n "$REQUESTED_BUILD_NUMBER" ]; then
+            BUILD_NUM="$REQUESTED_BUILD_NUMBER"
           else
-            PUBSPEC_BUILD=$(grep '^version:' pubspec.yaml | sed -n 's/.*+\([0-9]*\)/\1/p')
-            BUILD_NUM="${PUBSPEC_BUILD:-14}"
+            if [ "$TARGET_FLAVOR" = "prod" ]; then
+              echo "::error::Enter a production build number higher than the latest TestFlight build."
+              exit 1
+            fi
+            BUILD_NUM=$((1 + ${{ github.run_number }}))
           fi
           echo "build_num=$BUILD_NUM" >> $GITHUB_OUTPUT
-          TARGET_FLAVOR="${{ github.event.inputs.target || 'dev' }}"
           echo "target_flavor=$TARGET_FLAVOR" >> $GITHUB_OUTPUT
           ENTRYPOINT="lib/main_${TARGET_FLAVOR}.dart"
-          echo "Building TestFlight IPA targeting: $ENTRYPOINT"
-          flutter build ipa --release -t "$ENTRYPOINT" --build-number="$BUILD_NUM" --export-options-plist=ios/ExportOptions.plist --obfuscate --split-debug-info=build/symbols
+          if [ "$TARGET_FLAVOR" = "prod" ]; then
+            if [ -z "$SHOREBIRD_TOKEN" ]; then
+              echo "::error::Add SHOREBIRD_TOKEN to GitHub Actions secrets before a production Shorebird release."
+              exit 1
+            fi
+            echo "Building Shorebird production release targeting: $ENTRYPOINT"
+            shorebird release ios --target "$ENTRYPOINT" --flutter-version 3.38.5 \
+              --build-number="$BUILD_NUM" --export-method app-store \
+              --export-options-plist=ios/ExportOptions.plist --obfuscate --split-debug-info=build/symbols
+          else
+            echo "Building standard TestFlight IPA targeting: $ENTRYPOINT"
+            flutter build ipa --release -t "$ENTRYPOINT" --build-number="$BUILD_NUM" \
+              --export-options-plist=ios/ExportOptions.plist --obfuscate --split-debug-info=build/symbols
+          fi
 
       - name: Upload IPA to TestFlight
         env:

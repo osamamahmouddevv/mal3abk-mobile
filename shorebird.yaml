@@ -1,0 +1,4 @@
+# Shorebird app used by the production Android flavor and iOS bundle.
+app_id: 6822c31c-749b-4500-8538-02432c18db43
+flavors:
+  prod: 6822c31c-749b-4500-8538-02432c18db43
