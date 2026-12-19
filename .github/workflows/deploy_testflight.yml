@@ -37,7 +37,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.38.5'
+          flutter-version: '3.41.2'
           channel: 'stable'
           cache: true
 
@@ -120,7 +120,7 @@ jobs:
               exit 1
             fi
             echo "Building Shorebird production release targeting: $ENTRYPOINT"
-            shorebird release ios --target "$ENTRYPOINT" --flutter-version 3.38.5 \
+            shorebird release ios --target "$ENTRYPOINT" --flutter-version 3.41.2 \
               --build-number="$BUILD_NUM" --export-method app-store \
               --export-options-plist=ios/ExportOptions.plist --obfuscate --split-debug-info=build/symbols
           else
