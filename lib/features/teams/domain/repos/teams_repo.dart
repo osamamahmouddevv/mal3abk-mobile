@@ -33,6 +33,13 @@ abstract class TeamsRepo {
   });
   Future<ApiResult<TeamDetailModel>> getTeam(String teamId);
   Future<ApiResult<TeamProfileModel>> getTeamProfile(String teamId);
+  Future<ApiResult<void>> submitFairPlayReport(
+    String reportedTeamId, {
+    required String reporterTeamId,
+    required int category,
+    required String description,
+    String? challengeId,
+  });
   Future<ApiResult<void>> updateTeamProfile(
     String teamId,
     UpdateTeamProfileRequestBody body,

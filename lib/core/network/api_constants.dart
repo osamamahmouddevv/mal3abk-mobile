@@ -182,6 +182,7 @@ class ApiConstants {
   static const String teamNameAvailability = '/api/v1/teams/name-availability';
   static const String teamDetail = '/api/v1/teams/{id}';
   static const String teamProfile = '/api/v1/teams/{id}/profile';
+  static const String teamFairPlayReport = '/api/v1/teams/{id}/report';
   static const String updateTeamProfile = '/api/v1/teams/{id}/profile';
   static const String teamTactics = '/api/v1/teams/{id}/tactics';
   static const String acceptTeamInvitation = '/api/v1/teams/invitations/accept';

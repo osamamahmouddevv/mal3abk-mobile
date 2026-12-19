@@ -13,6 +13,19 @@ class GetChallengeDetailsUseCase {
   final MatchesRepo matchesRepo;
   final TeamsRepo teamsRepo;
 
+  Future<ApiResult<void>> reportDepositCommitmentIssue({
+    required String reporterTeamId,
+    required String reportedTeamId,
+    required String challengeId,
+    required String description,
+  }) => teamsRepo.submitFairPlayReport(
+    reportedTeamId,
+    reporterTeamId: reporterTeamId,
+    category: 6,
+    description: description,
+    challengeId: challengeId,
+  );
+
   Future<ApiResult<ChallengeDetailsModel>> call(String challengeId) async {
     final (challengeResult, myTeamsResult) = await (
       matchesRepo.getChallenge(challengeId),

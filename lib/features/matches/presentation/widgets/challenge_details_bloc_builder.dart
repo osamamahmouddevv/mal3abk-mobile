@@ -18,6 +18,7 @@ import 'match_progress_widget.dart';
 import 'team_matchup_header_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
 import 'challenge_history_card_widget.dart';
+import 'deposit_commitment_report_button.dart';
 
 class ChallengeDetailsBlocBuilder extends StatelessWidget {
   const ChallengeDetailsBlocBuilder({required this.challengeId, super.key});
@@ -90,6 +91,16 @@ class ChallengeDetailsBlocBuilder extends StatelessWidget {
                   hSpace(14),
                 ],
                 ChallengeInfoCardWidget(challenge: details.challenge),
+                if (details.challenge.status == ChallengeStatus.accepted &&
+                    details.myTeam?.isLeader == true) ...[
+                  hSpace(12),
+                  DepositCommitmentReportButton(
+                    challengeId: details.challenge.id,
+                    reporterTeamId: details.myTeam!.id,
+                    challengerTeamId: details.challenge.challengerTeamId,
+                    challengedTeamId: details.challenge.challengedTeamId,
+                  ),
+                ],
               ],
             ),
           ),

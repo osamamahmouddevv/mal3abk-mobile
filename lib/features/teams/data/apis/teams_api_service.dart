@@ -62,6 +62,12 @@ abstract class TeamsApiService {
   @GET(ApiConstants.teamProfile)
   Future<TeamProfileModel> getTeamProfile(@Path('id') String teamId);
 
+  @POST(ApiConstants.teamFairPlayReport)
+  Future<void> submitFairPlayReport(
+    @Path('id') String reportedTeamId,
+    @Body() Map<String, dynamic> body,
+  );
+
   @PUT(ApiConstants.updateTeamProfile)
   Future<void> updateTeamProfile(
     @Path('id') String teamId,

@@ -12,6 +12,18 @@ class ChallengeDetailsCubit extends Cubit<ChallengeDetailsState>
 
   final GetChallengeDetailsUseCase getChallengeDetailsUseCase;
 
+  Future<ApiResult<void>> reportDepositCommitmentIssue({
+    required String reporterTeamId,
+    required String reportedTeamId,
+    required String challengeId,
+    required String description,
+  }) => getChallengeDetailsUseCase.reportDepositCommitmentIssue(
+    reporterTeamId: reporterTeamId,
+    reportedTeamId: reportedTeamId,
+    challengeId: challengeId,
+    description: description,
+  );
+
   Future<void> load(String challengeId) async {
     if (state is! ChallengeDetailsSuccess) {
       emitIfOpen(const ChallengeDetailsState.loading());

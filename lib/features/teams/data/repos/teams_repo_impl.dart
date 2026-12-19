@@ -131,6 +131,28 @@ class TeamsRepoImpl implements TeamsRepo {
   }
 
   @override
+  Future<ApiResult<void>> submitFairPlayReport(
+    String reportedTeamId, {
+    required String reporterTeamId,
+    required int category,
+    required String description,
+    String? challengeId,
+  }) async {
+    try {
+      final body = <String, dynamic>{
+        'reporterTeamId': reporterTeamId,
+        'category': category,
+        'description': description,
+      };
+      if (challengeId != null) body['challengeId'] = challengeId;
+      await teamsApiService.submitFairPlayReport(reportedTeamId, body);
+      return const ApiResult.success(null);
+    } catch (e, st) {
+      return ApiResult.failure(ApiFailureMapper.map(e, st));
+    }
+  }
+
+  @override
   Future<ApiResult<void>> updateTeamProfile(
     String teamId,
     UpdateTeamProfileRequestBody body,
