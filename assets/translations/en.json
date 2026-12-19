@@ -29,15 +29,24 @@
       "now": "Just now",
       "minutes": {
         "one": "1 min ago",
-        "other": "{} min ago"
+        "other": "{} min ago",
+        "two": "2 min",
+        "few": "{} min",
+        "many": "{} min"
       },
       "hours": {
         "one": "1 hour ago",
-        "other": "{} hours ago"
+        "other": "{} hours ago",
+        "two": "2 hours",
+        "few": "{} hours",
+        "many": "{} hours"
       },
       "days": {
         "one": "Yesterday",
-        "other": "{} days ago"
+        "other": "{} days ago",
+        "two": "2 days",
+        "few": "{} days",
+        "many": "{} days"
       }
     },
     "resend_in": "You can request a new code in {}",
@@ -52,7 +61,9 @@
       "avatar_subtitle": "A clear photo of your face helps teammates recognise you.",
       "proof_title": "Transfer receipt",
       "proof_subtitle": "Make sure the amount and transaction number are readable."
-    }
+    },
+    "back_to_home": "Back to home",
+    "venue": "venue"
   },
   "offline": {
     "showing_saved": "No internet. Last updated: {}. Times may have changed.",
@@ -705,7 +716,8 @@
       "t1": "Tue 29 · 4:10 PM",
       "t2": "Tue 29 · 4:22 PM",
       "t3": "Tue 29 · 5:05 PM",
-      "cancel": "Cancel booking"
+      "cancel": "Cancel booking",
+      "receipt_uploaded": "Receipt uploaded at {}"
     },
     "amount_200": "200 EGP",
     "amount_70": "70 EGP",
@@ -848,16 +860,16 @@
       "result_loss": "Lost",
       "result_unknown_short": "?",
       "result_unknown": "Unknown result",
-    "filters": "Filters",
-    "filters_title": "Filter teams",
-    "location": "Location",
-    "age_filter": "Age range",
-    "rating_filter": "Minimum rating",
-    "any_rating": "Any rating",
-    "nearest": "Teams nearest to me",
-    "apply_filters": "Apply filters",
-    "clear_filters": "Clear filters",
-    "age_range_value": "Ages {} - {}",
+      "filters": "Filters",
+      "filters_title": "Filter teams",
+      "location": "Location",
+      "age_filter": "Age range",
+      "rating_filter": "Minimum rating",
+      "any_rating": "Any rating",
+      "nearest": "Teams nearest to me",
+      "apply_filters": "Apply filters",
+      "clear_filters": "Clear filters",
+      "age_range_value": "Ages {} - {}",
       "new_team_hint": "Build your squad and invite friends",
       "join_code_hint": "Got a code from a captain? Use it here",
       "global_chat": "Global chat",
@@ -895,7 +907,8 @@
       "upcoming": "Upcoming matches",
       "vs": "vs {}",
       "pitch_booked": "Pitch booked",
-      "pitch_needs_booking": "Needs booking"
+      "pitch_needs_booking": "Needs booking",
+      "accept_invitation": "Accept invitation"
     },
     "edit_profile": {
       "title": "Edit team details",
@@ -924,8 +937,8 @@
       "bio": "Short bio",
       "bio_hint": "A match every Saturday night. We play for fun but love to win.",
       "area": "Team area",
-    "age_range": "Preferred player age",
-    "age_range_hint": "Choose the team's age range",
+      "age_range": "Preferred player age",
+      "age_range_hint": "Choose the team's age range",
       "visibility": "Who can see the team?",
       "public": "Public",
       "public_sub": "Shows in search and any captain can challenge you",
@@ -1332,6 +1345,9 @@
       "withdraw_reason": "Reason",
       "withdraw_reason_hint": "e.g. we're short of players",
       "withdraw_confirm": "Confirm withdrawal"
+    },
+    "availability": {
+      "load_failed": "Could not load the team availability."
     }
   },
   "profile": {
@@ -1679,20 +1695,15 @@
       },
       "submitted": {
         "title": "Your venue is under review",
-        "body": "Malabak is reviewing your venue (usually within two working days). It shows to players once approved.",
-        "admin_prefix": "",
-        "action": ""
+        "body": "Malabak is reviewing your venue (usually within two working days). It shows to players once approved."
       },
       "suspended": {
         "title": "The venue is suspended",
-        "body": "The venue is hidden and can't be booked until Malabak reactivates it.",
-        "admin_prefix": "",
-        "action": ""
+        "body": "The venue is hidden and can't be booked until Malabak reactivates it."
       },
       "draft": {
         "title": "Venue setup is incomplete",
         "body": "The venue isn't visible to players yet. Finish its details and photos and send it for review.",
-        "admin_prefix": "",
         "action": "Finish setup now"
       }
     },
@@ -2362,7 +2373,6 @@
         "pending_blocks": "If yes, nobody else can book it during review",
         "free_cancel": "before the match",
         "refund": "of the deposit",
-        "no_show": "",
         "late": "After that the venue may give the slot away",
         "reschedule": "before the match"
       },
@@ -2634,6 +2644,53 @@
     "settings_policy_spam": "No spam or unauthorized advertising.",
     "settings_policy_private_data": "Do not share phone numbers or personal data.",
     "settings_policy_report": "Report a message when it breaks the rules.",
-    "settings_done": "Done"
+    "settings_done": "Done",
+    "global_subtitle": "Malabak players from across Egypt",
+    "global_policy_notice": "Be respectful. Messages that break the rules are removed and reviewed.",
+    "global_empty_title": "The chat is empty",
+    "global_empty_subtitle": "Start a useful conversation with players across Egypt.",
+    "typing": "{name} is typing...",
+    "reply_preview": "Reply to {name}: {message}",
+    "message_fallback": "message",
+    "mention_everyone": "Mention the whole team",
+    "team_member_fallback": "Team member",
+    "team_fallback": "team",
+    "member_fallback": "member",
+    "report_sent": "Your report was sent for review.",
+    "report_failed": "Could not send the report.",
+    "direct_subtitle": "Private chat between the captains",
+    "team_subtitle": "Chat with your teammates",
+    "team_empty_title": "Start the conversation",
+    "team_empty_subtitle": "Keep in touch with your teammates.",
+    "direct_title": "Private chat",
+    "team_title": "Team chat",
+    "choose_reaction": "Choose a reaction",
+    "readers_load_failed": "Could not load the readers list.",
+    "readers_title": "Seen by ({count})",
+    "readers_empty": "No one has seen this message yet.",
+    "reader_initial": "P",
+    "reply": "Reply to message",
+    "seen_by_count": "Seen by ({count})",
+    "seen_by": "Seen by",
+    "report_message": "Report message",
+    "settings_moderation_notice": "Messages that break the rules may be removed, and their senders may be restricted by the admins.",
+    "settings_mute_description": "Messages will remain in the chat.",
+    "player_fallback": "Player"
+  },
+  "reviews": {
+    "submit": {
+      "title": "Rate this venue",
+      "help": "Your review helps other players choose the right venue.",
+      "comment_hint": "Comment (optional)",
+      "send": "Submit review",
+      "success": "Your review was sent for review."
+    }
+  },
+  "app_state": {
+    "maintenance_title": "The app is under maintenance",
+    "update_title": "Update required",
+    "maintenance_description": "We are improving the service. We will be back soon; please try again later.",
+    "update_description": "Update Malabak to the latest version for the best experience and to keep your account secure.",
+    "update_action": "Update from the store"
   }
 }
