@@ -1,6 +1,7 @@
 platform :ios, '15.0'
 
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+use_modular_headers!
 
 # FlutterFire 5.1.0 currently asks CocoaPods for Firebase iOS SDK 12.19.3,
 # but that SDK patch is not published to the CocoaPods Specs repository.
