@@ -229,7 +229,7 @@ class _ChatErrorState extends StatelessWidget {
           FilledButton.tonalIcon(
             onPressed: onRetry,
             icon: const Icon(Icons.refresh_rounded),
-            label: const Text('إعادة المحاولة'),
+            label: Text('common.retry'.tr()),
           ),
         ],
       ),
