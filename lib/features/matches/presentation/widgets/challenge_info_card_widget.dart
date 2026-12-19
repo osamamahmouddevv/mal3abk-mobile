@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/extensions/app_display_extensions.dart';
+import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
@@ -20,7 +21,7 @@ class ChallengeInfoCardWidget extends StatelessWidget {
     final lang = context.locale.languageCode;
     String t(String key) => 'matches.challenge.$key'.tr(context: context);
 
-    Widget row(String label, String value) => Padding(
+    Widget row(String label, String value, {Color? valueColor}) => Padding(
       padding: const EdgeInsets.only(top: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,7 +29,10 @@ class ChallengeInfoCardWidget extends StatelessWidget {
           Expanded(child: Text(label, style: AppTextStyles.font12Regular)),
           Expanded(
             flex: 2,
-            child: Text(value, style: AppTextStyles.font13SemiBold),
+            child: Text(
+              value,
+              style: AppTextStyles.font13SemiBold.copyWith(color: valueColor),
+            ),
           ),
         ],
       ),
@@ -57,6 +61,15 @@ class ChallengeInfoCardWidget extends StatelessWidget {
             ),
           ),
           row(t('venue'), challenge.proposedVenueName ?? t('venue_tbd')),
+          if (challenge.status == ChallengeStatus.accepted &&
+              challenge.matchId != null)
+            row(
+              t('pitch_booking'),
+              t(challenge.isPitchBooked ? 'pitch_booked' : 'pitch_not_booked'),
+              valueColor: challenge.isPitchBooked
+                  ? AppColors.successText
+                  : AppColors.redText,
+            ),
           if (challenge.proposedExternalVenue case final venue?) ...[
             hSpace(10),
             ExternalVenueContactWidget(venue: venue),

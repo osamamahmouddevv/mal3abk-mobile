@@ -17,6 +17,9 @@ class TeamMatchupHeaderWidget extends StatelessWidget {
     this.homeCaption,
     this.awayCaption,
     this.score,
+    this.centerTitle,
+    this.centerSubtitle,
+    this.footerText,
   });
 
   final String homeName;
@@ -30,6 +33,9 @@ class TeamMatchupHeaderWidget extends StatelessWidget {
   /// Home and away goals, already in the player's digits: shown on a
   /// split-flap board that flips in, home first.
   final (String, String)? score;
+  final String? centerTitle;
+  final String? centerSubtitle;
+  final String? footerText;
 
   @override
   Widget build(BuildContext context) {
@@ -65,39 +71,88 @@ class TeamMatchupHeaderWidget extends StatelessWidget {
         color: AppColors.brandNavy,
         borderRadius: BorderRadius.circular(20.r),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          side(homeName, homeCaption, AppColors.brandPrimaryLight),
-          Padding(
-            padding: EdgeInsets.only(top: 14.h),
-            child: switch (score) {
-              (final home, final away) => Row(
-                mainAxisSize: MainAxisSize.min,
-                // Same order as the teams around it: home first.
-                children: [
-                  _flap(home),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 6.w),
-                    child: Text(
-                      '–',
-                      style: AppTextStyles.font18Bold.copyWith(
-                        color: AppColors.accentGold,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              side(homeName, homeCaption, AppColors.brandPrimaryLight),
+              Padding(
+                padding: EdgeInsets.only(top: 14.h),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    switch (score) {
+                      (final home, final away) => Row(
+                        mainAxisSize: MainAxisSize.min,
+                        // Same order as the teams around it: home first.
+                        children: [
+                          _flap(home),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 6.w),
+                            child: Text(
+                              '–',
+                              style: AppTextStyles.font18Bold.copyWith(
+                                color: AppColors.accentGold,
+                              ),
+                            ),
+                          ),
+                          _flap(away, delay: const Duration(milliseconds: 140)),
+                        ],
                       ),
-                    ),
-                  ),
-                  _flap(away, delay: const Duration(milliseconds: 140)),
-                ],
-              ),
-              null => Text(
-                center,
-                style: AppTextStyles.font18Bold.copyWith(
-                  color: AppColors.accentGold,
+                      null => Text(
+                        centerTitle ?? center,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.font18Bold.copyWith(
+                          color: AppColors.accentGold,
+                        ),
+                      ),
+                    },
+                    if (centerSubtitle != null) ...[
+                      hSpace(4),
+                      Text(
+                        centerSubtitle!,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.font11Regular.copyWith(
+                          color: AppColors.onNavyMuted,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-            },
+              side(awayName, awayCaption, AppColors.brandRed),
+            ],
           ),
-          side(awayName, awayCaption, AppColors.brandRed),
+          if (footerText != null) ...[
+            hSpace(14),
+            Divider(
+              height: 1,
+              color: AppColors.onNavyMuted.withValues(alpha: .3),
+            ),
+            hSpace(8),
+            Row(
+              children: [
+                Icon(
+                  Icons.place_outlined,
+                  size: 16.r,
+                  color: AppColors.onNavyMuted,
+                ),
+                vSpace(6),
+                Expanded(
+                  child: Text(
+                    footerText!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.font12SemiBold.copyWith(
+                      color: AppColors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );

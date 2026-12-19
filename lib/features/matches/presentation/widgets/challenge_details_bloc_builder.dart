@@ -4,8 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
+import '../../../../core/routes/routes.dart';
 import '../../../../core/widgets/alert_banner_widget.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
+import '../../../chat/presentation/screens/team_chat_screen.dart';
 import '../../data/models/team_challenge_model.dart';
 import '../../domain/match_progress.dart';
 import '../cubit/challenge_details_cubit.dart';
@@ -55,6 +57,25 @@ class ChallengeDetailsBlocBuilder extends StatelessWidget {
                     details.challenge,
                     canRespond: details.canRespond,
                   ),
+                  onPitchChat:
+                      details.challenge.status == ChallengeStatus.accepted &&
+                          details.myTeam != null
+                      ? () {
+                          final challenge = details.challenge;
+                          final otherTeamId =
+                              details.myTeam!.id == challenge.challengerTeamId
+                              ? challenge.challengedTeamId
+                              : challenge.challengerTeamId;
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.teamDirectChat,
+                            arguments: TeamDirectChatArgs(
+                              teamId: details.myTeam!.id,
+                              otherTeamId: otherTeamId,
+                            ),
+                          );
+                        }
+                      : null,
                 ),
                 hSpace(14),
                 ChallengeHistoryCardWidget(challengeId: challengeId),

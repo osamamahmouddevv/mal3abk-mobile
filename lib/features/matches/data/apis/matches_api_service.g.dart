@@ -99,7 +99,10 @@ class _MatchesApiService implements MatchesApiService {
     late List<ChallengeEventModel> _value;
     try {
       _value = _result.data!
-          .map((dynamic i) => ChallengeEventModel.fromJson(i as Map<String, dynamic>))
+          .map(
+            (dynamic i) =>
+                ChallengeEventModel.fromJson(i as Map<String, dynamic>),
+          )
           .toList();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
