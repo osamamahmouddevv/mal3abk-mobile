@@ -69,6 +69,7 @@ PlayerVenueModel _$PlayerVenueModelFromJson(Map<String, dynamic> json) =>
       address: json['address'] as String,
       latitude: (json['latitude'] as num?)?.toDouble(),
       longitude: (json['longitude'] as num?)?.toDouble(),
+      phoneNumber: json['phoneNumber'] as String?,
     );
 
 Map<String, dynamic> _$PlayerVenueModelToJson(PlayerVenueModel instance) =>
@@ -77,6 +78,7 @@ Map<String, dynamic> _$PlayerVenueModelToJson(PlayerVenueModel instance) =>
       'address': instance.address,
       'latitude': instance.latitude,
       'longitude': instance.longitude,
+      'phoneNumber': instance.phoneNumber,
     };
 
 PlayerBookingDetailModel _$PlayerBookingDetailModelFromJson(
@@ -90,6 +92,8 @@ PlayerBookingDetailModel _$PlayerBookingDetailModelFromJson(
   endUtc: json['endUtc'] as String,
   totalPrice: (json['totalPrice'] as num).toDouble(),
   depositAmount: (json['depositAmount'] as num).toDouble(),
+  onlinePaidAmount: (json['onlinePaidAmount'] as num?)?.toDouble() ?? 0,
+  venuePayAmount: (json['venuePayAmount'] as num?)?.toDouble() ?? 0,
   currency: json['currency'] as String,
   status: $enumDecode(
     _$BookingStatusEnumMap,
@@ -133,6 +137,8 @@ Map<String, dynamic> _$PlayerBookingDetailModelToJson(
   'endUtc': instance.endUtc,
   'totalPrice': instance.totalPrice,
   'depositAmount': instance.depositAmount,
+  'onlinePaidAmount': instance.onlinePaidAmount,
+  'venuePayAmount': instance.venuePayAmount,
   'currency': instance.currency,
   'status': _$BookingStatusEnumMap[instance.status]!,
   'holdExpiresAtUtc': instance.holdExpiresAtUtc,

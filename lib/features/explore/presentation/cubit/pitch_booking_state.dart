@@ -59,6 +59,36 @@ class PitchBookingLoaded extends PitchBookingState {
     return availability.pitches.first;
   }
 
+  bool canSelectDuration(int minutes) {
+    final pitch = currentPitch;
+    if (pitch == null) return false;
+    if (selectedSlot case final slot?) {
+      return pitch.canBookDurationFrom(slot, minutes);
+    }
+    return pitch.slots.any(
+      (slot) => slot.isAvailable && pitch.canBookDurationFrom(slot, minutes),
+    );
+  }
+
+  /// Every hourly tile covered by the selected booking is highlighted, so a
+  /// two-hour selection is visible as two selected starts.
+  bool isSlotWithinSelectedDuration(SlotModel slot) {
+    final selected = selectedSlot;
+    if (selected == null) return false;
+
+    final selectedStart = DateTime.tryParse(selected.startUtc)?.toUtc();
+    final selectedEnd = DateTime.tryParse(selected.endUtc)?.toUtc();
+    final candidateStart = DateTime.tryParse(slot.startUtc)?.toUtc();
+    if (selectedStart == null ||
+        selectedEnd == null ||
+        candidateStart == null) {
+      return false;
+    }
+
+    return !candidateStart.isBefore(selectedStart) &&
+        candidateStart.isBefore(selectedEnd);
+  }
+
   /// The current pitch's slots that pass [slotFilter].
   List<SlotModel> get visibleSlots {
     final slots = currentPitch?.slots ?? const <SlotModel>[];
@@ -66,7 +96,7 @@ class PitchBookingLoaded extends PitchBookingState {
       PitchSlotFilter.all => slots,
       PitchSlotFilter.selected => [
         for (final s in slots)
-          if (s.startUtc == selectedSlot?.startUtc) s,
+          if (isSlotWithinSelectedDuration(s)) s,
       ],
       PitchSlotFilter.available => [
         for (final s in slots)

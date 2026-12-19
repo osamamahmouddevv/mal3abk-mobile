@@ -43,6 +43,9 @@ class BookingDetailsCubit extends Cubit<BookingDetailsState>
     );
   }
 
+  Future<ApiResult<String?>> getLatestProofDownloadUrl(String bookingId) =>
+      getBookingDetailUseCase.getLatestProofDownloadUrl(bookingId);
+
   void _reload() {
     final id = _bookingId;
     if (id != null) unawaited(load(id));

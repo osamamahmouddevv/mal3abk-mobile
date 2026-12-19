@@ -49,6 +49,7 @@ PlayerBookingSummaryModel _$PlayerBookingSummaryModelFromJson(
   venueName: json['venueName'] as String?,
   pitchName: json['pitchName'] as String?,
   venueCoverPhotoUrl: json['venueCoverPhotoUrl'] as String?,
+  rejectionReason: json['rejectionReason'] as String?,
 );
 
 Map<String, dynamic> _$PlayerBookingSummaryModelToJson(
@@ -70,6 +71,7 @@ Map<String, dynamic> _$PlayerBookingSummaryModelToJson(
   'venueName': instance.venueName,
   'pitchName': instance.pitchName,
   'venueCoverPhotoUrl': instance.venueCoverPhotoUrl,
+  'rejectionReason': instance.rejectionReason,
 };
 
 const _$BookingStatusEnumMap = {

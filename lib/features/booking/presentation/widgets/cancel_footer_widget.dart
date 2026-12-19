@@ -51,6 +51,7 @@ class CancelFooterWidget extends StatelessWidget {
               textStyle: AppTextStyles.font15Bold.copyWith(
                 color: canConfirm ? AppColors.white : AppColors.mapLabel,
               ),
+              enabled: canConfirm,
               onTap: onConfirm,
             ),
           ),

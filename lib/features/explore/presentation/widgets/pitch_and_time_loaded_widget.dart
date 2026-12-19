@@ -220,7 +220,7 @@ class PitchAndTimeLoadedWidget extends StatelessWidget {
                           lang,
                         ),
                         isBooked: !slot.isAvailable,
-                        isSelected: selected?.startUtc == slot.startUtc,
+                        isSelected: state.isSlotWithinSelectedDuration(slot),
                         isNextDay: DateTime(
                           start.year,
                           start.month,
@@ -250,12 +250,18 @@ class PitchAndTimeLoadedWidget extends StatelessWidget {
               for (final minutes in [60, 120]) ...[
                 if (minutes == 120) vSpace(8),
                 Expanded(
-                  child: SelectableTileWidget(
-                    title: t(minutes == 60 ? 'one_hour' : 'two_hours'),
-                    isSelected: state.selectedDurationMinutes == minutes,
-                    onTap: () => cubit.selectDuration(minutes),
-                    height: 48,
-                    borderRadius: 12,
+                  child: Opacity(
+                    opacity: state.canSelectDuration(minutes) ? 1 : 0.45,
+                    child: IgnorePointer(
+                      ignoring: !state.canSelectDuration(minutes),
+                      child: SelectableTileWidget(
+                        title: t(minutes == 60 ? 'one_hour' : 'two_hours'),
+                        isSelected: state.selectedDurationMinutes == minutes,
+                        onTap: () => cubit.selectDuration(minutes),
+                        height: 48,
+                        borderRadius: 12,
+                      ),
+                    ),
                   ),
                 ),
               ],

@@ -36,6 +36,7 @@ class PitchSlotsModel {
     required this.slotMinutes,
     required this.incrementMinutes,
     this.slots = const [],
+    this.maxDurationMinutes = 180,
   });
 
   final String pitchId;
@@ -43,6 +44,50 @@ class PitchSlotsModel {
   final int slotMinutes;
   final int incrementMinutes;
   final List<SlotModel> slots;
+  final int maxDurationMinutes;
+
+  /// Whether [durationMinutes] can be booked from [startSlot] based on the
+  /// venue's minimum slot length and every availability interval it spans.
+  bool canBookDurationFrom(SlotModel startSlot, int durationMinutes) {
+    if (durationMinutes < slotMinutes ||
+        durationMinutes > maxDurationMinutes ||
+        durationMinutes <= 0 ||
+        slotMinutes <= 0 ||
+        incrementMinutes <= 0 ||
+        durationMinutes % incrementMinutes != 0) {
+      return false;
+    }
+
+    final requestedStart = DateTime.tryParse(startSlot.startUtc)?.toUtc();
+    if (requestedStart == null) return false;
+    final availableStart = slots.where((slot) {
+      final start = DateTime.tryParse(slot.startUtc)?.toUtc();
+      return start != null && start.isAtSameMomentAs(requestedStart);
+    }).firstOrNull;
+    if (availableStart == null || !availableStart.isAvailable) return false;
+    if (durationMinutes == slotMinutes) return true;
+
+    final requestedEnd = requestedStart.add(Duration(minutes: durationMinutes));
+    var cursor = requestedStart;
+    while (cursor.isBefore(requestedEnd)) {
+      final candidate = slots.where((slot) {
+        final start = DateTime.tryParse(slot.startUtc)?.toUtc();
+        return start != null && start.isAtSameMomentAs(cursor);
+      }).firstOrNull;
+      if (candidate == null || !candidate.isAvailable) return false;
+
+      final candidateEnd = DateTime.tryParse(candidate.endUtc)?.toUtc();
+      if (candidateEnd == null) return false;
+      final next = cursor.add(Duration(minutes: incrementMinutes));
+      final requiredCoverageEnd = next.isBefore(requestedEnd)
+          ? next
+          : requestedEnd;
+      if (candidateEnd.isBefore(requiredCoverageEnd)) return false;
+      cursor = next;
+    }
+
+    return true;
+  }
 
   factory PitchSlotsModel.fromJson(Map<String, dynamic> json) =>
       _$PitchSlotsModelFromJson(json);

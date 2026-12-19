@@ -7,7 +7,7 @@ import '../../../../core/styles/app_assets.dart';
 import '../../../../core/widgets/fade_slide_in_widget.dart';
 import '../../../../core/widgets/icon_note_widget.dart';
 import '../../../explore/presentation/cubit/pitch_booking_state.dart';
-import 'booking_policy_card_widget.dart';
+import 'booking_policy_agreement_card_widget.dart';
 import 'booking_review_pitch_card_widget.dart';
 import 'booking_review_quote_section_widget.dart';
 import 'booking_type_selector_widget.dart';
@@ -67,7 +67,7 @@ class BookingReviewBodyWidget extends StatelessWidget {
           text: 'booking.hold_notice'.tr(context: context),
         ),
         hSpace(14),
-        BookingPolicyCardWidget(
+        BookingPolicyAgreementCardWidget(
           agreedToPolicy: agreedToPolicy,
           onChanged: onAgreedChanged,
         ),

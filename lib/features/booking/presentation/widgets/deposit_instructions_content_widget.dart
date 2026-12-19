@@ -29,7 +29,7 @@ class DepositInstructionsContentWidget extends StatelessWidget {
           title: 'booking.deposit.title'.tr(context: context),
         ),
         bottomNavigationBar: DepositInstructionsBottomBarWidget(
-          bookingId: booking.bookingId,
+          booking: booking,
           isExpired: isExpired,
         ),
         body: DepositInstructionsBodyWidget(booking: booking),
