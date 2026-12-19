@@ -56,10 +56,7 @@ class HomeLocationHeaderWidget extends StatelessWidget {
     }
 
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.white,
-        border: Border(bottom: BorderSide(color: AppColors.borderCard)),
-      ),
+      decoration: const BoxDecoration(color: AppColors.brandNavy),
       padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
       child: Row(
         children: [
@@ -78,7 +75,7 @@ class HomeLocationHeaderWidget extends StatelessWidget {
                         width: 40.r,
                         height: 40.r,
                         decoration: const BoxDecoration(
-                          color: AppColors.redLight,
+                          color: AppColors.white10,
                           shape: BoxShape.circle,
                         ),
                         padding: EdgeInsets.all(10.r),
@@ -92,7 +89,7 @@ class HomeLocationHeaderWidget extends StatelessWidget {
                             Text(
                               'home.current_location'.tr(context: context),
                               style: AppTextStyles.font12Regular.copyWith(
-                                color: AppColors.textSecondary,
+                                color: AppColors.onNavyMuted,
                               ),
                             ),
                             hSpace(1),
@@ -105,7 +102,7 @@ class HomeLocationHeaderWidget extends StatelessWidget {
                                 Icon(
                                   Icons.keyboard_arrow_down_rounded,
                                   size: 20.r,
-                                  color: AppColors.brandNavy,
+                                  color: AppColors.white,
                                 ),
                               ],
                             ),

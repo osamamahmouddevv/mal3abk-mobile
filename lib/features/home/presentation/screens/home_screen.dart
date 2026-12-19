@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
@@ -30,114 +31,111 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final padding = EdgeInsets.symmetric(horizontal: 16.w);
 
-    return Scaffold(
-      // White behind the status bar so it continues the white header; the
-      // page colour starts below it.
-      backgroundColor: AppColors.white,
-      body: SafeArea(
-        bottom: false,
-        child: ColoredBox(
-          color: AppColors.pageBackground,
-          child: Column(
-            children: [
-              const HomeLocationHeaderWidget(),
-              Expanded(
-                child: BallRefreshIndicator(
-                  onRefresh: () => Future.wait([
-                    context.read<HomeFeedCubit>().fetchFeed(),
-                    context.read<HomeTeamActivityCubit>().load(),
-                    context.read<MyBookingsCubit>().load(
-                      MyBookingsTab.upcoming,
-                    ),
-                    context.read<ChatUnreadCubit>().load(),
-                    context.read<RecentlyViewedCubit>().load(),
-                  ]),
-                  child: ListView(
-                    physics: const AlwaysScrollableScrollPhysics(
-                      parent: BouncingScrollPhysics(),
-                    ),
-                    padding: EdgeInsets.only(
-                      top: 14.h,
-                      bottom: 16.h + MediaQuery.paddingOf(context).bottom,
-                    ),
-                    children: [
-                      FadeSlideInWidget(
-                        child: Padding(
-                          padding: padding,
-                          child: const HomeHeroSearchCardWidget(),
-                        ),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: AppColors.brandNavy,
+        body: SafeArea(
+          bottom: false,
+          child: ColoredBox(
+            color: AppColors.pageBackground,
+            child: Column(
+              children: [
+                const HomeLocationHeaderWidget(),
+                Expanded(
+                  child: BallRefreshIndicator(
+                    onRefresh: () => Future.wait([
+                      context.read<HomeFeedCubit>().fetchFeed(),
+                      context.read<HomeTeamActivityCubit>().load(),
+                      context.read<MyBookingsCubit>().load(
+                        MyBookingsTab.upcoming,
                       ),
-                      FadeSlideInWidget(
-                        index: 1,
-                        child: Padding(
-                          padding: padding,
-                          child: const HomeUpcomingBookingBlocBuilder(),
-                        ),
+                      context.read<ChatUnreadCubit>().load(),
+                      context.read<RecentlyViewedCubit>().load(),
+                    ]),
+                    child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(
+                        parent: BouncingScrollPhysics(),
                       ),
-                      FadeSlideInWidget(
-                        index: 2,
-                        child: Padding(
-                          padding: EdgeInsets.only(top: 18.h),
-                          child: const HomeAdsBannerBlocBuilder(),
-                        ),
+                      padding: EdgeInsets.only(
+                        top: 0,
+                        bottom: 16.h + MediaQuery.paddingOf(context).bottom,
                       ),
-                      hSpace(18),
-                      FadeSlideInWidget(
-                        index: 3,
-                        child: Padding(
-                          padding: padding,
+                      children: [
+                        const HomeHeroSearchCardWidget(),
+                        FadeSlideInWidget(
+                          index: 1,
+                          child: Padding(
+                            padding: padding,
+                            child: const HomeUpcomingBookingBlocBuilder(),
+                          ),
+                        ),
+                        FadeSlideInWidget(
+                          index: 2,
+                          child: Padding(
+                            padding: padding,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                SectionHeaderWidget(
+                                  title: 'home.nearby_pitches'.tr(
+                                    context: context,
+                                  ),
+                                  actionText: 'home.see_all'.tr(
+                                    context: context,
+                                  ),
+                                  actionColor: AppColors.brandRed,
+                                  onAction: () =>
+                                      MainShellScopeWidget.switchTab(
+                                        context,
+                                        MainShellScopeWidget.exploreTab,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        hSpace(12),
+                        const HomeNearbyPitchesBlocBuilder(),
+                        hSpace(20),
+                        FadeSlideInWidget(
+                          index: 3,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              SectionHeaderWidget(
-                                title: 'home.teams_activity'.tr(
-                                  context: context,
-                                ),
-                                actionText: 'home.my_teams'.tr(
-                                  context: context,
-                                ),
-                                onAction: () => MainShellScopeWidget.switchTab(
-                                  context,
-                                  MainShellScopeWidget.teamsTab,
+                              Padding(
+                                padding: padding,
+                                child: SectionHeaderWidget(
+                                  title: 'home.teams_activity'.tr(
+                                    context: context,
+                                  ),
+                                  actionText: 'home.my_teams'.tr(
+                                    context: context,
+                                  ),
+                                  onAction: () =>
+                                      MainShellScopeWidget.switchTab(
+                                        context,
+                                        MainShellScopeWidget.teamsTab,
+                                      ),
                                 ),
                               ),
                               hSpace(12),
-                              const HomeTeamActivityBlocBuilder(),
+                              Padding(
+                                padding: padding,
+                                child: const HomeTeamActivityBlocBuilder(),
+                              ),
                             ],
                           ),
                         ),
-                      ),
-                      hSpace(18),
-                      FadeSlideInWidget(
-                        index: 4,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Padding(
-                              padding: padding,
-                              child: SectionHeaderWidget(
-                                title: 'home.nearby_pitches'.tr(
-                                  context: context,
-                                ),
-                                actionText: 'home.see_all'.tr(context: context),
-                                actionColor: AppColors.brandRed,
-                                onAction: () => MainShellScopeWidget.switchTab(
-                                  context,
-                                  MainShellScopeWidget.exploreTab,
-                                ),
-                              ),
-                            ),
-                            hSpace(12),
-                            const HomeNearbyPitchesBlocBuilder(),
-                            const HomeRecentlyViewedBlocBuilder(),
-                          ],
-                        ),
-                      ),
-                    ],
+                        hSpace(16),
+                        const HomeRecentlyViewedBlocBuilder(),
+                        const HomeAdsBannerBlocBuilder(),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

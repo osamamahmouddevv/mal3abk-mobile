@@ -7,8 +7,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/local_storage/secure_storage.dart';
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_shadows.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/cairo_time.dart';
@@ -71,117 +71,133 @@ class HomeHeroSearchCardWidget extends HookWidget {
       if (next != null) picked.value = next;
     }
 
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22.r),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.brandPrimaryLight, AppColors.brandPrimaryDark],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.navyShadow30,
-            offset: Offset(0, 14.h),
-            blurRadius: 28.r,
-            spreadRadius: -16.r,
-          ),
-        ],
-      ),
+    return SizedBox(
+      height: 218.h,
       child: Stack(
         children: [
-          Positioned.fill(
-            child: SvgPicture.asset(
-              AppAssets.homeHeroPattern,
-              fit: BoxFit.fill,
-            ),
-          ),
-          Positioned(
-            top: -36.r,
-            right: -28.r,
-            child: Container(
-              width: 120.r,
-              height: 120.r,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.redSoft.withValues(alpha: 0.16),
+          Container(
+            height: 142.h,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: AppColors.brandNavy,
+              borderRadius: BorderRadius.vertical(
+                bottom: Radius.circular(26.r),
               ),
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
+            padding: EdgeInsetsDirectional.fromSTEB(20.w, 8.h, 20.w, 0),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'home.play_prompt'.tr(context: context),
-                  style: AppTextStyles.font18Bold.copyWith(
+                  style: AppTextStyles.font22Bold.copyWith(
                     color: AppColors.white,
                   ),
                 ),
-                hSpace(18),
-                Row(
-                  children: [
-                    Expanded(
-                      child: HomeHeroPillWidget(
-                        iconAsset: AppAssets.icCalendarWhite,
-                        label: CairoTime.dayLabel(
-                          day,
-                          lang,
-                          today: 'home.today'.tr(context: context),
-                          tomorrow: 'home.tomorrow'.tr(context: context),
-                        ),
-                        onTap: pickTime,
-                      ),
-                    ),
-                    vSpace(8),
-                    Expanded(
-                      child: HomeHeroPillWidget(
-                        iconAsset: AppAssets.icClockWhite,
-                        label: CairoTime.clockLabel(choice.hour, lang),
-                        onTap: pickTime,
-                      ),
-                    ),
-                  ],
-                ),
-                hSpace(12),
-                CustomButton(
-                  text: 'home.search_pitch'.tr(context: context),
-                  icon: SvgPicture.asset(
-                    AppAssets.icSearchWhite,
-                    width: 18.r,
-                    height: 18.r,
+                hSpace(4),
+                Text(
+                  'home.hero_subtitle'.tr(context: context),
+                  style: AppTextStyles.font12Regular.copyWith(
+                    color: AppColors.onNavyMuted,
                   ),
-                  height: 50.h,
-                  borderRadius: 12,
-                  boxShadow: AppShadows.redGlow,
-                  textStyle: AppTextStyles.font16Bold.copyWith(
-                    color: AppColors.white,
-                  ),
-                  onTap: () {
-                    // The card may have been on screen for hours: an hour
-                    // that has passed moves to the next one still ahead.
-                    final now = CairoTime.now();
-                    final current = choice.onDay(choice.dayOffset, now);
-                    if (picked.value != null) picked.value = current;
-                    // Next time the card starts from the hour played most
-                    // recently.
-                    usualHour.value = current.hour;
-                    SharedPrefHelper.setData(
-                      usualHourKey,
-                      current.hour.toString(),
-                    ).ignore();
-                    MainShellScopeWidget.openExplore(
-                      context,
-                      ExploreFilterModel(
-                        day: current.dayFrom(CairoTime.today()),
-                        startHour: current.hour,
-                      ),
-                    );
-                  },
                 ),
               ],
+            ),
+          ),
+          PositionedDirectional(
+            top: 0,
+            end: 20.w,
+            child: Transform.rotate(
+              angle: -0.244346,
+              child: SvgPicture.asset(
+                AppAssets.homeSoccerBall,
+                width: 74.r,
+                height: 74.r,
+              ),
+            ),
+          ),
+          PositionedDirectional(
+            top: 76.h,
+            start: 12.w,
+            end: 12.w,
+            child: Container(
+              padding: EdgeInsets.all(12.r),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(20.r),
+                boxShadow: AppShadows.card,
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: HomeHeroPillWidget(
+                          title: 'home.play_day'.tr(context: context),
+                          label: CairoTime.dayLabel(
+                            day,
+                            lang,
+                            today: 'home.today'.tr(context: context),
+                            tomorrow: 'home.tomorrow'.tr(context: context),
+                          ),
+                          onTap: pickTime,
+                        ),
+                      ),
+                      Expanded(
+                        child: HomeHeroPillWidget(
+                          title: 'home.play_hour'.tr(context: context),
+                          label: CairoTime.clockLabel(choice.hour, lang),
+                          onTap: pickTime,
+                        ),
+                      ),
+                      Expanded(
+                        child: HomeHeroPillWidget(
+                          title: 'home.pitch_size'.tr(context: context),
+                          label: 'home.all_sizes'.tr(context: context),
+                          onTap: () => MainShellScopeWidget.switchTab(
+                            context,
+                            MainShellScopeWidget.exploreTab,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  hSpace(10),
+                  CustomButton(
+                    text: 'home.search_pitch'.tr(context: context),
+                    icon: Icon(
+                      Icons.search,
+                      size: 18.r,
+                      color: AppColors.white,
+                    ),
+                    height: 44.h,
+                    borderRadius: 12,
+                    boxShadow: AppShadows.redGlow,
+                    textStyle: AppTextStyles.font16Bold.copyWith(
+                      color: AppColors.white,
+                    ),
+                    onTap: () {
+                      final current = choice.onDay(
+                        choice.dayOffset,
+                        CairoTime.now(),
+                      );
+                      if (picked.value != null) picked.value = current;
+                      usualHour.value = current.hour;
+                      SharedPrefHelper.setData(
+                        usualHourKey,
+                        current.hour.toString(),
+                      ).ignore();
+                      MainShellScopeWidget.openExplore(
+                        context,
+                        ExploreFilterModel(
+                          day: current.dayFrom(CairoTime.today()),
+                          startHour: current.hour,
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ],

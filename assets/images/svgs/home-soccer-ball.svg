@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <defs>
+    <clipPath id="ball-clip"><circle cx="40" cy="40" r="36"/></clipPath>
+  </defs>
+  <circle cx="40" cy="40" r="36" fill="#FFFFFF"/>
+  <g clip-path="url(#ball-clip)" fill="#0A2A1E">
+    <polygon points="40,29 50.5,36.6 46.5,48.9 33.5,48.9 29.5,36.6"/>
+    <circle cx="62.3" cy="9.3" r="9"/>
+    <circle cx="76.1" cy="51.7" r="9"/>
+    <circle cx="40" cy="78" r="9"/>
+    <circle cx="3.9" cy="51.7" r="9"/>
+    <circle cx="17.7" cy="9.3" r="9"/>
+  </g>
+  <g stroke="#0A2A1E" stroke-width="2" stroke-linecap="round">
+    <path d="M40 29V10M50.5 36.6L68.5 30.7M46.5 48.9L57.6 64.3M33.5 48.9L22.4 64.3M29.5 36.6L11.5 30.7"/>
+  </g>
+  <circle cx="40" cy="40" r="36" fill="none" stroke="#0A2A1E" stroke-width="1.5"/>
+</svg>
