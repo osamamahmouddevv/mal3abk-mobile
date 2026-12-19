@@ -282,6 +282,7 @@ The UI **must not**:
 
 ### Other UI rules
 
+- Never call `ScaffoldMessenger.showSnackBar` or construct `SnackBar` directly in feature/UI code. Use `AppTopSnackBar.showSuccess`, `AppTopSnackBar.showError`, or `AppTopSnackBar.showInfo` from `lib/core/widgets/app_top_snack_bar.dart` for all in-app feedback messages. `AppTopSnackBar` is the only place allowed to implement the app's snack message presentation.
 - `setState` is only for **local, UI-only** state inside small leaf widgets (toggles, focus, hover).
 - **Do not** create private widget helper functions (`Widget _buildHeader()`) — extract into a separate named widget class in its own file.
 - **Do not** create private widget classes (`_MyWidget`). All widgets are named public classes.

@@ -9,6 +9,32 @@ class AppColors {
   static const Color brandPrimary = Color(0xFF0F1B3D);
   static const Color brandPrimaryDark = Color(0xFF071832);
   static const Color brandPrimaryLight = Color(0xFF1B2A52);
+  static const List<Color> teamCreationPalette = [
+    Color(0xFF2E55AD),
+    Color(0xFF1B6E3E),
+    accentGold,
+    brandNavy,
+    brandRed,
+  ];
+  static const List<String> teamCreationPaletteHex = [
+    '#2E55AD',
+    '#1B6E3E',
+    '#F5B62B',
+    '#0F1B3D',
+    '#D63B2F',
+  ];
+  static const List<Color> teamAvatarPalette = [
+    brandNavy,
+    brandRed,
+    pitchGreen,
+    goldDark,
+    brandPrimaryLight,
+  ];
+
+  static Color teamColorFromHex(String? value) {
+    final index = teamCreationPaletteHex.indexOf(value?.toUpperCase() ?? '');
+    return index < 0 ? brandRed : teamCreationPalette[index];
+  }
 
   // Accent Red (CTA buttons / Cancel / Urgent badges: #D63B2F)
   static const Color brandRed = Color(0xFFD63B2F);
