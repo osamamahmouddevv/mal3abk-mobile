@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/network/api_result.dart';
+import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../data/repos/reviews_repo.dart';
 
 class SubmitVenueReviewScreen extends StatefulWidget {
@@ -87,15 +88,11 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen> {
     if (!mounted) return;
     switch (result) {
       case Success():
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('تم إرسال تقييمك للمراجعة')),
-        );
+        AppTopSnackBar.showSuccess(context, 'تم إرسال تقييمك للمراجعة');
         Navigator.pop(context, true);
       case ApiFailure(failure: final failure):
         setState(() => sending = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(failure.message)));
+        AppTopSnackBar.showError(context, failure.message);
     }
   }
 }
