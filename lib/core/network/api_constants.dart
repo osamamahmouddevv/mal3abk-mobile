@@ -170,6 +170,7 @@ class ApiConstants {
   static const String idempotencyKeyHeader = 'Idempotency-Key';
   static const String proofUploadUrl = '/api/v1/bookings/{id}/proof/upload-url';
   static const String submitBookingProof = '/api/v1/bookings/{id}/proof/submit';
+  static const String bookingProofs = '/api/v1/bookings/{id}/proofs';
 
   static const String pitchTypes = '/api/v1/reference/pitch-types';
   static const String surfaces = '/api/v1/reference/surfaces';
@@ -181,6 +182,7 @@ class ApiConstants {
   static const String teamNameAvailability = '/api/v1/teams/name-availability';
   static const String teamDetail = '/api/v1/teams/{id}';
   static const String teamProfile = '/api/v1/teams/{id}/profile';
+  static const String updateTeamProfile = '/api/v1/teams/{id}/profile';
   static const String teamTactics = '/api/v1/teams/{id}/tactics';
   static const String acceptTeamInvitation = '/api/v1/teams/invitations/accept';
   static const String teamInvitationPreview =

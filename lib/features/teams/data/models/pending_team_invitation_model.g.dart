@@ -2,6 +2,10 @@
 
 part of 'pending_team_invitation_model.dart';
 
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
 PendingTeamInvitationModel _$PendingTeamInvitationModelFromJson(
   Map<String, dynamic> json,
 ) => PendingTeamInvitationModel(

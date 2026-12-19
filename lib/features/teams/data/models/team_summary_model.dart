@@ -8,6 +8,7 @@ class TeamSummaryModel {
     required this.id,
     required this.name,
     this.logoUrl,
+    this.teamColor,
     required this.city,
     required this.governorate,
     required this.captainId,
@@ -22,6 +23,7 @@ class TeamSummaryModel {
   final String id;
   final String name;
   final String? logoUrl;
+  final String? teamColor;
   final String city;
   final String governorate;
   final String captainId;

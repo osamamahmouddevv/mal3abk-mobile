@@ -13,10 +13,8 @@ import '../cubit/discover_teams_cubit.dart';
 import '../cubit/my_teams_cubit.dart';
 import '../../../matches/presentation/widgets/all_challenges_tab_widget.dart';
 import '../widgets/discover_teams_tab_widget.dart';
-import '../widgets/discover_teams_filters_widget.dart';
 import '../widgets/my_teams_bloc_builder.dart';
 import '../widgets/my_teams_header_actions_widget.dart';
-import '../widgets/teams_quick_actions_widget.dart';
 
 class MyTeamsScreen extends HookWidget {
   const MyTeamsScreen({super.key});
@@ -39,18 +37,10 @@ class MyTeamsScreen extends HookWidget {
           children: [
             PageTitleHeaderWidget(
               title: 'teams.my_teams_title'.tr(context: context),
-              trailing: selectedTab.value == 2
-                  ? DiscoverTeamsFiltersWidget(
-                      filters: context.read<DiscoverTeamsCubit>().filters,
-                      onApply: (filters) => context
-                          .read<DiscoverTeamsCubit>()
-                          .load(nextFilters: filters),
-                    )
-                  : const MyTeamsHeaderActionsWidget(),
+              trailing: const MyTeamsHeaderActionsWidget(),
               bottom: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const TeamsQuickActionsWidget(),
                   CustomTabBarWidget(
                     tabs: [
                       'teams.list.tab_mine'.tr(context: context),
@@ -58,7 +48,7 @@ class MyTeamsScreen extends HookWidget {
                       'teams.list.tab_discover'.tr(context: context),
                     ],
                     selectedIndex: selectedTab.value,
-                    indicatorColor: AppColors.brandNavy,
+                    indicatorColor: AppColors.brandRed,
                     showTopBorder: false,
                     large: true,
                     onTabSelected: (index) => selectedTab.value = index,

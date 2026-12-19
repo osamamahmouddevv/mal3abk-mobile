@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
@@ -24,10 +25,29 @@ class MyTeamCardHeaderWidget extends StatelessWidget {
       padding: EdgeInsets.all(14.r),
       child: Row(
         children: [
-          InitialsAvatarWidget(
-            initials: team.name.initials,
-            color: AppColors.brandRed,
-            size: 48,
+          ClipOval(
+            child: team.logoUrl?.trim().isNotEmpty == true
+                ? CachedNetworkImage(
+                    imageUrl: team.logoUrl!,
+                    width: 48.r,
+                    height: 48.r,
+                    fit: BoxFit.cover,
+                    placeholder: (_, _) => InitialsAvatarWidget(
+                      initials: team.name.initials,
+                      color: AppColors.teamColorFromHex(team.teamColor),
+                      size: 48,
+                    ),
+                    errorWidget: (_, _, _) => InitialsAvatarWidget(
+                      initials: team.name.initials,
+                      color: AppColors.teamColorFromHex(team.teamColor),
+                      size: 48,
+                    ),
+                  )
+                : InitialsAvatarWidget(
+                    initials: team.name.initials,
+                    color: AppColors.teamColorFromHex(team.teamColor),
+                    size: 48,
+                  ),
           ),
           vSpace(12),
           Expanded(

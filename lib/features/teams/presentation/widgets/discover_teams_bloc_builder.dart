@@ -10,7 +10,7 @@ import '../../../../core/widgets/shimmer_list_skeleton_widget.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../cubit/discover_teams_cubit.dart';
 import '../cubit/discover_teams_state.dart';
-import 'discover_team_card_widget.dart';
+import 'discover_team_card_membership_bloc_builder.dart';
 
 class DiscoverTeamsBlocBuilder extends StatelessWidget {
   const DiscoverTeamsBlocBuilder({super.key});
@@ -47,7 +47,9 @@ class DiscoverTeamsBlocBuilder extends StatelessWidget {
                     ? const Center(child: Mal3abakLoadingWidget())
                     : FadeSlideInWidget(
                         index: index,
-                        child: DiscoverTeamCardWidget(team: teams[index]),
+                        child: DiscoverTeamCardMembershipBlocBuilder(
+                          team: teams[index],
+                        ),
                       ),
               ),
             ),

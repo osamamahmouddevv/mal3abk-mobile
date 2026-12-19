@@ -11,6 +11,8 @@ class CreateTeamRequestBody {
     required this.governorate,
     this.district,
     this.logoUrl,
+    this.logoMediaId,
+    this.teamColor,
     this.minPreferredAge,
     this.maxPreferredAge,
     this.isPublic,
@@ -24,6 +26,8 @@ class CreateTeamRequestBody {
   final String governorate;
   final String? district;
   final String? logoUrl;
+  final String? logoMediaId;
+  final String? teamColor;
   final int? minPreferredAge;
   final int? maxPreferredAge;
 
@@ -33,7 +37,23 @@ class CreateTeamRequestBody {
   final bool? isOpenForChallenges;
 
   factory CreateTeamRequestBody.fromJson(Map<String, dynamic> json) =>
-      _$CreateTeamRequestBodyFromJson(json);
+      CreateTeamRequestBody(
+        name: json['name'] as String,
+        description: json['description'] as String?,
+        city: json['city'] as String,
+        governorate: json['governorate'] as String,
+        district: json['district'] as String?,
+        logoUrl: json['logoUrl'] as String?,
+        logoMediaId: json['logoMediaId'] as String?,
+        teamColor: json['teamColor'] as String?,
+        minPreferredAge: (json['minPreferredAge'] as num?)?.toInt(),
+        maxPreferredAge: (json['maxPreferredAge'] as num?)?.toInt(),
+        isPublic: json['isPublic'] as bool?,
+        isRecruiting: json['isRecruiting'] as bool?,
+        isOpenForChallenges: json['isOpenForChallenges'] as bool?,
+      );
 
-  Map<String, dynamic> toJson() => _$CreateTeamRequestBodyToJson(this);
+  Map<String, dynamic> toJson() => _$CreateTeamRequestBodyToJson(this)
+    ..['logoMediaId'] = logoMediaId
+    ..['teamColor'] = teamColor;
 }

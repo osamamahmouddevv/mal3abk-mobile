@@ -16,4 +16,7 @@ Map<String, dynamic> _$CreateUploadRequestBodyToJson(
   CreateUploadRequestBody instance,
 ) => <String, dynamic>{'purpose': _$MediaPurposeEnumMap[instance.purpose]!};
 
-const _$MediaPurposeEnumMap = {MediaPurpose.avatar: 2};
+const _$MediaPurposeEnumMap = {
+  MediaPurpose.avatar: 2,
+  MediaPurpose.teamLogo: 5,
+};

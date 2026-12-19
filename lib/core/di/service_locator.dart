@@ -192,12 +192,14 @@ import '../../features/teams/domain/repos/tactics_repo.dart';
 import '../../features/teams/presentation/cubit/tactical_board_cubit.dart';
 import '../../features/teams/domain/repos/teams_repo.dart';
 import '../../features/teams/domain/use_cases/create_team_use_case.dart';
+import '../../features/teams/domain/use_cases/update_team_profile_use_case.dart';
 import '../../features/teams/domain/use_cases/get_leaderboard_use_case.dart';
 import '../../features/teams/domain/use_cases/get_team_dashboard_use_case.dart';
 import '../../features/teams/domain/use_cases/get_team_invite_code_use_case.dart';
 import '../../features/teams/domain/use_cases/join_team_by_code_use_case.dart';
 import '../../features/teams/domain/use_cases/preview_team_invite_use_case.dart';
 import '../../features/teams/presentation/cubit/create_team_cubit.dart';
+import '../../features/teams/presentation/cubit/edit_team_profile_cubit.dart';
 import '../../features/teams/presentation/cubit/team_name_availability_cubit.dart';
 import '../../features/teams/presentation/cubit/discover_teams_cubit.dart';
 import '../../features/teams/presentation/cubit/join_team_cubit.dart';
@@ -775,7 +777,11 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
     () => MatchResultCubit(matchesRepo: sl<MatchesRepo>()),
   );
   sl.registerLazySingleton<TeamsRepo>(
-    () => TeamsRepoImpl(teamsApiService: sl<TeamsApiService>()),
+    () => TeamsRepoImpl(
+      teamsApiService: sl<TeamsApiService>(),
+      dio: sl<Dio>(),
+      profileApiService: sl<ProfileApiService>(),
+    ),
   );
   sl.registerLazySingleton<GetTeamDashboardUseCase>(
     () => GetTeamDashboardUseCase(
@@ -785,6 +791,9 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   );
   sl.registerLazySingleton<CreateTeamUseCase>(
     () => CreateTeamUseCase(teamsRepo: sl<TeamsRepo>()),
+  );
+  sl.registerLazySingleton<UpdateTeamProfileUseCase>(
+    () => UpdateTeamProfileUseCase(teamsRepo: sl<TeamsRepo>()),
   );
   sl.registerLazySingleton<GetLeaderboardUseCase>(
     () => GetLeaderboardUseCase(teamsRepo: sl<TeamsRepo>()),
@@ -808,6 +817,11 @@ Future<void> setupServiceLocator(EnvConfig envConfig) async {
   );
   sl.registerFactory<CreateTeamCubit>(
     () => CreateTeamCubit(createTeamUseCase: sl<CreateTeamUseCase>()),
+  );
+  sl.registerFactory<EditTeamProfileCubit>(
+    () => EditTeamProfileCubit(
+      updateTeamProfileUseCase: sl<UpdateTeamProfileUseCase>(),
+    ),
   );
   sl.registerFactory<TeamNameAvailabilityCubit>(
     () => TeamNameAvailabilityCubit(teamsRepo: sl<TeamsRepo>()),

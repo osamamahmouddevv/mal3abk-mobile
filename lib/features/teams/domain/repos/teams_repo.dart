@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import '../../../../core/network/api_result.dart';
 import '../../data/models/create_team_request_body.dart';
 import '../../data/models/team_detail_model.dart';
@@ -12,6 +14,7 @@ import '../../data/models/team_summary_model.dart';
 import '../../data/models/team_name_availability_model.dart';
 import '../../data/models/captaincy_offer_model.dart';
 import '../../data/models/update_team_settings_request_body.dart';
+import '../../data/models/update_team_profile_request_body.dart';
 import '../../data/models/team_discovery_filters.dart';
 
 abstract class TeamsRepo {
@@ -30,7 +33,12 @@ abstract class TeamsRepo {
   });
   Future<ApiResult<TeamDetailModel>> getTeam(String teamId);
   Future<ApiResult<TeamProfileModel>> getTeamProfile(String teamId);
+  Future<ApiResult<void>> updateTeamProfile(
+    String teamId,
+    UpdateTeamProfileRequestBody body,
+  );
   Future<ApiResult<TeamDetailModel>> createTeam(CreateTeamRequestBody body);
+  Future<ApiResult<String>> uploadTeamLogo(Uint8List bytes);
   Future<ApiResult<TeamDetailModel>> acceptInvitation(String inviteCode);
   Future<ApiResult<TeamInvitePreviewModel>> previewInvitation(String code);
   Future<ApiResult<TeamInvitationModel>> createInvitation(

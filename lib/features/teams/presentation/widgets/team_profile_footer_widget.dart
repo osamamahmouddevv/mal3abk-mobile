@@ -11,6 +11,7 @@ import '../../../../core/styles/app_shadows.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/bottom_action_bar_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
+import '../../../matches/presentation/models/team_challenge_opponent.dart';
 import '../../data/models/team_profile_model.dart';
 import '../cubit/team_action_cubit.dart';
 import '../screens/invite_players_screen.dart';
@@ -82,7 +83,12 @@ class TeamProfileFooterWidget extends StatelessWidget {
                   textStyle: primaryStyle,
                   onTap: () => navigator.pushNamed(
                     AppRoutes.challengeTeam,
-                    arguments: profile,
+                    arguments: TeamChallengeOpponent(
+                      id: profile.id,
+                      name: profile.name,
+                      city: profile.city,
+                      rank: profile.stats.rank,
+                    ),
                   ),
                 ),
               ),

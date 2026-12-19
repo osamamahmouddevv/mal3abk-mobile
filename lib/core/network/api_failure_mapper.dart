@@ -83,6 +83,7 @@ class ApiFailureMapper {
     'Team.CannotTransferToSelf': 'errors.teams.cannot_transfer_to_self',
     'Team.DuplicateJoinRequest': 'errors.teams.duplicate_join_request',
     'Team.InvalidInviteCode': 'errors.teams.invalid_invite_code',
+    'Team.InvalidColor': 'errors.teams.invalid_color',
     'Team.InvalidLocation': 'errors.teams.invalid_location',
     'Team.InvalidName': 'errors.teams.invalid_name',
     'Team.InviteCodeExpired': 'errors.teams.invite_code_expired',
