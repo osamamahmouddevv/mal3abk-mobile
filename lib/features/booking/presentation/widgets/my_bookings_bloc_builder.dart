@@ -74,7 +74,7 @@ class MyBookingsBlocBuilder extends StatelessWidget {
                   booking.status,
                 ).tr(context: context),
           depositRowText: isReceiptRejected
-              ? 'booking.deposit.deposit_required_label'.tr(context: context)
+              ? 'booking.deposit_required_label'.tr(context: context)
               : 'booking.deposit_receipt'.tr(context: context),
           depositAmount: 'common.price_egp'.tr(
             context: context,

@@ -143,7 +143,7 @@ class _RecentlyViewedVenueCard extends StatelessWidget {
                       hSpace(3),
                       if (price.isNotEmpty)
                         Text(
-                          'common.from'.tr(context: context, args: [price]),
+                          'explore.slots.from'.tr(context: context, args: [price]),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.end,

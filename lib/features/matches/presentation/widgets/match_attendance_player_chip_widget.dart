@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
@@ -47,7 +48,9 @@ class MatchAttendancePlayerChipWidget extends StatelessWidget {
           ConstrainedBox(
             constraints: BoxConstraints(maxWidth: 130.w),
             child: Text(
-              player.playerName,
+              player.playerName.isEmpty
+                  ? 'chat.player_fallback'.tr()
+                  : player.playerName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTextStyles.font12SemiBold.copyWith(color: foreground),

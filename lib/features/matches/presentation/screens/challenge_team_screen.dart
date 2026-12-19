@@ -261,7 +261,7 @@ class _TeamAvailabilityCard extends StatelessWidget {
           ],
         ),
         TeamAvailabilityError(:final message) => Text(
-          message,
+          message.tr(),
           style: AppTextStyles.font13Regular.copyWith(color: AppColors.redText),
         ),
         _ => const SizedBox.shrink(),

@@ -85,11 +85,13 @@ class BookingDetailsBlocBuilder extends StatelessWidget {
                     arguments: <String, String>{
                       'venueId': booking.venueId,
                       'bookingId': booking.id,
-                      'venueName': booking.venue?.name ?? 'الملعب',
+                      'venueName':
+                          booking.venue?.name ??
+                          'common.venue'.tr(context: context),
                     },
                   ),
                   icon: const Icon(Icons.star_border),
-                  label: const Text('قيّم الملعب'),
+                  label: Text('reviews.submit.title'.tr(context: context)),
                 ),
               ],
               hSpace(12),

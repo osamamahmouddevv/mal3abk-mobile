@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
@@ -64,13 +65,13 @@ class AppStateContent extends StatelessWidget {
 
     final isMaintenance = mode == AppStateScreenMode.maintenance;
     final title = isMaintenance
-        ? 'التطبيق في وضع الصيانة'
-        : 'تحديث إجباري مطلوب';
+        ? 'app_state.maintenance_title'.tr()
+        : 'app_state.update_title'.tr();
     final description = isMaintenance
         ? (message?.trim().isNotEmpty == true
               ? message!.trim()
-              : 'نعمل على تحسين الخدمة حالياً. هنرجع قريباً، جرّب تاني بعد شوية.')
-        : 'يتطلب استخدام تطبيق ملعبك التحديث إلى أحدث إصدار متاح لضمان أفضل تجربة وأمان لحسابك.';
+              : 'app_state.maintenance_description'.tr())
+        : 'app_state.update_description'.tr();
 
     return Center(
       child: Padding(
@@ -110,7 +111,9 @@ class AppStateContent extends StatelessWidget {
               ),
               hSpace(24),
               CustomButton(
-                text: isMaintenance ? 'جرّب تاني' : 'تحديث الآن من المتجر',
+                text: isMaintenance
+                    ? 'common.retry'.tr()
+                    : 'app_state.update_action'.tr(),
                 onTap: onAction ?? () {},
                 width: 240.w,
                 height: 50.h,

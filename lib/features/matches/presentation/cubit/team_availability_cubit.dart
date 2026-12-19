@@ -50,7 +50,7 @@ class TeamAvailabilityCubit extends Cubit<TeamAvailabilityState> {
       if (!isClosed) emit(TeamAvailabilitySuccess(value));
     } catch (_) {
       if (!isClosed) {
-        emit(const TeamAvailabilityError('تعذر تحميل مواعيد الفريق'));
+        emit(const TeamAvailabilityError('matches.availability.load_failed'));
       }
     }
   }

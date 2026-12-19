@@ -41,9 +41,7 @@ class TeamProfileFooterWidget extends StatelessWidget {
             if (hasInvite)
               Expanded(
                 child: CustomButton(
-                  text: context.locale.languageCode == 'ar'
-                      ? 'قبول الدعوة'
-                      : 'Accept invitation',
+                  text: 'teams.profile.accept_invitation'.tr(),
                   height: 54.h,
                   borderRadius: 16,
                   boxShadow: AppShadows.redGlow,

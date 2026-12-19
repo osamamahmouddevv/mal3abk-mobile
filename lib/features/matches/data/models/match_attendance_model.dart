@@ -16,7 +16,7 @@ class MatchAttendanceModel {
   factory MatchAttendanceModel.fromJson(Map<String, dynamic> json) {
     return MatchAttendanceModel(
       playerId: json['playerId'] as String,
-      playerName: json['playerName'] as String? ?? 'لاعب',
+      playerName: json['playerName'] as String? ?? '',
       avatarUrl: json['avatarUrl'] as String?,
       status: (json['status'] as num?)?.toInt() ?? MatchAttendanceStatus.maybe,
       updatedAtUtc: DateTime.parse(json['updatedAtUtc'] as String),
