@@ -65,6 +65,8 @@ class _FakeRealtime implements RealtimeService {
   @override
   Stream<ChatPresenceUpdate> get chatPresenceUpdates => const Stream.empty();
   @override
+  Stream<ChatRoomReadUpdate> get chatRoomReadUpdates => const Stream.empty();
+  @override
   Future<void> joinGlobalChat() async {}
   @override
   Future<void> joinTeamChat(String teamId) async {}

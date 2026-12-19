@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
@@ -78,7 +79,10 @@ class ChatMessageListState extends State<ChatMessageList> {
     if (widget.isLoading) return const ChatLoadingSkeletonWidget();
 
     if (widget.messages.isEmpty && widget.error != null) {
-      return _ChatErrorState(message: widget.error!, onRetry: widget.onRetry);
+      return _ChatErrorState(
+        message: widget.error!.tr(context: context),
+        onRetry: widget.onRetry,
+      );
     }
 
     if (widget.messages.isEmpty) {

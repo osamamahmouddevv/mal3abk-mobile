@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/services/realtime_service.dart';
+import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../data/apis/chat_api_service.dart';
 import '../../data/models/chat_message_model.dart';
 import '../../data/models/chat_message_page_model.dart';
@@ -79,7 +80,8 @@ class TeamChatState {
   );
 }
 
-class TeamChatCubit extends Cubit<TeamChatState> {
+class TeamChatCubit extends Cubit<TeamChatState>
+    with SafeEmitCubitMixin<TeamChatState> {
   TeamChatCubit({
     required this.api,
     required this.realtime,
@@ -121,7 +123,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     _isDirect = false;
     _nextBeforeUtc = null;
     _nextBeforeId = null;
-    emit(
+    emitIfOpen(
       state.copyWith(
         messages: const [],
         isLoading: true,
@@ -142,7 +144,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
       final mute = results[1] as ChatMuteModel;
       final globalMute = results[2] as ChatMuteModel;
       final profile = results[3] as TeamProfileModel;
-      emit(
+      emitIfOpen(
         state.copyWith(
           messages: page.items.reversed.toList(),
           isLoading: false,
@@ -158,7 +160,9 @@ class TeamChatCubit extends Cubit<TeamChatState> {
       await api.markTeamRead(teamId);
       await realtime.joinTeamChat(teamId);
     } catch (_) {
-      emit(state.copyWith(isLoading: false, error: 'تعذر تحميل رسائل الفريق'));
+      emitIfOpen(
+        state.copyWith(isLoading: false, error: 'chat.errors.load_team'),
+      );
     }
   }
 
@@ -169,7 +173,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     _isDirect = true;
     _nextBeforeUtc = null;
     _nextBeforeId = null;
-    emit(
+    emitIfOpen(
       state.copyWith(
         messages: const [],
         isLoading: true,
@@ -186,7 +190,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
         pageSize: 20,
       );
       _roomId = room.roomId;
-      emit(
+      emitIfOpen(
         state.copyWith(
           messages: page.items.reversed.toList(),
           isLoading: false,
@@ -201,8 +205,8 @@ class TeamChatCubit extends Cubit<TeamChatState> {
       await api.markTeamDirectRead(teamId, otherTeamId);
       await realtime.joinTeamDirectChat(teamId, otherTeamId);
     } catch (_) {
-      emit(
-        state.copyWith(isLoading: false, error: 'تعذر تحميل المحادثة الخاصة'),
+      emitIfOpen(
+        state.copyWith(isLoading: false, error: 'chat.errors.load_direct'),
       );
     }
   }
@@ -216,7 +220,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
         _nextBeforeId == null) {
       return;
     }
-    emit(state.copyWith(isLoadingMore: true));
+    emitIfOpen(state.copyWith(isLoadingMore: true));
     try {
       final page = _isDirect
           ? await api.getTeamDirectMessages(
@@ -242,7 +246,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
       final cursorAdvanced =
           page.nextBeforeUtc != previousBeforeUtc ||
           page.nextBeforeId != previousBeforeId;
-      emit(
+      emitIfOpen(
         state.copyWith(
           messages: [...older, ...state.messages],
           isLoadingMore: false,
@@ -252,7 +256,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
       _nextBeforeUtc = page.nextBeforeUtc;
       _nextBeforeId = page.nextBeforeId;
     } catch (_) {
-      emit(state.copyWith(isLoadingMore: false));
+      emitIfOpen(state.copyWith(isLoadingMore: false));
     }
   }
 
@@ -264,7 +268,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     final teamId = _teamId;
     final text = body.trim();
     if (teamId == null || text.isEmpty || state.isSending) return;
-    emit(state.copyWith(isSending: true, clearError: true));
+    emitIfOpen(state.copyWith(isSending: true, clearError: true));
     try {
       final request = SendChatMessageRequest(
         body: text,
@@ -297,9 +301,9 @@ class TeamChatCubit extends Cubit<TeamChatState> {
               .toList(growable: false),
         ),
       );
-      emit(state.copyWith(isSending: false, clearReply: true));
+      emitIfOpen(state.copyWith(isSending: false, clearReply: true));
     } catch (_) {
-      emit(state.copyWith(isSending: false, error: 'تعذر إرسال الرسالة'));
+      emitIfOpen(state.copyWith(isSending: false, error: 'chat.errors.send'));
     }
   }
 
@@ -308,26 +312,26 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     if (teamId == null || _isDirect) return;
     if (state.isMuted) {
       await api.clearTeamMute(teamId);
-      emit(state.copyWith(isMuted: false));
+      emitIfOpen(state.copyWith(isMuted: false));
     } else {
       final mute = await api.setTeamMute(teamId);
-      emit(state.copyWith(isMuted: mute.isMuted));
+      emitIfOpen(state.copyWith(isMuted: mute.isMuted));
     }
   }
 
   Future<void> toggleGlobalMute() async {
     if (state.isGlobalMuted) {
       await api.clearGlobalMute();
-      emit(state.copyWith(isGlobalMuted: false));
+      emitIfOpen(state.copyWith(isGlobalMuted: false));
     } else {
       final mute = await api.setGlobalMute();
-      emit(state.copyWith(isGlobalMuted: mute.isMuted));
+      emitIfOpen(state.copyWith(isGlobalMuted: mute.isMuted));
     }
   }
 
   void replyTo(ChatMessageModel message) =>
-      emit(state.copyWith(replyTo: message));
-  void clearReply() => emit(state.copyWith(clearReply: true));
+      emitIfOpen(state.copyWith(replyTo: message));
+  void clearReply() => emitIfOpen(state.copyWith(clearReply: true));
 
   Future<bool> reportMessage(ChatMessageModel message) async {
     try {
@@ -362,7 +366,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
   }
 
   void _replaceReactions(String messageId, List<ChatReactionModel> reactions) {
-    emit(
+    emitIfOpen(
       state.copyWith(
         messages: [
           for (final message in state.messages)
@@ -394,7 +398,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     if (!update.isGlobal &&
         ((_isDirect && update.roomId == _roomId) ||
             (!_isDirect && update.teamId == _teamId))) {
-      emit(
+      emitIfOpen(
         state.copyWith(
           typingUserName: update.isTyping ? update.displayName : null,
           clearTypingUser: !update.isTyping,
@@ -409,7 +413,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
         update.teamId != _otherTeamId) {
       return;
     }
-    emit(state.copyWith(otherTeamOnline: update.isOnline));
+    emitIfOpen(state.copyWith(otherTeamOnline: update.isOnline));
   }
 
   void _onCreated(ChatMessageUpdate update) {
@@ -438,7 +442,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
           )
           .toList(growable: false),
     );
-    emit(state.copyWith(messages: [...state.messages, message]));
+    emitIfOpen(state.copyWith(messages: [...state.messages, message]));
     if (!update.isMine) {
       if (_isDirect && _otherTeamId != null) {
         unawaited(
@@ -470,7 +474,8 @@ class TeamChatCubit extends Cubit<TeamChatState> {
           message.createdAtUtc.isAfter(update.readAtUtc)) {
         return message;
       }
-      if (previousReadAt != null && !message.createdAtUtc.isAfter(previousReadAt)) {
+      if (previousReadAt != null &&
+          !message.createdAtUtc.isAfter(previousReadAt)) {
         return message;
       }
       changed = true;
@@ -478,7 +483,7 @@ class TeamChatCubit extends Cubit<TeamChatState> {
     }).toList();
 
     if (changed) {
-      emit(state.copyWith(messages: updated));
+      emitIfOpen(state.copyWith(messages: updated));
     }
   }
 
@@ -490,14 +495,14 @@ class TeamChatCubit extends Cubit<TeamChatState> {
         )
         .toList();
     if (messages.length != state.messages.length) {
-      emit(state.copyWith(messages: messages));
+      emitIfOpen(state.copyWith(messages: messages));
     }
   }
 
   void _onBanned(ChatUserBannedUpdate update) {
     if (update.roomId == null ||
         state.messages.any((message) => message.roomId == update.roomId)) {
-      emit(state.copyWith(error: 'تم إيقافك عن استخدام المحادثة'));
+      emitIfOpen(state.copyWith(error: 'chat.errors.banned'));
     } else {
       return;
     }

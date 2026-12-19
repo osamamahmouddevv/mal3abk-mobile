@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/utils/safe_emit_cubit_mixin.dart';
 import '../../data/apis/chat_api_service.dart';
 
 class ChatUnreadState {
@@ -9,17 +10,18 @@ class ChatUnreadState {
   final bool isLoading;
 }
 
-class ChatUnreadCubit extends Cubit<ChatUnreadState> {
+class ChatUnreadCubit extends Cubit<ChatUnreadState>
+    with SafeEmitCubitMixin<ChatUnreadState> {
   ChatUnreadCubit({required this.api}) : super(const ChatUnreadState());
 
   final ChatApiService api;
 
   Future<void> load() async {
-    emit(ChatUnreadState(summary: state.summary, isLoading: true));
+    emitIfOpen(ChatUnreadState(summary: state.summary, isLoading: true));
     try {
-      emit(ChatUnreadState(summary: await api.getUnreadSummary()));
+      emitIfOpen(ChatUnreadState(summary: await api.getUnreadSummary()));
     } catch (_) {
-      emit(ChatUnreadState(summary: state.summary));
+      emitIfOpen(ChatUnreadState(summary: state.summary));
     }
   }
 }
