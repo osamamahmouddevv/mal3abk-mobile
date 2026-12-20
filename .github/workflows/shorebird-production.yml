@@ -157,7 +157,7 @@ jobs:
                 --obfuscate --split-debug-info build/symbols
             else
               shorebird patch ios --target lib/main_prod.dart --track stable \
-                --export-method app-store --export-options-plist ios/ExportOptions.plist \
+                --export-options-plist ios/ExportOptions.plist \
                 --obfuscate --split-debug-info build/symbols
             fi
           fi
