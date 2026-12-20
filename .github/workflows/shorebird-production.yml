@@ -153,7 +153,7 @@ jobs:
           else
             if [[ "$OPERATION" == "release" ]]; then
               shorebird release ios --target lib/main_prod.dart --flutter-version 3.41.2 \
-                --build-number "$BUILD_NUMBER" --export-method app-store --export-options-plist ios/ExportOptions.plist \
+                --build-number "$BUILD_NUMBER" --export-options-plist ios/ExportOptions.plist \
                 --obfuscate --split-debug-info build/symbols
             else
               shorebird patch ios --target lib/main_prod.dart --track stable \
