@@ -1,15 +1,26 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/animations/turf_shimmer_widget.dart';
 import '../../../../core/app/app_spaces.dart';
+import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/utils/media_url.dart';
 
 /// The venue profile while it loads, in the real screen's shape: the photo
 /// hero, the name and address, the tab bar and a couple of pitch cards, so
 /// nothing jumps when the venue arrives.
 class VenueProfileSkeletonWidget extends StatelessWidget {
-  const VenueProfileSkeletonWidget({super.key});
+  const VenueProfileSkeletonWidget({
+    required this.venueId,
+    this.coverPhotoUrl,
+    super.key,
+  });
+
+  final String venueId;
+  final String? coverPhotoUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +35,28 @@ class VenueProfileSkeletonWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Container(height: 230.h, color: AppColors.lightSurface),
+            Hero(
+              tag: 'venue-$venueId',
+              child: SizedBox(
+                height: 230.h,
+                child: switch (MediaUrl.resolve(coverPhotoUrl)) {
+                  final imageUrl? when imageUrl.isNotEmpty =>
+                    CachedNetworkImage(
+                      imageUrl: imageUrl,
+                      fit: BoxFit.cover,
+                      placeholder: (_, _) => SvgPicture.asset(
+                        AppAssets.pitchHero,
+                        fit: BoxFit.cover,
+                      ),
+                      errorWidget: (_, _, _) => SvgPicture.asset(
+                        AppAssets.pitchHero,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  _ => SvgPicture.asset(AppAssets.pitchHero, fit: BoxFit.cover),
+                },
+              ),
+            ),
             Container(
               color: AppColors.white,
               padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 16.h),

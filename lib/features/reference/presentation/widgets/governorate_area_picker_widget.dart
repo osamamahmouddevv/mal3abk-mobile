@@ -8,6 +8,7 @@ import '../../../../core/widgets/picker_field_widget.dart';
 import '../../../../core/widgets/searchable_picker_sheet_widget.dart';
 import '../../data/models/governorate_model.dart';
 import 'area_picker_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Governorate and area, each picked from a searchable sheet. Governorates
 /// without a curated area list take a typed area name, as the server accepts.
@@ -62,7 +63,7 @@ class GovernorateAreaPickerWidget extends StatelessWidget {
             hSpace(10),
             PickerFieldWidget(
               hint: 'reference.governorate_hint'.tr(context: context),
-              icon: Icons.map_outlined,
+              icon: AppIcons.mapOutlined,
               value: selected?.nameFor(lang),
               onTap: pickGovernorate,
             ),

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/routes/routes.dart';
-import '../../../../core/styles/app_assets.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/app_header_icon_button_widget.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
@@ -23,7 +23,7 @@ class BookingDetailsScreen extends StatelessWidget {
         title: 'booking.details_title'.tr(context: context),
         actions: [
           AppHeaderIconButtonWidget(
-            iconAsset: AppAssets.icHelp,
+            icon: AppIcons.helpOutlineRounded,
             onTap: () =>
                 Navigator.of(context).pushNamed(AppRoutes.helpAndSupport),
           ),

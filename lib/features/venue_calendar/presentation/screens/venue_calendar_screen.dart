@@ -11,6 +11,7 @@ import '../../../venue_shell/presentation/widgets/venue_top_bar_widget.dart';
 import '../cubit/venue_calendar_cubit.dart';
 import '../cubit/venue_calendar_state.dart';
 import '../widgets/venue_calendar_body_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Day, week and month calendar of bookings and blocked periods, with manual
 /// booking, blocking and picking many hours at once.
@@ -48,9 +49,9 @@ class VenueCalendarScreen extends StatelessWidget {
                                       : 'venue.calendar.pick_many')
                                   .tr(context: context),
                           isSelected: state.picking,
-                          icon: const Icon(Icons.checklist_rounded),
+                          icon: const Icon(AppIcons.checklistRounded),
                           selectedIcon: const Icon(
-                            Icons.playlist_add_check_circle_rounded,
+                            AppIcons.playlistAddCheckCircleRounded,
                             color: AppColors.accentGold,
                           ),
                           onPressed: () => context

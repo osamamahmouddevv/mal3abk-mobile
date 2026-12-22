@@ -17,6 +17,7 @@ import '../../../explore/data/models/venue_availability_model.dart';
 import '../../../explore/domain/use_cases/get_venue_availability_use_case.dart';
 import '../../data/models/match_details_model.dart';
 import '../../domain/repos/matches_repo.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// The match's hour was booked by someone else at the venue. Captains pick
 /// another free hour there, which goes to the other team as a new challenge;
@@ -50,7 +51,7 @@ class MatchHourTakenCardWidget extends StatelessWidget {
           Row(
             children: [
               Icon(
-                Icons.event_busy_rounded,
+                AppIcons.eventBusyRounded,
                 color: AppColors.redText,
                 size: 22.r,
               ),
@@ -74,7 +75,7 @@ class MatchHourTakenCardWidget extends StatelessWidget {
               text: t('pick_another_hour'),
               height: 46.h,
               borderRadius: 12,
-              icon: Icon(Icons.schedule_rounded, size: 18.r),
+              icon: Icon(AppIcons.scheduleRounded, size: 18.r),
               textStyle: AppTextStyles.font15Bold.copyWith(
                 color: AppColors.white,
               ),

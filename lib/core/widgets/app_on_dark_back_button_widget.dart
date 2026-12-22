@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../styles/app_assets.dart';
+import '../styles/app_icons.dart';
+import '../styles/app_colors.dart';
 
 /// Bare white back arrow used on navy headers.
 class AppOnDarkBackButtonWidget extends StatelessWidget {
@@ -17,13 +17,10 @@ class AppOnDarkBackButtonWidget extends StatelessWidget {
       borderRadius: BorderRadius.circular(12.r),
       child: Padding(
         padding: EdgeInsets.all(11.r),
-        child: Transform.flip(
-          flipX: Directionality.of(context) == TextDirection.ltr,
-          child: SvgPicture.asset(
-            AppAssets.icArrowBackWhite,
-            width: 22.r,
-            height: 22.r,
-          ),
+        child: Icon(
+          AppIcons.arrowBackRounded,
+          size: 22.r,
+          color: AppColors.white,
         ),
       ),
     );

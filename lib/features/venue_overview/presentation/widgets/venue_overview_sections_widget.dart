@@ -16,6 +16,7 @@ import 'venue_finance_strip_widget.dart';
 import 'venue_kpi_grid_widget.dart';
 import 'venue_occupancy_card_widget.dart';
 import 'venue_revenue_trend_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class VenueOverviewSectionsWidget extends StatelessWidget {
   const VenueOverviewSectionsWidget({
@@ -62,7 +63,7 @@ class VenueOverviewSectionsWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Icon(
-                      Icons.event_available_rounded,
+                      AppIcons.eventAvailableRounded,
                       size: 40.r,
                       color: AppColors.textMuted,
                     ),
@@ -117,14 +118,14 @@ class VenueOverviewSectionsWidget extends StatelessWidget {
           onAction: onOpenBookings,
           child: dashboard.proofsAwaitingReview.isEmpty
               ? VenueEmptyLineWidget(
-                  icon: Icons.receipt_long_outlined,
+                  icon: AppIcons.receiptLongOutlined,
                   text: t('no_proofs'),
                 )
               : Column(
                   children: [
                     for (final p in dashboard.proofsAwaitingReview.take(4))
                       _LineRow(
-                        icon: Icons.receipt_long_outlined,
+                        icon: AppIcons.receiptLongOutlined,
                         title:
                             '${p.customerName.isEmpty ? t('player_fallback') : p.customerName} · ${VenueFormat.money(context, p.depositAmount, p.currency)}',
                         subtitle:
@@ -147,7 +148,7 @@ class VenueOverviewSectionsWidget extends StatelessWidget {
           title: t('upcoming_title'),
           child: dashboard.upcoming.isEmpty
               ? VenueEmptyLineWidget(
-                  icon: Icons.calendar_month_outlined,
+                  icon: AppIcons.calendarMonthOutlined,
                   text: t('no_upcoming'),
                 )
               : Column(
@@ -183,14 +184,14 @@ class VenueOverviewSectionsWidget extends StatelessWidget {
           title: t('activity_title'),
           child: dashboard.recentActivity.isEmpty
               ? VenueEmptyLineWidget(
-                  icon: Icons.timeline_rounded,
+                  icon: AppIcons.timelineRounded,
                   text: t('no_activity'),
                 )
               : Column(
                   children: [
                     for (final a in dashboard.recentActivity)
                       _LineRow(
-                        icon: Icons.circle,
+                        icon: AppIcons.circle,
                         iconSize: 8,
                         title: [
                           '${'venue.activity.${a.toStatus}'.tr(context: context)} — ${a.reference}',

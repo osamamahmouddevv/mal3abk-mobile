@@ -15,14 +15,20 @@ import 'package:flutter/widgets.dart';
 abstract final class AppAnimations {
   // Durations ---------------------------------------------------------------
 
+  /// Near-instant feedback for small, non-blocking state changes.
+  static const Duration instant = Duration(milliseconds: 90);
+
   /// Feedback under a finger: press scale, ripples, toggles.
-  static const Duration fast = Duration(milliseconds: 120);
+  static const Duration fast = Duration(milliseconds: 160);
 
   /// Small state changes: a chip, a nav item, a color.
-  static const Duration base = Duration(milliseconds: 220);
+  static const Duration base = Duration(milliseconds: 260);
 
   /// Content arriving: list items, a section replacing its skeleton.
-  static const Duration slow = Duration(milliseconds: 360);
+  static const Duration slow = Duration(milliseconds: 420);
+
+  /// A prominent, one-time home hero entrance.
+  static const Duration hero = Duration(milliseconds: 600);
 
   /// A whole screen entering.
   static const Duration page = Duration(milliseconds: 380);
@@ -31,25 +37,54 @@ abstract final class AppAnimations {
   static const Duration count = Duration(milliseconds: 700);
 
   /// Delay between siblings entering one after another.
-  static const Duration staggerStep = Duration(milliseconds: 55);
+  static const Duration staggerStep = Duration(milliseconds: 40);
 
-  /// Items past this index enter together instead of waiting their turn, so a
-  /// long list never feels slow.
-  static const int maxStaggerIndex = 6;
+  /// At most eight siblings are staggered; later items enter with the eighth.
+  static const int maxStaggerIndex = 7;
+
+  /// Reduced-motion transitions use a short fade instead of spatial motion.
+  static const Duration reducedMotionFade = Duration(milliseconds: 120);
 
   // Curves ------------------------------------------------------------------
 
   /// Default for anything entering or moving: quick start, long soft landing.
   static const Curve standard = Cubic(0.2, 0, 0, 1);
 
-  /// Entering with more character (nav pill, sheets).
-  static const Curve emphasized = Cubic(0.05, 0.7, 0.1, 1);
+  /// Decelerates into place for prominent entrances and shared transitions.
+  static const Curve emphasizedDecelerate = Cubic(0.05, 0.7, 0.1, 1);
 
-  /// Leaving: starts slow and gets out of the way.
-  static const Curve exit = Cubic(0.3, 0, 0.8, 0.15);
+  /// Accelerates out for dismissals and elements leaving the screen.
+  static const Curve emphasizedAccelerate = Cubic(0.3, 0, 0.8, 0.15);
+
+  /// Backwards-compatible alias used by existing transitions.
+  static const Curve emphasized = emphasizedDecelerate;
+
+  /// Backwards-compatible alias used by existing transitions.
+  static const Curve exit = emphasizedAccelerate;
 
   /// A confirmation settling with a small overshoot.
   static const Curve spring = Curves.easeOutBack;
+
+  // Physical springs for gesture-driven simulations. -----------------------
+
+  static const SpringDescription snappy = SpringDescription(
+    mass: 1,
+    stiffness: 500,
+    damping: 32,
+  );
+
+  static const SpringDescription smooth = SpringDescription(
+    mass: 1,
+    stiffness: 300,
+    damping: 28,
+  );
+
+  /// Reserve for celebratory moments; do not use for routine navigation.
+  static const SpringDescription bouncy = SpringDescription(
+    mass: 1,
+    stiffness: 260,
+    damping: 16,
+  );
 
   // Distances ---------------------------------------------------------------
 

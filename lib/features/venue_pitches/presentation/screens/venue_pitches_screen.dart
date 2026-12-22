@@ -26,6 +26,7 @@ import '../../../venue_shell/presentation/venue_format.dart';
 import '../cubit/venue_pitches_cubit.dart';
 import '../cubit/venue_pitches_state.dart';
 import '../widgets/pitch_edit_sheet_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Pitches of the open venue (add, edit, pause, delete, photos) and the
 /// owner's branches (publish, add), like the web page.
@@ -238,7 +239,7 @@ class _PitchesTab extends StatelessWidget {
                         IconButton(
                           tooltip: t('edit'),
                           onPressed: () => edit(VenuePitchModelRef(p.id)),
-                          icon: const Icon(Icons.edit_outlined),
+                          icon: const Icon(AppIcons.editOutlined),
                         ),
                       ],
                     ],
@@ -268,7 +269,7 @@ class _PitchesTab extends StatelessWidget {
                             await edit(VenuePitchModelRef(added.id));
                           }
                         },
-                  icon: const Icon(Icons.add_rounded),
+                  icon: const Icon(AppIcons.addRounded),
                   label: Text(t('add')),
                 ),
             ],
@@ -370,7 +371,7 @@ class _BranchesTab extends StatelessWidget {
               final id = await context.pushNamed<String>(AppRoutes.venueSetup);
               await sessionCubit.load(preferVenueId: id);
             },
-            icon: const Icon(Icons.add_business_rounded),
+            icon: const Icon(AppIcons.addBusinessRounded),
             label: Text(t('add')),
           ),
         ],

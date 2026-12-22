@@ -26,6 +26,7 @@ import '../../../venue_shell/presentation/venue_format.dart';
 import '../../../venue_shell/presentation/widgets/venue_section_card_widget.dart';
 import '../../domain/repos/venue_reports_repo.dart';
 import '../cubit/venue_reports_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Bookings, revenue, occupancy per pitch, peak hours and status split for
 /// a period, with the bookings CSV, like the web reports page.
@@ -87,7 +88,7 @@ class VenueReportsScreen extends StatelessWidget {
                             dimension: 20,
                             child: Mal3abakLoadingWidget(),
                           )
-                        : const Icon(Icons.ios_share_rounded),
+                        : const Icon(AppIcons.iosShareRounded),
                   ),
                 ),
               ],
@@ -296,7 +297,7 @@ class _Body extends StatelessWidget {
                     children: [
                       if (r.pitchUtilization.isEmpty)
                         VenueEmptyLineWidget(
-                          icon: Icons.stadium_outlined,
+                          icon: AppIcons.stadiumOutlined,
                           text: t('no_pitches'),
                         ),
                       for (final p in r.pitchUtilization)
@@ -338,7 +339,7 @@ class _Body extends StatelessWidget {
                         ..sort((a, b) => b.bookings.compareTo(a.bookings));
                       if (hours.isEmpty) {
                         return VenueEmptyLineWidget(
-                          icon: Icons.schedule_rounded,
+                          icon: AppIcons.scheduleRounded,
                           text: t('no_bookings'),
                         );
                       }
@@ -362,7 +363,7 @@ class _Body extends StatelessWidget {
                   title: t('status_title'),
                   child: r.statusDistribution.isEmpty
                       ? VenueEmptyLineWidget(
-                          icon: Icons.pie_chart_outline_rounded,
+                          icon: AppIcons.pieChartOutlineRounded,
                           text: t('no_bookings'),
                         )
                       : Column(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../styles/app_assets.dart';
+import '../styles/app_icons.dart';
 import 'app_header_icon_button_widget.dart';
 
 class AppBackButtonWidget extends StatelessWidget {
@@ -14,9 +14,8 @@ class AppBackButtonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppHeaderIconButtonWidget(
-      iconAsset: isClose ? AppAssets.icClose : AppAssets.icArrowBack,
+      icon: isClose ? AppIcons.close : AppIcons.arrowBackRounded,
       iconSize: isClose ? 20 : 22,
-      mirrorInLtr: !isClose,
       onTap: onTap ?? () => Navigator.of(context).maybePop(),
     );
   }

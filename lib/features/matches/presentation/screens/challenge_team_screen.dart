@@ -26,6 +26,7 @@ import '../widgets/challenge_venue_field_widget.dart';
 import '../widgets/send_challenge_bloc_listener.dart';
 import '../widgets/send_challenge_submit_bloc_builder.dart';
 import '../widgets/team_matchup_header_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ChallengeTeamScreen extends HookWidget {
   const ChallengeTeamScreen({required this.opponent, super.key});
@@ -142,7 +143,7 @@ class ChallengeTeamScreen extends HookWidget {
                       otherTeamId: opponent.id,
                     ),
                   ),
-                  icon: const Icon(Icons.forum_outlined),
+                  icon: const Icon(AppIcons.forumOutlined),
                   label: Text(
                     'matches.challenge.contact_team'.tr(context: context),
                   ),

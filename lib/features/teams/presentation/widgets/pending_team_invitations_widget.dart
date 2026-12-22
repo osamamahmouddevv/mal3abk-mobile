@@ -13,6 +13,7 @@ import '../../../../core/widgets/custom_skeleton_widget.dart';
 import '../../data/models/pending_team_invitation_model.dart';
 import '../../domain/repos/teams_repo.dart';
 import 'pending_team_invitation_row_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class PendingTeamInvitationsWidget extends StatefulWidget {
   const PendingTeamInvitationsWidget({required this.teamId, super.key});
@@ -98,7 +99,7 @@ class _PendingTeamInvitationsWidgetState
               IconButton(
                 tooltip: 'common.retry'.tr(context: context),
                 onPressed: _load,
-                icon: const Icon(Icons.refresh_rounded),
+                icon: const Icon(AppIcons.refreshRounded),
               ),
           ],
         ),

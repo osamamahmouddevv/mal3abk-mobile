@@ -2,12 +2,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../app/app_spaces.dart';
 import '../offline/network_status.dart';
-import '../styles/app_assets.dart';
 import '../styles/app_colors.dart';
+import '../styles/app_icons.dart';
 import '../styles/app_text_styles.dart';
 import '../theme/app_system_ui.dart';
 import '../utils/relative_time.dart';
@@ -79,10 +78,10 @@ class _OfflineBar extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
               child: Row(
                 children: [
-                  SvgPicture.asset(
-                    AppAssets.icWifiOff,
-                    width: 18.r,
-                    height: 18.r,
+                  Icon(
+                    AppIcons.wifiOffRounded,
+                    size: 18.r,
+                    color: AppColors.white,
                   ),
                   vSpace(9),
                   Expanded(

@@ -14,6 +14,7 @@ import '../../../../core/widgets/custom_text_form_field.dart';
 import '../../data/models/match_details_model.dart';
 import '../cubit/cancel_match_cubit.dart';
 import '../cubit/cancel_match_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// A captain can still withdraw the team after both sides agreed, until
 /// kick-off. Within three hours of it the withdrawal counts against the team,
@@ -53,7 +54,11 @@ class MatchWithdrawWidget extends StatelessWidget {
         height: 46.h,
         borderRadius: 14,
         borderColor: AppColors.redBorder,
-        icon: Icon(Icons.logout_rounded, size: 18.r, color: AppColors.redText),
+        icon: Icon(
+          AppIcons.logoutRounded,
+          size: 18.r,
+          color: AppColors.redText,
+        ),
         textStyle: AppTextStyles.font14SemiBold.copyWith(
           color: AppColors.redText,
         ),

@@ -27,6 +27,7 @@ import '../cubit/venue_session_cubit.dart';
 import '../cubit/venue_session_state.dart';
 import '../venue_page_route.dart';
 import '../widgets/venue_top_bar_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// One dashboard section in the "More" tab. [permission] hides it from roles
 /// that can't open it (the API checks every request anyway).
@@ -54,57 +55,57 @@ class VenueMoreScreen extends StatelessWidget {
   static final List<VenueMoreItem> items = [
     VenueMoreItem(
       key: 'pitches',
-      icon: Icons.stadium_outlined,
+      icon: AppIcons.stadiumOutlined,
       builder: (_) => const VenuePitchesScreen(),
     ),
     VenueMoreItem(
       key: 'schedule',
-      icon: Icons.schedule_rounded,
+      icon: AppIcons.scheduleRounded,
       builder: (_) => const VenueScheduleScreen(),
     ),
     VenueMoreItem(
       key: 'pricing',
-      icon: Icons.sell_outlined,
+      icon: AppIcons.sellOutlined,
       permission: VenuePermissions.venueView,
       builder: (_) => const VenuePricingScreen(),
     ),
     VenueMoreItem(
       key: 'policies',
-      icon: Icons.policy_outlined,
+      icon: AppIcons.policyOutlined,
       builder: (_) => const VenuePoliciesScreen(),
     ),
     VenueMoreItem(
       key: 'customers',
-      icon: Icons.groups_outlined,
+      icon: AppIcons.groupsOutlined,
       permission: VenuePermissions.customersView,
       builder: (_) => const VenueCustomersScreen(),
     ),
     VenueMoreItem(
       key: 'reports',
-      icon: Icons.bar_chart_rounded,
+      icon: AppIcons.barChartRounded,
       permission: VenuePermissions.reportsView,
       builder: (_) => const VenueReportsScreen(),
     ),
     VenueMoreItem(
       key: 'payouts',
-      icon: Icons.payments_outlined,
+      icon: AppIcons.paymentsOutlined,
       permission: VenuePermissions.reportsView,
       builder: (_) => const VenuePayoutsScreen(),
     ),
     VenueMoreItem(
       key: 'notifications',
-      icon: Icons.notifications_none_rounded,
+      icon: AppIcons.notificationsNoneRounded,
       builder: (_) => const VenueNotificationsScreen(),
     ),
     VenueMoreItem(
       key: 'staff',
-      icon: Icons.manage_accounts_outlined,
+      icon: AppIcons.manageAccountsOutlined,
       permission: VenuePermissions.staffManage,
       builder: (_) => const VenueStaffScreen(),
     ),
     VenueMoreItem(
       key: 'settings',
-      icon: Icons.settings_outlined,
+      icon: AppIcons.settingsOutlined,
       builder: (_) => const VenueSettingsScreen(),
     ),
   ];
@@ -185,7 +186,7 @@ class VenueMoreScreen extends StatelessWidget {
                   children: [
                     if (state.can(VenuePermissions.venueEdit)) ...[
                       SettingsActionTileWidget(
-                        icon: Icons.storefront_rounded,
+                        icon: AppIcons.storefrontRounded,
                         title: t('venue_setup'),
                         onTap: () async {
                           final cubit = context.read<VenueSessionCubit>();
@@ -199,7 +200,7 @@ class VenueMoreScreen extends StatelessWidget {
                       const Divider(height: 1),
                     ],
                     SettingsActionTileWidget(
-                      icon: Icons.add_business_rounded,
+                      icon: AppIcons.addBusinessRounded,
                       title: t('add_venue'),
                       onTap: () async {
                         final cubit = context.read<VenueSessionCubit>();
@@ -224,7 +225,7 @@ class VenueMoreScreen extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 child: BlocBuilder<LogoutCubit, LogoutState>(
                   builder: (context, logout) => SettingsActionTileWidget(
-                    icon: Icons.logout_rounded,
+                    icon: AppIcons.logoutRounded,
                     title: 'auth.logout'.tr(context: context),
                     isDestructive: true,
                     isLoading: logout is LogoutLoading,

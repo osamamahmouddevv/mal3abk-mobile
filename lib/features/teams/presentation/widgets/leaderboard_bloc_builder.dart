@@ -10,6 +10,7 @@ import '../cubit/leaderboard_cubit.dart';
 import '../cubit/leaderboard_state.dart';
 import 'rankings_header_widget.dart';
 import 'rankings_table_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class LeaderboardBlocBuilder extends StatelessWidget {
   const LeaderboardBlocBuilder({super.key});
@@ -61,7 +62,7 @@ class LeaderboardBlocBuilder extends StatelessWidget {
                               ),
                             )
                           : CustomStateWidget(
-                              icon: const Icon(Icons.emoji_events_outlined),
+                              icon: const Icon(AppIcons.emojiEventsOutlined),
                               title: entries.isEmpty
                                   ? 'teams.rankings.empty'.tr(context: context)
                                   : 'teams.rankings.not_ready_title'.tr(

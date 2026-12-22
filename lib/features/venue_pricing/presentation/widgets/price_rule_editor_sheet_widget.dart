@@ -18,6 +18,7 @@ import '../../../venue_shell/presentation/venue_format.dart';
 import '../../data/models/price_rule_model.dart';
 import '../cubit/venue_pricing_cubit.dart';
 import '../pricing_format.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Adds or edits a price rule or a temporary discount. Pops true once saved.
 class PriceRuleEditorSheetWidget extends HookWidget {
@@ -110,7 +111,7 @@ class PriceRuleEditorSheetWidget extends HookWidget {
                   if (v.isNotEmpty)
                     IconButton(
                       onPressed: () => onChanged(''),
-                      icon: const Icon(Icons.close_rounded, size: 18),
+                      icon: const Icon(AppIcons.closeRounded, size: 18),
                     ),
                 ],
               ),

@@ -7,6 +7,7 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ProfileVenueOwnerCardWidget extends StatelessWidget {
   const ProfileVenueOwnerCardWidget({super.key});
@@ -45,7 +46,7 @@ class ProfileVenueOwnerCardWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14.r),
               ),
               child: Icon(
-                Icons.stadium_rounded,
+                AppIcons.stadiumRounded,
                 size: 26.sp,
                 color: AppColors.white,
               ),
@@ -82,7 +83,7 @@ class ProfileVenueOwnerCardWidget extends StatelessWidget {
                 border: Border.all(color: AppColors.goldBorder),
               ),
               child: Icon(
-                Icons.arrow_forward_ios_rounded,
+                AppIcons.arrowForwardIosRounded,
                 size: 12.sp,
                 color: AppColors.goldDark,
               ),

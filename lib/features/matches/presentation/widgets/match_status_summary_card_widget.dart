@@ -9,6 +9,7 @@ import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/app_badge_widget.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../data/models/match_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class MatchStatusSummaryCardWidget extends StatelessWidget {
   const MatchStatusSummaryCardWidget({
@@ -103,7 +104,7 @@ class MatchStatusSummaryCardWidget extends StatelessWidget {
                     context: context,
                   ),
                   visualDensity: VisualDensity.compact,
-                  icon: Icon(Icons.chat_bubble_outline_rounded, size: 19.r),
+                  icon: Icon(AppIcons.chatBubbleOutlineRounded, size: 19.r),
                 ),
               ],
             ],

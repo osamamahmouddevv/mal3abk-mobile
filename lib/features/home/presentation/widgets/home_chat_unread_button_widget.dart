@@ -8,6 +8,7 @@ import '../../../chat/presentation/cubit/chat_unread_cubit.dart';
 import '../../../chat/presentation/screens/team_chat_screen.dart';
 import '../cubit/home_team_activity_cubit.dart';
 import '../cubit/home_team_activity_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class HomeChatUnreadButtonWidget extends StatelessWidget {
   const HomeChatUnreadButtonWidget({super.key});
@@ -79,7 +80,7 @@ class HomeChatUnreadButtonWidget extends StatelessWidget {
                       clipBehavior: Clip.none,
                       children: [
                         Icon(
-                          Icons.chat_bubble_outline,
+                          AppIcons.chatBubbleOutline,
                           size: 26.r,
                           color: AppColors.brandNavy,
                         ),

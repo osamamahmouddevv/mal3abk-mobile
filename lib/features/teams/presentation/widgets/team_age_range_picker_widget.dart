@@ -4,6 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/widgets/picker_field_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class TeamAgeRangePickerWidget extends StatelessWidget {
   const TeamAgeRangePickerWidget({
@@ -39,7 +40,7 @@ class TeamAgeRangePickerWidget extends StatelessWidget {
             hSpace(8),
             PickerFieldWidget(
               hint: 'teams.create.age_range_hint'.tr(context: context),
-              icon: Icons.groups_2_outlined,
+              icon: AppIcons.groups2Outlined,
               value: min == null || max == null ? null : '$min - $max',
               onTap: () async {
                 final selected = await showModalBottomSheet<int>(
@@ -55,7 +56,7 @@ class TeamAgeRangePickerWidget extends StatelessWidget {
                         title: Text(
                           '${ranges[index].$1} - ${ranges[index].$2}',
                         ),
-                        trailing: const Icon(Icons.chevron_left_rounded),
+                        trailing: const Icon(AppIcons.chevronLeftRounded),
                         onTap: () => Navigator.pop(context, index),
                       ),
                     ),

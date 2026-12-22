@@ -12,6 +12,7 @@ import 'chat_loading_skeleton_widget.dart';
 import 'chat_message_actions_sheet.dart';
 import 'chat_message_bubble.dart';
 import 'chat_message_swipe_reply_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ChatMessageList extends StatefulWidget {
   const ChatMessageList({
@@ -182,7 +183,7 @@ class _ChatEmptyState extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Icon(
-              Icons.forum_outlined,
+              AppIcons.forumOutlined,
               color: AppColors.brandNavy,
               size: 32.w,
             ),
@@ -218,7 +219,7 @@ class _ChatErrorState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.cloud_off_rounded, color: AppColors.brandRed, size: 42.r),
+          Icon(AppIcons.cloudOffRounded, color: AppColors.brandRed, size: 42.r),
           SizedBox(height: 12.h),
           Text(
             message,
@@ -228,7 +229,7 @@ class _ChatErrorState extends StatelessWidget {
           SizedBox(height: 14.h),
           FilledButton.tonalIcon(
             onPressed: onRetry,
-            icon: const Icon(Icons.refresh_rounded),
+            icon: const Icon(AppIcons.refreshRounded),
             label: Text('common.retry'.tr()),
           ),
         ],

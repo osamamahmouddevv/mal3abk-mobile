@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class FavoriteRemoveButtonWidget extends StatelessWidget {
   const FavoriteRemoveButtonWidget({required this.onTap, super.key});
@@ -31,10 +30,10 @@ class FavoriteRemoveButtonWidget extends StatelessWidget {
           customBorder: const CircleBorder(),
           child: Padding(
             padding: EdgeInsets.all(10.r),
-            child: SvgPicture.asset(
-              AppAssets.icHeartFilled,
-              width: 20.r,
-              height: 20.r,
+            child: Icon(
+              AppIcons.favorite,
+              size: 20.r,
+              color: AppColors.brandRed,
             ),
           ),
         ),

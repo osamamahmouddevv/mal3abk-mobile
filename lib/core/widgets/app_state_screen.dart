@@ -9,6 +9,7 @@ import '../styles/app_shadows.dart';
 import '../styles/app_text_styles.dart';
 import 'custom_button.dart';
 import 'mal3abak_loading_widget.dart';
+import '../styles/app_icons.dart';
 
 enum AppStateScreenMode { splash, forceUpdate, maintenance }
 
@@ -83,8 +84,8 @@ class AppStateContent extends StatelessWidget {
             children: [
               _StateIcon(
                 icon: isMaintenance
-                    ? Icons.build_rounded
-                    : Icons.download_rounded,
+                    ? AppIcons.buildRounded
+                    : AppIcons.downloadRounded,
                 backgroundColor: isMaintenance
                     ? AppColors.goldLight
                     : AppColors.lightSurface,

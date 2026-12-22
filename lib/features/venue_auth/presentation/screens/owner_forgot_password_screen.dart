@@ -13,6 +13,7 @@ import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
 import '../cubit/owner_forgot_password_cubit.dart';
 import '../cubit/owner_forgot_password_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Sends the password reset link to the owner's email; the link opens the
 /// venue web page where the new password is set.
@@ -69,7 +70,7 @@ class OwnerForgotPasswordScreen extends HookWidget {
                       if (state is OwnerForgotPasswordSent) ...[
                         AlertBannerWidget(
                           type: AlertBannerType.info,
-                          icon: Icons.check_circle_outline_rounded,
+                          icon: AppIcons.checkCircleOutlineRounded,
                           message: t('sent'),
                         ),
                         hSpace(12),

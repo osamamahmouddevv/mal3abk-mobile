@@ -5,6 +5,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class SlotTakenBannerWidget extends StatelessWidget {
   const SlotTakenBannerWidget({super.key});
@@ -21,7 +22,7 @@ class SlotTakenBannerWidget extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.event_busy_rounded, color: AppColors.redText, size: 22.r),
+          Icon(AppIcons.eventBusyRounded, color: AppColors.redText, size: 22.r),
           vSpace(10),
           Expanded(
             child: Column(

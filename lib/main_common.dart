@@ -19,6 +19,7 @@ import 'core/utils/app_bloc_observer.dart';
 import 'core/utils/app_logger.dart';
 import 'core/utils/cairo_time.dart';
 import 'mal3abk_app.dart';
+import 'core/styles/app_icons.dart';
 
 Future<void> mainCommon(EnvConfig envConfig) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -62,7 +63,7 @@ Future<void> mainCommon(EnvConfig envConfig) async {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(
-                  Icons.error_outline,
+                  AppIcons.errorOutline,
                   color: AppColors.brandRed,
                   size: 36,
                 ),

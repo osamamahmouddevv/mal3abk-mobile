@@ -27,6 +27,7 @@ import '../../../venue_shell/presentation/venue_page_route.dart';
 import '../../domain/repos/venue_customers_repo.dart';
 import '../cubit/venue_customers_cubit.dart';
 import 'venue_customer_detail_screen.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Customers who booked at this venue, with search, filters, export and
 /// each customer's profile.
@@ -53,7 +54,7 @@ class VenueCustomersScreen extends StatelessWidget {
               actions: [
                 IconButton(
                   tooltip: t('export'),
-                  icon: const Icon(Icons.ios_share_rounded),
+                  icon: const Icon(AppIcons.iosShareRounded),
                   onPressed: () => _export(context, cubit.state.visible),
                 ),
               ],

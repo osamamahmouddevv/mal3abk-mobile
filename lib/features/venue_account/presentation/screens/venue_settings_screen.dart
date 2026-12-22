@@ -24,6 +24,7 @@ import '../../../venue_shell/presentation/widgets/venue_section_card_widget.dart
 import '../../domain/repos/venue_account_repo.dart';
 import '../cubit/venue_account_cubit.dart';
 import '../widgets/venue_fields_sheet_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Venue details and the owner's account and security, like the web
 /// settings page.
@@ -230,7 +231,7 @@ class _BodyState extends State<_Body> {
                   );
                   await sessionCubit.load();
                 },
-                icon: const Icon(Icons.storefront_outlined),
+                icon: const Icon(AppIcons.storefrontOutlined),
                 label: Text(t('edit_venue')),
               ),
             ),
@@ -341,7 +342,7 @@ class _BodyState extends State<_Body> {
                       onPressed: () => Clipboard.setData(
                         ClipboardData(text: state.totpSecret ?? ''),
                       ),
-                      icon: const Icon(Icons.copy_rounded, size: 16),
+                      icon: const Icon(AppIcons.copyRounded, size: 16),
                       label: Text(t('copy_key')),
                     ),
                     CustomTextFormField(
@@ -388,7 +389,7 @@ class _BodyState extends State<_Body> {
               child: OutlinedButton.icon(
                 onPressed: () =>
                     context.pushNamed<void>(AppRoutes.activeSessions),
-                icon: const Icon(Icons.devices_other_rounded),
+                icon: const Icon(AppIcons.devicesOtherRounded),
                 label: Text(t('devices_open')),
               ),
             ),

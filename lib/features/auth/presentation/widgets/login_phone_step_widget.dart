@@ -15,6 +15,7 @@ import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
 import '../../../../core/widgets/phone_prefix_widget.dart';
 import '../cubit/send_otp_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class LoginPhoneStepWidget extends HookWidget {
   const LoginPhoneStepWidget({
@@ -70,7 +71,7 @@ class LoginPhoneStepWidget extends HookWidget {
           hSpace(16),
           AlertBannerWidget(
             type: AlertBannerType.warning,
-            icon: Icons.hourglass_top_rounded,
+            icon: AppIcons.hourglassTopRounded,
             message: 'auth.login.rate_limited'.tr(
               context: context,
               args: [clock],

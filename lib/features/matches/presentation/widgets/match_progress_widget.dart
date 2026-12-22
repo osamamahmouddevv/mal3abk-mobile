@@ -8,6 +8,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../domain/match_progress.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// The road from challenge to played match as numbered steps, with what is
 /// needed next (and from whom) under the current one.
@@ -92,7 +93,7 @@ class MatchProgressWidget extends StatelessWidget {
                                     tooltip: t('chat_about_pitch'),
                                     visualDensity: VisualDensity.compact,
                                     icon: Icon(
-                                      Icons.chat_bubble_outline,
+                                      AppIcons.chatBubbleOutline,
                                       size: 19.r,
                                     ),
                                   ),
@@ -185,12 +186,12 @@ class _Dot extends StatelessWidget {
       ProgressStepState.done => (
         AppColors.successGreen,
         AppColors.white,
-        Icon(Icons.check_rounded, size: 16.r, color: AppColors.white),
+        Icon(AppIcons.checkRounded, size: 16.r, color: AppColors.white),
       ),
       ProgressStepState.failed => (
         AppColors.redText,
         AppColors.white,
-        Icon(Icons.close_rounded, size: 16.r, color: AppColors.white),
+        Icon(AppIcons.closeRounded, size: 16.r, color: AppColors.white),
       ),
       ProgressStepState.current => (
         AppColors.accentGold,

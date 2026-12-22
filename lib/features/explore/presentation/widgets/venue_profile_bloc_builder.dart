@@ -31,12 +31,14 @@ import '../../../reviews/presentation/screens/venue_reviews_screen.dart';
 class VenueProfileBlocBuilder extends StatelessWidget {
   const VenueProfileBlocBuilder({
     required this.venueId,
+    this.heroPhotoUrl,
     required this.selectedTab,
     required this.onTabSelected,
     super.key,
   });
 
   final String venueId;
+  final String? heroPhotoUrl;
   final int selectedTab;
   final ValueChanged<int> onTabSelected;
 
@@ -185,9 +187,12 @@ class VenueProfileBlocBuilder extends StatelessWidget {
                   context.read<VenueProfileCubit>().loadVenue(venueId),
             ),
           ),
-          _ => const Scaffold(
+          _ => Scaffold(
             backgroundColor: AppColors.pageBackground,
-            body: VenueProfileSkeletonWidget(),
+            body: VenueProfileSkeletonWidget(
+              venueId: venueId,
+              coverPhotoUrl: heroPhotoUrl,
+            ),
           ),
         },
       ),

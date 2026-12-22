@@ -27,6 +27,7 @@ import '../cubit/venue_pricing_cubit.dart';
 import '../pricing_format.dart';
 import '../widgets/price_preview_card_widget.dart';
 import '../widgets/price_rule_editor_sheet_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Pricing rules and temporary discounts, like the web "prices" page. The
 /// API computes every price; this only edits the rules.
@@ -245,7 +246,7 @@ class _Body extends StatelessWidget {
                             ),
                           ),
                         ),
-                        icon: const Icon(Icons.sell_outlined),
+                        icon: const Icon(AppIcons.sellOutlined),
                         label: Text(t('add_discount')),
                       ),
                     ),
@@ -261,7 +262,7 @@ class _Body extends StatelessWidget {
                             ),
                           );
                         },
-                        icon: const Icon(Icons.add_rounded),
+                        icon: const Icon(AppIcons.addRounded),
                         label: Text(t('add_rule')),
                       ),
                     ),

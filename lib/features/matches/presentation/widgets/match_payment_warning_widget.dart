@@ -6,6 +6,7 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class MatchPaymentWarningWidget extends StatelessWidget {
   const MatchPaymentWarningWidget({super.key});
@@ -17,7 +18,7 @@ class MatchPaymentWarningWidget extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(Icons.gpp_maybe_rounded, color: AppColors.redText, size: 24.r),
+        Icon(AppIcons.gppMaybeRounded, color: AppColors.redText, size: 24.r),
         hSpace(10),
         Expanded(
           child: Column(

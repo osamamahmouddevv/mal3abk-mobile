@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../styles/app_assets.dart';
 import '../styles/app_colors.dart';
+import '../styles/app_icons.dart';
 import '../styles/app_text_styles.dart';
 
 class CustomSearchFieldWidget extends StatelessWidget {
@@ -49,10 +48,10 @@ class CustomSearchFieldWidget extends StatelessWidget {
           ),
           prefixIcon: Padding(
             padding: EdgeInsetsDirectional.only(start: 14.w, end: 9.w),
-            child: SvgPicture.asset(
-              AppAssets.icSearch17,
-              width: 17.r,
-              height: 18.r,
+            child: Icon(
+              AppIcons.searchRounded,
+              size: 18.r,
+              color: AppColors.brandNavy,
             ),
           ),
           prefixIconConstraints: const BoxConstraints(),

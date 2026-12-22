@@ -9,6 +9,7 @@ import '../../../../core/widgets/searchable_picker_sheet_widget.dart';
 import '../../../venue_shell/data/models/venue_model.dart';
 import '../../data/models/venue_bookings_query.dart';
 import '../cubit/venue_bookings_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Pitch, period, source and sort filters as a row of dropdown chips.
 class VenueBookingsFiltersWidget extends StatelessWidget {
@@ -90,7 +91,7 @@ class VenueBookingsFiltersWidget extends StatelessWidget {
           _DropdownChip(
             label: t('sort_${query.sort.name}'),
             active: false,
-            icon: Icons.swap_vert_rounded,
+            icon: AppIcons.swapVertRounded,
             onTap: () async {
               const values = VenueBookingsSort.values;
               final i = await pick(t('sort'), [
@@ -112,7 +113,7 @@ class _DropdownChip extends StatelessWidget {
     required this.label,
     required this.active,
     required this.onTap,
-    this.icon = Icons.keyboard_arrow_down_rounded,
+    this.icon = AppIcons.keyboardArrowDownRounded,
   });
 
   final String label;

@@ -15,6 +15,7 @@ import '../../../notifications/presentation/cubit/unread_notifications_cubit.dar
 import '../cubit/join_team_cubit.dart';
 import '../cubit/join_team_state.dart';
 import '../cubit/my_teams_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// A prominent, actionable invitation card shown above the player's teams.
 ///
@@ -93,7 +94,7 @@ class TeamInvitationAttentionCardWidget extends StatelessWidget {
                         Row(
                           children: [
                             Icon(
-                              Icons.notifications_active_rounded,
+                              AppIcons.notificationsActiveRounded,
                               color: AppColors.accentGold,
                               size: 16.r,
                             ),

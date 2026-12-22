@@ -12,6 +12,7 @@ import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
 import '../../../../core/widgets/shimmer_list_skeleton_widget.dart';
 import '../cubit/support_tickets_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class SupportTicketThreadScreen extends StatefulWidget {
   const SupportTicketThreadScreen({required this.ticketId, super.key});
@@ -85,8 +86,8 @@ class _SupportTicketThreadScreenState extends State<SupportTicketThreadScreen> {
                           ),
                           Icon(
                             detail.ticket.status == 'Closed'
-                                ? Icons.lock_outline
-                                : Icons.support_agent_rounded,
+                                ? AppIcons.lockOutline
+                                : AppIcons.supportAgentRounded,
                             color: AppColors.brandNavy,
                           ),
                         ],

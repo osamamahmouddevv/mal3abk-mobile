@@ -8,6 +8,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../../core/widgets/empty_note_box_widget.dart';
 import '../../data/models/public_deposit_policy_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class VenuePoliciesTabWidget extends StatelessWidget {
   const VenuePoliciesTabWidget({required this.policy, super.key});
@@ -29,7 +30,7 @@ class VenuePoliciesTabWidget extends StatelessWidget {
 
     final items = <_PolicyItem>[
       _PolicyItem(
-        icon: Icons.payments_outlined,
+        icon: AppIcons.paymentsOutlined,
         iconColor: const Color(0xFF16A34A),
         iconBgColor: const Color(0xFFF0FDF4),
         text: p.depositType == 'Percentage'
@@ -37,13 +38,13 @@ class VenuePoliciesTabWidget extends StatelessWidget {
             : t('deposit_fixed', [n(p.depositValue)]),
       ),
       _PolicyItem(
-        icon: Icons.timer_outlined,
+        icon: AppIcons.timerOutlined,
         iconColor: const Color(0xFFEA580C),
         iconBgColor: const Color(0xFFFFF7ED),
         text: t('proof_window', [n(p.proofSubmissionWindowMinutes)]),
       ),
       _PolicyItem(
-        icon: Icons.published_with_changes_rounded,
+        icon: AppIcons.publishedWithChangesRounded,
         iconColor: const Color(0xFF2563EB),
         iconBgColor: const Color(0xFFEFF6FF),
         text: switch (p.refundEligibility) {
@@ -56,13 +57,13 @@ class VenuePoliciesTabWidget extends StatelessWidget {
         },
       ),
       _PolicyItem(
-        icon: Icons.schedule_rounded,
+        icon: AppIcons.scheduleRounded,
         iconColor: const Color(0xFF0D9488),
         iconBgColor: const Color(0xFFF0FDFA),
         text: t('late_grace', [n(p.lateArrivalGraceMinutes)]),
       ),
       _PolicyItem(
-        icon: Icons.person_off_outlined,
+        icon: AppIcons.personOffOutlined,
         iconColor: const Color(0xFFE11D48),
         iconBgColor: const Color(0xFFFFF1F2),
         text: switch (p.noShowRule) {
@@ -73,7 +74,7 @@ class VenuePoliciesTabWidget extends StatelessWidget {
       ),
       if (p.allowReschedule)
         _PolicyItem(
-          icon: Icons.edit_calendar_rounded,
+          icon: AppIcons.editCalendarRounded,
           iconColor: const Color(0xFF7C3AED),
           iconBgColor: const Color(0xFFF5F3FF),
           text: t('reschedule', [n(p.rescheduleDeadlineHours)]),
@@ -96,7 +97,7 @@ class VenuePoliciesTabWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Icon(
-                  Icons.shield_outlined,
+                  AppIcons.shieldOutlined,
                   size: 20.r,
                   color: AppColors.pitchGreenDark,
                 ),
@@ -158,7 +159,7 @@ class VenuePoliciesTabWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Icon(
-                    Icons.info_outline_rounded,
+                    AppIcons.infoOutlineRounded,
                     size: 18.r,
                     color: AppColors.textMuted,
                   ),

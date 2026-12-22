@@ -1,11 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 /// The receipt box before a photo is chosen.
@@ -28,10 +27,10 @@ class UploadProofEmptyDropzoneWidget extends StatelessWidget {
               color: AppColors.lightSurface,
               shape: BoxShape.circle,
             ),
-            child: SvgPicture.asset(
-              AppAssets.icUpload,
-              width: 26.r,
-              height: 26.r,
+            child: Icon(
+              AppIcons.upload,
+              size: 26.r,
+              color: AppColors.brandNavy,
             ),
           ),
           hSpace(8),

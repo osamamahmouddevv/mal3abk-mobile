@@ -17,6 +17,7 @@ import '../../../venue_shell/presentation/venue_format.dart';
 import '../../data/models/manual_booking_request_body.dart';
 import '../cubit/venue_calendar_cubit.dart';
 import '../cubit/venue_calendar_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Bottom bar while hours are picked: book them all, or free the picked
 /// manual bookings and blocked periods.
@@ -122,7 +123,7 @@ class CalendarBulkBarWidget extends StatelessWidget {
                 IconButton(
                   tooltip: 'common.cancel'.tr(context: context),
                   onPressed: () => cubit.clearPicks(stopPicking: true),
-                  icon: const Icon(Icons.close_rounded),
+                  icon: const Icon(AppIcons.closeRounded),
                 ),
               ],
             ),

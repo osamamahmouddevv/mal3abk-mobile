@@ -24,6 +24,7 @@ import '../cubit/venue_bookings_cubit.dart';
 import '../cubit/venue_bookings_state.dart';
 import 'venue_booking_card_widget.dart';
 import 'venue_bookings_filters_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class VenueBookingsListWidget extends StatelessWidget {
   const VenueBookingsListWidget({super.key});
@@ -92,7 +93,7 @@ class VenueBookingsListWidget extends StatelessWidget {
                       padding: EdgeInsets.all(24.r),
                       children: [
                         Icon(
-                          Icons.inbox_outlined,
+                          AppIcons.inboxOutlined,
                           size: 48.r,
                           color: AppColors.textMuted,
                         ),

@@ -7,6 +7,7 @@ import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 import 'app_badge_widget.dart';
 import 'custom_card_widget.dart';
+import '../styles/app_icons.dart';
 
 class MatchCardWidget extends StatelessWidget {
   const MatchCardWidget({
@@ -135,7 +136,7 @@ class MatchCardWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.location_on_outlined,
+                AppIcons.locationOnOutlined,
                 size: 14.sp,
                 color: AppColors.textSecondary,
               ),

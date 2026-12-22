@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/network/api_result.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../data/repos/reviews_repo.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class SubmitVenueReviewScreen extends StatefulWidget {
   const SubmitVenueReviewScreen({
@@ -49,7 +50,7 @@ class _SubmitVenueReviewScreenState extends State<SubmitVenueReviewScreen> {
                 IconButton(
                   onPressed: () => setState(() => rating = i),
                   icon: Icon(
-                    i <= rating ? Icons.star : Icons.star_border,
+                    i <= rating ? AppIcons.star : AppIcons.starBorder,
                     color: Colors.amber,
                     size: 40,
                   ),

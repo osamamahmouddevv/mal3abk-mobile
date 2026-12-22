@@ -14,6 +14,7 @@ import '../cubit/favorites_state.dart';
 import 'favorite_venue_card_skeleton_widget.dart';
 import 'favorite_venue_card_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class FavoritesBlocBuilder extends StatelessWidget {
   const FavoritesBlocBuilder({super.key});
@@ -32,7 +33,7 @@ class FavoritesBlocBuilder extends StatelessWidget {
       builder: (context, state) => switch (state) {
         FavoritesSuccess(:final venues) when venues.isEmpty =>
           CustomStateWidget(
-            icon: const Icon(Icons.favorite_border_rounded, size: 48),
+            icon: const Icon(AppIcons.favoriteBorderRounded, size: 48),
             title: 'explore.favorites_empty_title'.tr(context: context),
             description: 'explore.favorites_empty_desc'.tr(context: context),
           ),

@@ -9,6 +9,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/utils/media_url.dart';
 import '../../data/models/team_member_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class TacticalPlayerProfileDialog extends StatelessWidget {
   const TacticalPlayerProfileDialog({required this.member, super.key});
@@ -49,7 +50,7 @@ class TacticalPlayerProfileDialog extends StatelessWidget {
               child: IconButton(
                 tooltip: 'teams.tactics.player_card_close'.tr(context: context),
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.close_rounded),
+                icon: const Icon(AppIcons.closeRounded),
               ),
             ),
             Container(
@@ -93,7 +94,7 @@ class TacticalPlayerProfileDialog extends StatelessWidget {
             if (member.position?.trim().isNotEmpty == true) ...[
               SizedBox(height: 8.h),
               _InfoPill(
-                icon: Icons.sports_soccer_rounded,
+                icon: AppIcons.sportsSoccerRounded,
                 text: member.position!,
               ),
             ],

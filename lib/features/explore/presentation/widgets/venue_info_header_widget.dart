@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class VenueInfoHeaderWidget extends StatelessWidget {
@@ -33,7 +32,11 @@ class VenueInfoHeaderWidget extends StatelessWidget {
           hSpace(12),
           Row(
             children: [
-              SvgPicture.asset(AppAssets.icPinGray, width: 14.r, height: 14.r),
+              Icon(
+                AppIcons.locationOnOutlined,
+                size: 14.r,
+                color: AppColors.textMuted,
+              ),
               vSpace(4),
               Expanded(
                 child: Text(

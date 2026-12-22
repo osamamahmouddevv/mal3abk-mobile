@@ -8,6 +8,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../data/models/venue_offer_model.dart';
 import 'venue_offer_text.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// The venue's running offer on its profile: how much it takes off, until
 /// when, and the starting price before and after.
@@ -49,7 +50,7 @@ class VenueOfferBannerWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(12.r),
             ),
             child: Icon(
-              Icons.local_offer_rounded,
+              AppIcons.localOfferRounded,
               color: AppColors.white,
               size: 20.r,
             ),

@@ -10,6 +10,7 @@ import '../utils/search_text.dart';
 import 'custom_search_field_widget.dart';
 import 'picker_option_tile_widget.dart';
 import 'sheet_drag_handle_widget.dart';
+import '../styles/app_icons.dart';
 
 /// A bottom sheet to pick one of [options], with a search box that matches
 /// loosely (Arabic spelling variants, case). [extraOption] is an always-shown
@@ -122,7 +123,7 @@ class SearchablePickerSheetWidget extends HookWidget {
                 if (extraOption != null)
                   PickerOptionTileWidget(
                     label: extraOption!,
-                    icon: Icons.edit_location_alt_outlined,
+                    icon: AppIcons.editLocationAltOutlined,
                     isSelected: selectedIndex == options.length,
                     onTap: () => pick(options.length),
                   ),

@@ -11,6 +11,7 @@ import '../../../../core/utils/media_url.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/image_source_sheet_widget.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Thumbnails with a remove button and an add tile that picks a photo.
 class VenuePhotoGridWidget extends StatelessWidget {
@@ -88,7 +89,7 @@ class VenuePhotoGridWidget extends StatelessWidget {
                       child: Padding(
                         padding: EdgeInsets.all(4.r),
                         child: Icon(
-                          Icons.close_rounded,
+                          AppIcons.closeRounded,
                           size: 16.r,
                           color: AppColors.white,
                           semanticLabel: 'venue.setup.photos.remove'.tr(
@@ -119,7 +120,7 @@ class VenuePhotoGridWidget extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
-                        Icons.add_a_photo_outlined,
+                        AppIcons.addAPhotoOutlined,
                         color: AppColors.textSecondary,
                         size: 24.r,
                       ),

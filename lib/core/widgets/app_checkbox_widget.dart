@@ -3,6 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../styles/app_colors.dart';
 import '../styles/app_motion.dart';
+import '../styles/app_icons.dart';
 
 /// 22px rounded checkbox from the design system (tap handled by the parent).
 class AppCheckboxWidget extends StatelessWidget {
@@ -29,7 +30,7 @@ class AppCheckboxWidget extends StatelessWidget {
         scale: value ? 1 : 0,
         duration: AppMotion.medium,
         curve: AppMotion.emphasized,
-        child: Icon(Icons.check_rounded, size: 16.r, color: AppColors.white),
+        child: Icon(AppIcons.checkRounded, size: 16.r, color: AppColors.white),
       ),
     );
   }

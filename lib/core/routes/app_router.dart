@@ -1,4 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
+import 'package:flutter/cupertino.dart';
 import '../../features/explore/presentation/cubit/featured_venues_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -346,24 +348,39 @@ class AppRouter {
         );
 
       case AppRoutes.venueProfile:
-        final venueId = settings.arguments;
-        if (venueId is! String) return _errorRoute('Missing venue id');
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => MultiBlocProvider(
-            providers: [
-              BlocProvider<VenueProfileCubit>(
-                create: (_) => sl<VenueProfileCubit>()..loadVenue(venueId),
-              ),
-              BlocProvider<FavoriteToggleCubit>(
-                create: (_) => sl<FavoriteToggleCubit>(),
-              ),
-              BlocProvider<VenueReviewsCubit>(
-                create: (_) => sl<VenueReviewsCubit>()..load(venueId),
-              ),
-            ],
-            child: VenueProfileScreen(venueId: venueId),
+        final venueArgs = switch (settings.arguments) {
+          final String venueId => (venueId: venueId, heroPhotoUrl: null),
+          final ({String venueId, String? heroPhotoUrl}) args => args,
+          _ => null,
+        };
+        if (venueArgs == null) return _errorRoute('Missing venue id');
+        Widget venueBuilder(BuildContext _) => MultiBlocProvider(
+          providers: [
+            BlocProvider<VenueProfileCubit>(
+              create: (_) =>
+                  sl<VenueProfileCubit>()..loadVenue(venueArgs.venueId),
+            ),
+            BlocProvider<FavoriteToggleCubit>(
+              create: (_) => sl<FavoriteToggleCubit>(),
+            ),
+            BlocProvider<VenueReviewsCubit>(
+              create: (_) => sl<VenueReviewsCubit>()..load(venueArgs.venueId),
+            ),
+          ],
+          child: VenueProfileScreen(
+            venueId: venueArgs.venueId,
+            heroPhotoUrl: venueArgs.heroPhotoUrl,
           ),
+        );
+        if (defaultTargetPlatform == TargetPlatform.iOS) {
+          return CupertinoPageRoute<void>(
+            settings: settings,
+            builder: venueBuilder,
+          );
+        }
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: venueBuilder,
         );
 
       case AppRoutes.submitVenueReview:

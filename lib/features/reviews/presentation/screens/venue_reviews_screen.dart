@@ -6,6 +6,7 @@ import '../../../../core/widgets/custom_state_widget.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../data/models/review_models.dart';
 import '../cubit/reviews_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class VenueReviewsScreen extends StatelessWidget {
   const VenueReviewsScreen({required this.venueId, super.key});
@@ -16,7 +17,7 @@ class VenueReviewsScreen extends StatelessWidget {
         builder: (context, state) => switch (state) {
           VenueReviewsSuccess(:final data) when data.items.isEmpty =>
             CustomStateWidget(
-              icon: const Icon(Icons.star_outline_rounded, size: 48),
+              icon: const Icon(AppIcons.starOutlineRounded, size: 48),
               title: 'explore.venue.reviews.empty_title'.tr(context: context),
               description: 'explore.venue.reviews.empty_description'.tr(
                 context: context,
@@ -46,7 +47,7 @@ class _ReviewsBody extends StatelessWidget {
     children: [
       Row(
         children: [
-          const Icon(Icons.star, color: Colors.amber),
+          const Icon(AppIcons.star, color: Colors.amber),
           const SizedBox(width: 6),
           Text(
             data.average?.toStringAsFixed(1) ?? '—',

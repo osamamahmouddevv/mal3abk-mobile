@@ -20,6 +20,7 @@ import '../cubit/my_bookings_state.dart';
 import '../cubit/my_bookings_tab.dart';
 import 'booking_status_style.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class MyBookingsBlocBuilder extends StatelessWidget {
   const MyBookingsBlocBuilder({super.key});
@@ -111,10 +112,10 @@ class MyBookingsBlocBuilder extends StatelessWidget {
             MyBookingsSuccess(:final items, :final tab) when items.isEmpty =>
               CustomStateWidget(
                 icon: Icon(switch (tab) {
-                  MyBookingsTab.upcoming => Icons.event_available_rounded,
-                  MyBookingsTab.pending => Icons.hourglass_top_rounded,
-                  MyBookingsTab.completed => Icons.sports_soccer_rounded,
-                  MyBookingsTab.cancelled => Icons.event_busy_rounded,
+                  MyBookingsTab.upcoming => AppIcons.eventAvailableRounded,
+                  MyBookingsTab.pending => AppIcons.hourglassTopRounded,
+                  MyBookingsTab.completed => AppIcons.sportsSoccerRounded,
+                  MyBookingsTab.cancelled => AppIcons.eventBusyRounded,
                 }),
                 title: 'booking.list.empty_${tab.name}'.tr(context: context),
                 description: 'booking.list.empty_desc_${tab.name}'.tr(

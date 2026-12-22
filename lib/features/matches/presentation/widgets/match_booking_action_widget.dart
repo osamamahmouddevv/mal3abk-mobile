@@ -12,6 +12,7 @@ import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../explore/presentation/screens/pitch_and_time_screen.dart';
 import '../../data/models/match_details_model.dart';
 import '../../data/models/match_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class MatchBookingActionWidget extends StatelessWidget {
   const MatchBookingActionWidget({required this.details, super.key});
@@ -63,8 +64,8 @@ class MatchBookingActionWidget extends StatelessWidget {
               children: [
                 Icon(
                   receipt?.isDepositPaid == true
-                      ? Icons.check_circle_rounded
-                      : Icons.receipt_long_rounded,
+                      ? AppIcons.checkCircleRounded
+                      : AppIcons.receiptLongRounded,
                   color: receipt?.isDepositPaid == true
                       ? AppColors.successGreen
                       : AppColors.goldDark,
@@ -123,7 +124,11 @@ class MatchBookingActionWidget extends StatelessWidget {
         backgroundColor: AppColors.goldLight,
         child: Row(
           children: [
-            Icon(Icons.schedule_rounded, color: AppColors.goldDark, size: 24.r),
+            Icon(
+              AppIcons.scheduleRounded,
+              color: AppColors.goldDark,
+              size: 24.r,
+            ),
             hSpace(10),
             Expanded(
               child: Text(
@@ -153,7 +158,7 @@ class MatchBookingActionWidget extends StatelessWidget {
           Row(
             children: [
               Icon(
-                Icons.sports_soccer_rounded,
+                AppIcons.sportsSoccerRounded,
                 color: AppColors.goldDark,
                 size: 24.r,
               ),
@@ -189,7 +194,7 @@ class MatchBookingActionWidget extends StatelessWidget {
             height: 48.h,
             borderRadius: 14,
             type: CustomButtonType.primary,
-            icon: Icon(Icons.arrow_forward_rounded, size: 18.r),
+            icon: Icon(AppIcons.arrowForwardRounded, size: 18.r),
           ),
         ],
       ),

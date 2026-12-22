@@ -10,6 +10,7 @@ import '../../../../core/widgets/custom_card_widget.dart';
 import '../../data/models/captaincy_offer_model.dart';
 import '../../data/models/team_profile_model.dart';
 import '../cubit/team_action_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Animated, inline hand-over card matching the design's captaincy offer state.
 class CaptaincyOfferBannerWidget extends StatelessWidget {
@@ -76,7 +77,7 @@ class CaptaincyOfferBannerWidget extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
-                    Icons.swap_horiz_rounded,
+                    AppIcons.swapHorizRounded,
                     color: AppColors.brandNavy,
                   ),
                 ),

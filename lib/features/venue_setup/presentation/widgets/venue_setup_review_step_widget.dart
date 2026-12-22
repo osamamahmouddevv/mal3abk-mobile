@@ -14,6 +14,7 @@ import '../../../venue_shell/presentation/venue_format.dart';
 import '../../../venue_shell/presentation/widgets/venue_section_card_widget.dart';
 import '../cubit/venue_setup_cubit.dart';
 import '../cubit/venue_setup_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Step 4: how the venue earns (commission model) and sending it for review.
 class VenueSetupReviewStepWidget extends HookWidget {
@@ -72,7 +73,7 @@ class VenueSetupReviewStepWidget extends HookWidget {
                 child: Row(
                   children: [
                     const Icon(
-                      Icons.check_circle_rounded,
+                      AppIcons.checkCircleRounded,
                       color: AppColors.successGreen,
                     ),
                     SizedBox(width: 10.w),
@@ -134,14 +135,14 @@ class CommissionTermsWidget extends StatelessWidget {
       _ => t('default'),
     };
     final steps = [
-      (Icons.smartphone_rounded, t('step_1')),
-      (Icons.receipt_long_rounded, t('step_2')),
+      (AppIcons.smartphoneRounded, t('step_1')),
+      (AppIcons.receiptLongRounded, t('step_2')),
       (
-        Icons.percent_rounded,
+        AppIcons.percentRounded,
         'venue.commission.step_3'.tr(context: context, args: [label]),
       ),
-      (Icons.payments_rounded, t('step_4')),
-      (Icons.event_available_rounded, t('step_5')),
+      (AppIcons.paymentsRounded, t('step_4')),
+      (AppIcons.eventAvailableRounded, t('step_5')),
     ];
     return VenueSectionCardWidget(
       title: t('title'),

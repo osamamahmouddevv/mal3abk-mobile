@@ -21,6 +21,7 @@ import '../cubit/manual_booking_cubit.dart';
 import '../cubit/manual_booking_state.dart';
 import 'manual_booking_customer_sheet_widget.dart';
 import 'manual_booking_time_picker_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ManualBookingFormWidget extends HookWidget {
   const ManualBookingFormWidget({
@@ -75,7 +76,7 @@ class ManualBookingFormWidget extends HookWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _PickerTile(
-                    icon: Icons.stadium_rounded,
+                    icon: AppIcons.stadiumRounded,
                     label: t('pitch'),
                     value: pitchIndex < 0
                         ? t('no_active_pitches')
@@ -99,7 +100,7 @@ class ManualBookingFormWidget extends HookWidget {
                   ),
                   hSpace(10),
                   _PickerTile(
-                    icon: Icons.calendar_today_rounded,
+                    icon: AppIcons.calendarTodayRounded,
                     label: t('date'),
                     value: VenueFormat.day(context, state.date),
                     onTap: () async {
@@ -162,7 +163,7 @@ class ManualBookingFormWidget extends HookWidget {
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
-                      icon: const Icon(Icons.groups_rounded, size: 18),
+                      icon: const Icon(AppIcons.groupsRounded, size: 18),
                       label: Text(t('registered_customer')),
                       onPressed: () async {
                         final customer =
@@ -415,7 +416,7 @@ class _PickerTile extends StatelessWidget {
                 SizedBox(width: 10.w),
                 Expanded(child: Text(value, style: AppTextStyles.font14Medium)),
                 Icon(
-                  Icons.keyboard_arrow_down_rounded,
+                  AppIcons.keyboardArrowDownRounded,
                   color: AppColors.textMuted,
                   size: 20.r,
                 ),

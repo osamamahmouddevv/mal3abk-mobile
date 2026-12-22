@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_assets.dart';
+import '../../../../core/styles/app_icons.dart';
 import 'venue_favorite_button_bloc_builder.dart';
 import 'venue_hero_button_widget.dart';
 
@@ -27,8 +27,7 @@ class VenueHeroActionsWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             VenueHeroButtonWidget(
-              iconAsset: AppAssets.icArrowBack20,
-              mirrorInLtr: true,
+              iconData: AppIcons.arrowBackIosNewRounded,
               onTap: () => Navigator.of(context).maybePop(),
             ),
             VenueFavoriteButtonBlocBuilder(

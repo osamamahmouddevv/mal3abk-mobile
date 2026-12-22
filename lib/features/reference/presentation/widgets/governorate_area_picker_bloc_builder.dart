@@ -7,6 +7,7 @@ import '../../data/models/governorate_model.dart';
 import '../cubit/governorates_cubit.dart';
 import '../cubit/governorates_state.dart';
 import 'governorate_area_picker_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Loads governorates and shows the player's current choice: [initialCity]
 /// (code or name) and [initialArea] are selected whether the governorates
@@ -83,7 +84,7 @@ class GovernorateAreaPickerBlocBuilder extends HookWidget {
         ),
         GovernoratesError() => TextButton(
           onPressed: () => context.read<GovernoratesCubit>().load(),
-          child: const Icon(Icons.refresh),
+          child: const Icon(AppIcons.refresh),
         ),
         _ => const CustomSkeletonWidget(height: 52, borderRadius: 12),
       },

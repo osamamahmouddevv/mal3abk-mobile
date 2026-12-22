@@ -24,6 +24,7 @@ import '../cubit/favorite_toggle_state.dart';
 import 'explore_suggestions_widget.dart';
 import 'venue_offer_text.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ExploreListBlocBuilder extends StatelessWidget {
   const ExploreListBlocBuilder({required this.onSlotTap, super.key});
@@ -62,7 +63,7 @@ class ExploreListBlocBuilder extends StatelessWidget {
           child: switch (state) {
             ExploreListSuccess(:final result) when result.items.isEmpty =>
               CustomStateWidget(
-                icon: const Icon(Icons.search_off_rounded, size: 48),
+                icon: const Icon(AppIcons.searchOffRounded, size: 48),
                 title: 'explore.no_results_title'.tr(context: context),
                 description: 'explore.no_results_desc'.tr(context: context),
                 footer: ExploreSuggestionsWidget(

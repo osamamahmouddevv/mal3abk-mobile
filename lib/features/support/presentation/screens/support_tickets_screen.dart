@@ -14,6 +14,7 @@ import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/shimmer_list_skeleton_widget.dart';
 import '../../data/models/support_ticket_model.dart';
 import '../cubit/support_tickets_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class SupportTicketsScreen extends StatefulWidget {
   const SupportTicketsScreen({super.key});
@@ -57,7 +58,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
             tooltip: 'support.tickets.new'.tr(context: context),
             onPressed: () =>
                 Navigator.of(context).pushNamed(AppRoutes.supportNewTicket),
-            icon: const Icon(Icons.add_comment_outlined),
+            icon: const Icon(AppIcons.addCommentOutlined),
             color: AppColors.brandNavy,
           ),
         ],
@@ -144,7 +145,7 @@ class _TicketCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(14.r),
             ),
             child: const Icon(
-              Icons.support_agent_rounded,
+              AppIcons.supportAgentRounded,
               color: AppColors.brandNavy,
             ),
           ),
@@ -220,7 +221,7 @@ class _EmptyState extends StatelessWidget {
       padding: EdgeInsets.all(24.w),
       child: Column(
         children: [
-          Icon(Icons.forum_outlined, size: 44.r, color: AppColors.brandNavy),
+          Icon(AppIcons.forumOutlined, size: 44.r, color: AppColors.brandNavy),
           hSpace(12),
           Text(
             'support.tickets.empty_title'.tr(context: context),

@@ -9,6 +9,7 @@ import '../cubit/global_chat_cubit.dart';
 import '../cubit/team_chat_cubit.dart';
 import '../widgets/chat_loading_skeleton_widget.dart';
 import 'chat_settings_args.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ChatSettingsScreen extends StatelessWidget {
   const ChatSettingsScreen({required this.args, super.key});
@@ -77,23 +78,23 @@ class _SettingsContent extends StatelessWidget {
         child: Column(
           children: [
             _PolicyRow(
-              icon: Icons.volunteer_activism_outlined,
+              icon: AppIcons.volunteerActivismOutlined,
               text: 'chat.settings_policy_respect'.tr(),
             ),
             _PolicyRow(
-              icon: Icons.block_outlined,
+              icon: AppIcons.blockOutlined,
               text: 'chat.settings_policy_abuse'.tr(),
             ),
             _PolicyRow(
-              icon: Icons.campaign_outlined,
+              icon: AppIcons.campaignOutlined,
               text: 'chat.settings_policy_spam'.tr(),
             ),
             _PolicyRow(
-              icon: Icons.lock_outline,
+              icon: AppIcons.lockOutline,
               text: 'chat.settings_policy_private_data'.tr(),
             ),
             _PolicyRow(
-              icon: Icons.flag_outlined,
+              icon: AppIcons.flagOutlined,
               text: 'chat.settings_policy_report'.tr(),
             ),
           ],
@@ -164,8 +165,8 @@ class _MuteTile extends StatelessWidget {
     ),
     secondary: Icon(
       isMuted
-          ? Icons.notifications_off_outlined
-          : Icons.notifications_none_outlined,
+          ? AppIcons.notificationsOffOutlined
+          : AppIcons.notificationsNoneOutlined,
       color: AppColors.brandNavy,
     ),
   );

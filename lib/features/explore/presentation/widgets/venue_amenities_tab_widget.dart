@@ -6,6 +6,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/empty_note_box_widget.dart';
 import '../../data/models/localized_item_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class VenueAmenitiesTabWidget extends StatelessWidget {
   const VenueAmenitiesTabWidget({required this.facilities, super.key});
@@ -42,7 +43,7 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Icon(
-                  Icons.sports_soccer_rounded,
+                  AppIcons.sportsSoccerRounded,
                   size: 20.r,
                   color: AppColors.pitchGreenDark,
                 ),
@@ -79,7 +80,7 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      Icons.check_circle_rounded,
+                      AppIcons.checkCircleRounded,
                       size: 13.r,
                       color: AppColors.pitchGreenDark,
                     ),
@@ -153,7 +154,7 @@ class VenueAmenitiesTabWidget extends StatelessWidget {
                         Row(
                           children: [
                             Icon(
-                              Icons.check_circle_rounded,
+                              AppIcons.checkCircleRounded,
                               size: 11.r,
                               color: AppColors.pitchGreenDark,
                             ),
@@ -202,14 +203,14 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('lighting') ||
       n.contains('floodlight')) {
     return const _FacilityVisual(
-      icon: Icons.lightbulb_rounded,
+      icon: AppIcons.lightbulbRounded,
       iconColor: Color(0xFFD97706),
       backgroundColor: Color(0xFFFEF3C7),
     );
   }
   if (c == 'parking' || n.contains('سيار') || n.contains('parking')) {
     return const _FacilityVisual(
-      icon: Icons.local_parking_rounded,
+      icon: AppIcons.localParkingRounded,
       iconColor: Color(0xFF2563EB),
       backgroundColor: Color(0xFFEFF6FF),
     );
@@ -219,7 +220,7 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('changing') ||
       n.contains('locker')) {
     return const _FacilityVisual(
-      icon: Icons.checkroom_rounded,
+      icon: AppIcons.checkroomRounded,
       iconColor: Color(0xFF7C3AED),
       backgroundColor: Color(0xFFF5F3FF),
     );
@@ -229,7 +230,7 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('دُش') ||
       n.contains('shower')) {
     return const _FacilityVisual(
-      icon: Icons.shower_rounded,
+      icon: AppIcons.showerRounded,
       iconColor: Color(0xFF0284C7),
       backgroundColor: Color(0xFFF0F9FF),
     );
@@ -240,7 +241,7 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('toilet') ||
       n.contains('restroom')) {
     return const _FacilityVisual(
-      icon: Icons.wc_rounded,
+      icon: AppIcons.wcRounded,
       iconColor: Color(0xFF475569),
       backgroundColor: Color(0xFFF1F5F9),
     );
@@ -251,14 +252,14 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('cafe') ||
       n.contains('cafeteria')) {
     return const _FacilityVisual(
-      icon: Icons.local_cafe_rounded,
+      icon: AppIcons.localCafeRounded,
       iconColor: Color(0xFFEA580C),
       backgroundColor: Color(0xFFFFF7ED),
     );
   }
   if (c == 'drinking_water' || n.contains('شرب') || n.contains('water')) {
     return const _FacilityVisual(
-      icon: Icons.water_drop_rounded,
+      icon: AppIcons.waterDropRounded,
       iconColor: Color(0xFF0891B2),
       backgroundColor: Color(0xFFECFEFF),
     );
@@ -269,7 +270,7 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('seat') ||
       n.contains('spectator')) {
     return const _FacilityVisual(
-      icon: Icons.event_seat_rounded,
+      icon: AppIcons.eventSeatRounded,
       iconColor: Color(0xFF0D9488),
       backgroundColor: Color(0xFFF0FDFA),
     );
@@ -280,7 +281,7 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('prayer') ||
       n.contains('mosque')) {
     return const _FacilityVisual(
-      icon: Icons.mosque_rounded,
+      icon: AppIcons.mosqueRounded,
       iconColor: Color(0xFF16A34A),
       backgroundColor: Color(0xFFF0FDF4),
     );
@@ -291,14 +292,14 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('first aid') ||
       n.contains('medical')) {
     return const _FacilityVisual(
-      icon: Icons.medical_services_rounded,
+      icon: AppIcons.medicalServicesRounded,
       iconColor: Color(0xFFE11D48),
       backgroundColor: Color(0xFFFFF1F2),
     );
   }
   if (c == 'ball_rental' || n.contains('كرة') || n.contains('ball')) {
     return const _FacilityVisual(
-      icon: Icons.sports_soccer_rounded,
+      icon: AppIcons.sportsSoccerRounded,
       iconColor: AppColors.pitchGreenDark,
       backgroundColor: AppColors.successLight,
     );
@@ -310,7 +311,7 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('bib') ||
       n.contains('pinnie')) {
     return const _FacilityVisual(
-      icon: Icons.shield_outlined,
+      icon: AppIcons.shieldOutlined,
       iconColor: Color(0xFFCA8A04),
       backgroundColor: Color(0xFFFEF9C3),
     );
@@ -322,7 +323,7 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('انترنت') ||
       n.contains('إنترنت')) {
     return const _FacilityVisual(
-      icon: Icons.wifi_rounded,
+      icon: AppIcons.wifiRounded,
       iconColor: Color(0xFF4F46E5),
       backgroundColor: Color(0xFFEEF2FF),
     );
@@ -332,14 +333,14 @@ _FacilityVisual _resolveVisual(String code, String nameAr, String nameEn) {
       n.contains('حَكَم') ||
       n.contains('referee')) {
     return const _FacilityVisual(
-      icon: Icons.sports_rounded,
+      icon: AppIcons.sportsRounded,
       iconColor: AppColors.brandNavy,
       backgroundColor: AppColors.lightSurface,
     );
   }
 
   return const _FacilityVisual(
-    icon: Icons.verified_rounded,
+    icon: AppIcons.verifiedRounded,
     iconColor: AppColors.pitchGreenDark,
     backgroundColor: AppColors.successLight,
   );

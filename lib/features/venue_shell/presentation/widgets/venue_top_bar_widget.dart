@@ -9,6 +9,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/searchable_picker_sheet_widget.dart';
 import '../cubit/venue_session_cubit.dart';
 import '../cubit/venue_session_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Navy top bar of every venue tab: the section title and the venue open now,
 /// which a user with several venues taps to switch.
@@ -65,7 +66,7 @@ class VenueTopBarWidget extends StatelessWidget implements PreferredSizeWidget {
                         ),
                         if (canSwitch)
                           Icon(
-                            Icons.keyboard_arrow_down_rounded,
+                            AppIcons.keyboardArrowDownRounded,
                             size: 18.r,
                             color: AppColors.onNavyMuted,
                           ),

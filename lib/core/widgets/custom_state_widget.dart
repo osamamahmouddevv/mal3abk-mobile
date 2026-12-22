@@ -9,6 +9,7 @@ import 'custom_button.dart';
 import 'fade_slide_in_widget.dart';
 import 'state_illustration_widget.dart';
 import 'mal3abak_loading_widget.dart';
+import '../styles/app_icons.dart';
 
 /// Full-area empty, error or loading state: an illustrated icon, a short
 /// title, one line of guidance and an optional next step.
@@ -40,7 +41,7 @@ class CustomStateWidget extends StatelessWidget {
     final stateIcon =
         icon ??
         (isMaintenance
-            ? const Icon(Icons.construction_rounded, size: 48)
+            ? const Icon(AppIcons.constructionRounded, size: 48)
             : null);
     final stateDescription = isMaintenance && description.isEmpty
         ? 'maintenance.description'.tr(context: context)

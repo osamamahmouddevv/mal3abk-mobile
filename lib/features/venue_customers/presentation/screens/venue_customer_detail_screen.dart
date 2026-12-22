@@ -28,6 +28,7 @@ import '../../../venue_shell/presentation/widgets/venue_section_card_widget.dart
 import '../../data/models/venue_customer_detail_model.dart';
 import '../../domain/repos/venue_customers_repo.dart';
 import '../cubit/venue_customers_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// A customer's numbers, last bookings and staff-only notes.
 class VenueCustomerDetailScreen extends HookWidget {
@@ -180,7 +181,7 @@ class VenueCustomerDetailScreen extends HookWidget {
                                         }
                                       },
                                       icon: const Icon(
-                                        Icons.delete_outline_rounded,
+                                        AppIcons.deleteOutlineRounded,
                                       ),
                                     )
                                   : null,

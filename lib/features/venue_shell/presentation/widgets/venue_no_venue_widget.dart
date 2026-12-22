@@ -9,6 +9,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../../../auth/presentation/cubit/logout_cubit.dart';
 import '../cubit/venue_session_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// A new owner without a venue: set one up first, like the web dashboard.
 class VenueNoVenueWidget extends StatelessWidget {
@@ -21,7 +22,7 @@ class VenueNoVenueWidget extends StatelessWidget {
       body: SafeArea(
         child: CustomStateWidget(
           icon: Icon(
-            Icons.stadium_rounded,
+            AppIcons.stadiumRounded,
             size: 64.r,
             color: AppColors.brandNavy,
           ),

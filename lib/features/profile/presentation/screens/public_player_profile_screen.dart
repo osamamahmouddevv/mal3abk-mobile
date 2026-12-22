@@ -19,6 +19,7 @@ import '../../data/models/public_player_profile_model.dart';
 import '../cubit/public_player_profile_cubit.dart';
 import '../cubit/public_player_profile_state.dart';
 import '../widgets/public_player_profile_skeleton_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class PublicPlayerProfileScreen extends StatelessWidget {
   const PublicPlayerProfileScreen({required this.playerId, super.key});
@@ -62,7 +63,7 @@ class PublicPlayerProfileScreen extends StatelessWidget {
                 FadeSlideInWidget(
                   index: 1,
                   child: _SectionHeader(
-                    icon: Icons.sports_soccer_rounded,
+                    icon: AppIcons.sportsSoccerRounded,
                     title: 'profile.matches_section_title'.tr(context: context),
                   ),
                 ),
@@ -74,7 +75,7 @@ class PublicPlayerProfileScreen extends StatelessWidget {
                       children: [
                         Expanded(
                           child: _Stat(
-                            icon: Icons.sports_soccer_rounded,
+                            icon: AppIcons.sportsSoccerRounded,
                             label: 'profile.matches_played'.tr(
                               context: context,
                             ),
@@ -84,7 +85,7 @@ class PublicPlayerProfileScreen extends StatelessWidget {
                         SizedBox(width: 12.w),
                         Expanded(
                           child: _Stat(
-                            icon: Icons.groups_rounded,
+                            icon: AppIcons.groupsRounded,
                             label: 'profile.teams_count'.tr(context: context),
                             value: '${profile.stats!.teamsCount}',
                           ),
@@ -106,7 +107,7 @@ class PublicPlayerProfileScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12.r),
                             ),
                             child: Icon(
-                              Icons.event_busy_rounded,
+                              AppIcons.eventBusyRounded,
                               color: AppColors.textMuted,
                               size: 20.r,
                             ),
@@ -144,13 +145,13 @@ class _PlayerIdentityCard extends StatelessWidget {
     final attributes = [
       ...profile.positions.map(
         (position) => _ProfileAttribute(
-          icon: Icons.sports_soccer_rounded,
+          icon: AppIcons.sportsSoccerRounded,
           label: _localizedPosition(context, position),
         ),
       ),
       if (profile.skillLevel case final skillLevel?)
         _ProfileAttribute(
-          icon: Icons.auto_awesome_rounded,
+          icon: AppIcons.autoAwesomeRounded,
           label: _localizedSkillLevel(context, skillLevel),
         ),
     ];
@@ -207,7 +208,7 @@ class _PlayerIdentityCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          Icons.verified_rounded,
+                          AppIcons.verifiedRounded,
                           size: 14.r,
                           color: AppColors.accentGold,
                         ),
@@ -267,7 +268,7 @@ class _PlayerIdentityCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        Icons.location_on_rounded,
+                        AppIcons.locationOnRounded,
                         size: 16.r,
                         color: AppColors.brandRed,
                       ),

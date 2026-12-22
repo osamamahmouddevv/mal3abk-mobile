@@ -10,6 +10,7 @@ import '../../../../core/widgets/custom_card_widget.dart';
 import '../../data/models/player_booking_detail_model.dart';
 import '../../data/models/booking_status.dart';
 import 'booking_detail_row_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class BookingPassPaymentCardWidget extends StatelessWidget {
   const BookingPassPaymentCardWidget({
@@ -90,7 +91,7 @@ class BookingPassPaymentCardWidget extends StatelessWidget {
               alignment: AlignmentDirectional.centerEnd,
               child: TextButton.icon(
                 onPressed: onViewReceipt,
-                icon: Icon(Icons.open_in_new_rounded, size: 16.r),
+                icon: Icon(AppIcons.openInNewRounded, size: 16.r),
                 label: Text(
                   'booking.details.view_receipt'.tr(context: context),
                   style: AppTextStyles.font13SemiBold.copyWith(

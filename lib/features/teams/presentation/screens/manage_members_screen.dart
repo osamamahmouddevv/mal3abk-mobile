@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/routes/routes.dart';
-import '../../../../core/styles/app_assets.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/app_header_icon_button_widget.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
@@ -31,7 +31,7 @@ class ManageMembersScreen extends StatelessWidget {
           title: 'teams.manage.title'.tr(context: context),
           actions: [
             AppHeaderIconButtonWidget(
-              iconAsset: AppAssets.icUserPlus,
+              icon: AppIcons.userPlus,
               onTap: () {
                 final state = context.read<TeamDashboardCubit>().state;
                 final teamName = switch (state) {

@@ -16,6 +16,7 @@ import '../../../venue_shell/presentation/widgets/venue_reason_sheet_widget.dart
 import '../../data/models/calendar_slot_model.dart';
 import '../cubit/venue_calendar_cubit.dart';
 import 'calendar_slot_style.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// A taken slot's details: confirm or cancel a manual booking, or lift a
 /// block.
@@ -150,7 +151,7 @@ class CalendarSlotSheetWidget extends StatelessWidget {
                 child: TextButton.icon(
                   onPressed: () =>
                       launchUrl(Uri(scheme: 'tel', path: slot.customerPhone)),
-                  icon: const Icon(Icons.call_rounded, size: 18),
+                  icon: const Icon(AppIcons.callRounded, size: 18),
                   label: Text(
                     slot.customerPhone!,
                     textDirection: TextDirection.ltr,

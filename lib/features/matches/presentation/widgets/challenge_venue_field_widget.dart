@@ -9,6 +9,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../domain/challenge_venue_choice.dart';
 import '../screens/pitch_picker_screen.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// The pitch a challenge proposes; tapping it opens [PitchPickerScreen].
 /// [keepLabel] is shown when nothing is picked and the current pitch stays
@@ -31,19 +32,19 @@ class ChallengeVenueFieldWidget extends StatelessWidget {
     final picked = choice;
     final (icon, color, title, subtitle) = switch (picked) {
       MalabakVenueChoice(:final name) => (
-        Icons.stadium_rounded,
+        AppIcons.stadiumRounded,
         AppColors.pitchGreen,
         name,
         t('on_mal3abk_short'),
       ),
       ExternalVenueChoice(:final venue) => (
-        Icons.place_rounded,
+        AppIcons.placeRounded,
         AppColors.brandRed,
         venue.name,
         t('outside_short'),
       ),
       _ => (
-        Icons.add_location_alt_outlined,
+        AppIcons.addLocationAltOutlined,
         AppColors.textSecondary,
         keepLabel ?? t('tbd'),
         t('tap_to_pick'),
@@ -74,7 +75,7 @@ class ChallengeVenueFieldWidget extends StatelessWidget {
           if (picked != null && picked is! VenueToBeAgreed)
             IconButton(
               tooltip: t('clear'),
-              icon: const Icon(Icons.close_rounded),
+              icon: const Icon(AppIcons.closeRounded),
               onPressed: () => onChanged(null),
             )
           else

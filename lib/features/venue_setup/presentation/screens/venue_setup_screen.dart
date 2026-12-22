@@ -15,6 +15,7 @@ import '../widgets/venue_setup_pitches_step_widget.dart';
 import '../widgets/venue_setup_place_step_widget.dart';
 import '../widgets/venue_setup_review_step_widget.dart';
 import '../widgets/venue_setup_steps_header_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Creates a venue or edits one, in the web dashboard's four steps. Pops the
 /// venue id so the dashboard opens it.
@@ -80,7 +81,7 @@ class VenueSetupScreen extends StatelessWidget {
                     alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
                       onPressed: () => cubit.goTo(state.step - 1),
-                      icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                      icon: const Icon(AppIcons.arrowBackRounded, size: 18),
                       label: Text('venue.setup.back'.tr(context: context)),
                     ),
                   ),

@@ -17,6 +17,7 @@ import '../../data/models/global_challenge_model.dart';
 import '../../data/models/team_challenge_model.dart';
 import '../cubit/all_challenges_cubit.dart';
 import '../cubit/all_challenges_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class AllChallengesTabWidget extends StatefulWidget {
   const AllChallengesTabWidget({super.key});
@@ -194,7 +195,7 @@ class _GlobalChallengeCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Icon(
-                  Icons.sports_soccer_rounded,
+                  AppIcons.sportsSoccerRounded,
                   color: AppColors.brandNavy,
                   size: 20.r,
                 ),
@@ -224,7 +225,7 @@ class _GlobalChallengeCard extends StatelessWidget {
           Row(
             children: [
               Icon(
-                Icons.calendar_today_outlined,
+                AppIcons.calendarTodayOutlined,
                 color: AppColors.textSecondary,
                 size: 16.r,
               ),
@@ -249,7 +250,7 @@ class _GlobalChallengeCard extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  Icons.location_on_outlined,
+                  AppIcons.locationOnOutlined,
                   color: AppColors.textSecondary,
                   size: 16.r,
                 ),
@@ -285,7 +286,7 @@ class _EmptyChallenges extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CustomStateWidget(
-    icon: const Icon(Icons.sports_soccer_outlined, size: 48),
+    icon: const Icon(AppIcons.sportsSoccerOutlined, size: 48),
     title:
         (filtered
                 ? 'teams.list.challenges_empty_filtered'

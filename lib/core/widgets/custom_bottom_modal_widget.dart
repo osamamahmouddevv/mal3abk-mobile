@@ -5,6 +5,7 @@ import '../app/app_spaces.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 import 'custom_button.dart';
+import '../styles/app_icons.dart';
 
 class CustomBottomModalWidget extends StatelessWidget {
   const CustomBottomModalWidget({
@@ -88,7 +89,7 @@ class CustomBottomModalWidget extends StatelessWidget {
               IconButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 icon: Icon(
-                  Icons.close_rounded,
+                  AppIcons.closeRounded,
                   size: 22.sp,
                   color: AppColors.textSecondary,
                 ),

@@ -5,6 +5,7 @@ import '../app/app_spaces.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 import 'press_scale_widget.dart';
+import '../styles/app_icons.dart';
 
 /// A form field that opens a picker: the chosen value (or a hint) with a
 /// chevron, in the same shape as the text fields around it.
@@ -61,7 +62,7 @@ class PickerFieldWidget extends StatelessWidget {
                   ),
                 ),
                 Icon(
-                  Icons.keyboard_arrow_down_rounded,
+                  AppIcons.keyboardArrowDownRounded,
                   size: 22.r,
                   color: AppColors.textSecondary,
                 ),

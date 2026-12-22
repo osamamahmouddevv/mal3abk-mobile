@@ -12,6 +12,7 @@ import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../cubit/match_attendance_cubit.dart';
 import '../../data/models/match_attendance_model.dart';
 import 'match_attendance_player_chip_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class MatchAttendanceCardWidget extends StatelessWidget {
   const MatchAttendanceCardWidget({required this.matchId, super.key});
@@ -75,7 +76,7 @@ class _SuccessCard extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  Icons.groups_rounded,
+                  AppIcons.groupsRounded,
                   color: AppColors.brandNavy,
                   size: 22.r,
                 ),
@@ -292,7 +293,7 @@ class _ErrorCard extends StatelessWidget {
       padding: EdgeInsets.all(14.w),
       child: Row(
         children: [
-          const Icon(Icons.info_outline_rounded, color: AppColors.textMuted),
+          const Icon(AppIcons.infoOutlineRounded, color: AppColors.textMuted),
           vSpace(8),
           Expanded(
             child: Text(

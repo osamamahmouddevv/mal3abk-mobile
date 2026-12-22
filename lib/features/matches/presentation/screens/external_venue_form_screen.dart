@@ -22,6 +22,7 @@ import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
 import '../../data/models/external_venue_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Adds a pitch that isn't on Mal3abk: its name, the number to call and where
 /// it is. The player drags the map until the pin sits on the pitch.
@@ -228,7 +229,7 @@ class ExternalVenueFormScreen extends HookWidget {
             CustomTextFormField(
               controller: search,
               hintText: t('search_place_hint'),
-              prefixIcon: const Icon(Icons.search_rounded),
+              prefixIcon: const Icon(AppIcons.searchRounded),
               suffixIcon: searching.value
                   ? Padding(
                       padding: EdgeInsets.all(14.r),
@@ -239,7 +240,7 @@ class ExternalVenueFormScreen extends HookWidget {
                     )
                   : IconButton(
                       tooltip: t('paste_link'),
-                      icon: const Icon(Icons.content_paste_rounded),
+                      icon: const Icon(AppIcons.contentPasteRounded),
                       onPressed: pasteLink,
                     ),
               textInputAction: TextInputAction.search,
@@ -289,7 +290,7 @@ class ExternalVenueFormScreen extends HookWidget {
                       child: Padding(
                         padding: EdgeInsets.only(bottom: 36.r),
                         child: Icon(
-                          Icons.location_on_rounded,
+                          AppIcons.locationOnRounded,
                           size: 44.r,
                           color: AppColors.brandRed,
                         ),
@@ -309,7 +310,7 @@ class ExternalVenueFormScreen extends HookWidget {
                                 dimension: 18.r,
                                 child: const Mal3abakLoadingWidget(),
                               )
-                            : const Icon(Icons.my_location_rounded),
+                            : const Icon(AppIcons.myLocationRounded),
                       ),
                     ),
                   ],

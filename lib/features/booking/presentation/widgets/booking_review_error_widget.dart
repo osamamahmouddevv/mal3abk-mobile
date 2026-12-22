@@ -7,6 +7,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_app_bar_widget.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class BookingReviewErrorWidget extends StatelessWidget {
   const BookingReviewErrorWidget({required this.message, super.key});
@@ -29,7 +30,7 @@ class BookingReviewErrorWidget extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  Icons.error_outline_rounded,
+                  AppIcons.errorOutlineRounded,
                   color: AppColors.redText,
                   size: 42.r,
                 ),

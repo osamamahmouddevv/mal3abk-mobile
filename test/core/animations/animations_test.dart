@@ -7,7 +7,7 @@ import 'package:mal3abk/core/animations/stretchy_pill_widget.dart';
 import 'package:mal3abk/core/animations/app_page_transitions_builder.dart';
 import 'package:mal3abk/core/animations/count_up_text_widget.dart';
 import 'package:mal3abk/core/animations/state_switcher_widget.dart';
-import 'package:mal3abk/core/styles/app_assets.dart';
+import 'package:mal3abk/core/styles/app_icons.dart';
 import 'package:mal3abk/core/widgets/custom_bottom_nav_bar_widget.dart';
 import 'package:mal3abk/core/widgets/fade_slide_in_widget.dart';
 
@@ -230,9 +230,9 @@ void main() {
     });
 
     const items = [
-      CustomBottomNavBarItem(title: 'a', iconAsset: AppAssets.icNavHome),
-      CustomBottomNavBarItem(title: 'b', iconAsset: AppAssets.icNavHome),
-      CustomBottomNavBarItem(title: 'c', iconAsset: AppAssets.icNavHome),
+      CustomBottomNavBarItem(title: 'a', icon: AppIcons.home),
+      CustomBottomNavBarItem(title: 'b', icon: AppIcons.home),
+      CustomBottomNavBarItem(title: 'c', icon: AppIcons.home),
     ];
 
     void phone(WidgetTester tester) {

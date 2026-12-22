@@ -2,11 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../styles/app_assets.dart';
 import '../styles/app_colors.dart';
 import 'app_animations.dart';
+import '../styles/app_icons.dart';
 
 /// The favourite heart. Turning it on pops the heart, sends a ring out and
 /// bursts small hearts around it; turning it off just shrinks back.
@@ -76,7 +75,7 @@ class FavoriteHeartWidget extends HookWidget {
                     child: Opacity(
                       opacity: (1 - t).clamp(0, 1),
                       child: Icon(
-                        Icons.favorite,
+                        AppIcons.favorite,
                         size: size * (i.isEven ? 0.42 : 0.3),
                         color: i % 3 == 0
                             ? AppColors.brandRed
@@ -98,12 +97,12 @@ class FavoriteHeartWidget extends HookWidget {
                 ),
               Transform.scale(
                 scale: pop,
-                child: SvgPicture.asset(
+                child: Icon(
                   isFavorite
-                      ? AppAssets.icHeartFilled
-                      : AppAssets.icHeartOutline,
-                  width: size,
-                  height: size,
+                      ? AppIcons.favorite
+                      : AppIcons.favoriteBorderRounded,
+                  size: size,
+                  color: AppColors.brandRed,
                 ),
               ),
             ],

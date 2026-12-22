@@ -10,6 +10,7 @@ import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../venue_shell/presentation/venue_format.dart';
 import '../../data/models/venue_booking_item_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class VenueBookingCardWidget extends StatelessWidget {
   const VenueBookingCardWidget({
@@ -87,12 +88,12 @@ class VenueBookingCardWidget extends StatelessWidget {
           ),
           hSpace(8),
           _Line(
-            icon: Icons.schedule_rounded,
+            icon: AppIcons.scheduleRounded,
             text: '$pitchName · ${VenueFormat.dateTime(context, b.startUtc)}',
           ),
           hSpace(4),
           _Line(
-            icon: Icons.payments_outlined,
+            icon: AppIcons.paymentsOutlined,
             text: [
               if (b.depositAmount > 0)
                 VenueFormat.money(context, b.depositAmount, b.currency)

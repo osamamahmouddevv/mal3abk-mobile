@@ -4,6 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../app/app_spaces.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
+import '../styles/app_icons.dart';
 
 enum AlertBannerType { info, warning, error, offline }
 
@@ -34,25 +35,25 @@ class AlertBannerWidget extends StatelessWidget {
       case AlertBannerType.info:
         bg = AppColors.lightSurface;
         fg = AppColors.brandNavy;
-        defaultIcon = Icons.info_outline_rounded;
+        defaultIcon = AppIcons.infoOutlineRounded;
         break;
       case AlertBannerType.warning:
         bg = AppColors.goldLight;
         fg = AppColors.goldDark;
         border = Border.all(color: AppColors.goldBorder, width: 1);
-        defaultIcon = Icons.warning_amber_rounded;
+        defaultIcon = AppIcons.warningAmberRounded;
         break;
       case AlertBannerType.error:
         bg = AppColors.redLight;
         fg = AppColors.redText;
         border = Border.all(color: AppColors.redBorder, width: 1);
-        defaultIcon = Icons.error_outline_rounded;
+        defaultIcon = AppIcons.errorOutlineRounded;
         break;
       case AlertBannerType.offline:
         bg = AppColors.lightSurface;
         fg = AppColors.textPrimary;
         border = Border.all(color: AppColors.border, width: 1);
-        defaultIcon = Icons.wifi_off_rounded;
+        defaultIcon = AppIcons.wifiOffRounded;
         break;
     }
 

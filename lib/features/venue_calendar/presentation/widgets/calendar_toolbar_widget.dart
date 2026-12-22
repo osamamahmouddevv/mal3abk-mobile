@@ -12,6 +12,7 @@ import '../../../../core/widgets/searchable_picker_sheet_widget.dart';
 import '../../../venue_shell/data/models/venue_model.dart';
 import '../cubit/venue_calendar_cubit.dart';
 import '../cubit/venue_calendar_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// View switch, period navigation and the week view's pitch.
 class CalendarToolbarWidget extends StatelessWidget {
@@ -72,7 +73,7 @@ class CalendarToolbarWidget extends StatelessWidget {
               IconButton(
                 tooltip: t('previous'),
                 onPressed: () => cubit.step(forward: false),
-                icon: const Icon(Icons.chevron_left_rounded),
+                icon: const Icon(AppIcons.chevronLeftRounded),
               ),
               Expanded(
                 child: Semantics(
@@ -87,7 +88,7 @@ class CalendarToolbarWidget extends StatelessWidget {
               IconButton(
                 tooltip: t('next'),
                 onPressed: () => cubit.step(forward: true),
-                icon: const Icon(Icons.chevron_right_rounded),
+                icon: const Icon(AppIcons.chevronRightRounded),
               ),
               TextButton(onPressed: cubit.goToday, child: Text(t('today'))),
             ],
@@ -96,7 +97,7 @@ class CalendarToolbarWidget extends StatelessWidget {
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: ActionChip(
-                avatar: const Icon(Icons.stadium_rounded, size: 16),
+                avatar: const Icon(AppIcons.stadiumRounded, size: 16),
                 label: Text(weekPitch?.name ?? t('choose_pitch')),
                 onPressed: () async {
                   final i = await SearchablePickerSheetWidget.show(

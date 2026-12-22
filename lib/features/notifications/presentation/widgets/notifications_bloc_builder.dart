@@ -15,6 +15,7 @@ import '../cubit/notifications_state.dart';
 import 'notification_category_icon.dart';
 import 'notification_item_card_widget.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class NotificationsBlocBuilder extends StatelessWidget {
   const NotificationsBlocBuilder({super.key});
@@ -39,7 +40,7 @@ class NotificationsBlocBuilder extends StatelessWidget {
         return switch (state) {
           NotificationsSuccess(:final items) when items.isEmpty =>
             CustomStateWidget(
-              icon: const Icon(Icons.notifications_none_rounded, size: 48),
+              icon: const Icon(AppIcons.notificationsNoneRounded, size: 48),
               title: 'notifications.empty_title'.tr(context: context),
               description: 'notifications.empty_desc'.tr(context: context),
             ),

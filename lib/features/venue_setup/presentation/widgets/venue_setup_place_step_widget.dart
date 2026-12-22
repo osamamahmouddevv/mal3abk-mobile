@@ -19,6 +19,7 @@ import '../../data/models/venue_setup_form.dart';
 import '../cubit/venue_setup_cubit.dart';
 import '../cubit/venue_setup_state.dart';
 import 'venue_photo_grid_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Step 1: the place's name, governorate and area, contact number, address,
 /// location on the map, description, facilities and photos.
@@ -209,7 +210,7 @@ class VenueSetupPlaceStepWidget extends HookWidget {
                     height: 44.h,
                     borderRadius: 12,
                     isLoading: locating.value,
-                    icon: Icon(Icons.my_location_rounded, size: 18.r),
+                    icon: Icon(AppIcons.myLocationRounded, size: 18.r),
                     onTap: () async {
                       locating.value = true;
                       final point = await sl<LocationService>().current(
@@ -282,7 +283,7 @@ class VenueSetupPlaceStepWidget extends HookWidget {
                           ),
                           mode: LaunchMode.externalApplication,
                         ),
-                        icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                        icon: const Icon(AppIcons.openInNewRounded, size: 16),
                         label: Text(t('open_map')),
                       ),
                     ),
@@ -382,7 +383,7 @@ class _Picker extends StatelessWidget {
               children: [
                 Expanded(child: Text(value, style: AppTextStyles.font14Medium)),
                 Icon(
-                  Icons.keyboard_arrow_down_rounded,
+                  AppIcons.keyboardArrowDownRounded,
                   size: 20.r,
                   color: AppColors.textMuted,
                 ),

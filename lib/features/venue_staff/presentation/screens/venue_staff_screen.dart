@@ -25,6 +25,7 @@ import '../../../venue_shell/presentation/widgets/venue_section_card_widget.dart
 import '../../data/models/venue_staff_model.dart';
 import '../../domain/repos/venue_staff_repo.dart';
 import '../cubit/venue_staff_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Staff and their roles, like the web "staff and permissions" page.
 class VenueStaffScreen extends StatelessWidget {
@@ -368,7 +369,9 @@ class _Body extends HookWidget {
                           ),
                           for (final ok in allowed)
                             Icon(
-                              ok ? Icons.check_rounded : Icons.remove_rounded,
+                              ok
+                                  ? AppIcons.checkRounded
+                                  : AppIcons.removeRounded,
                               size: 16.r,
                               color: ok
                                   ? AppColors.successGreen

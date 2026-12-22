@@ -8,6 +8,7 @@ import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/mal3abak_loading_widget.dart';
 import '../../data/apis/chat_api_service.dart';
 import '../../data/models/chat_message_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ChatMessageReadersSheet extends StatelessWidget {
   const ChatMessageReadersSheet({
@@ -71,7 +72,7 @@ class ChatMessageReadersSheet extends StatelessWidget {
                   Row(
                     children: [
                       const Icon(
-                        Icons.done_all_rounded,
+                        AppIcons.doneAllRounded,
                         color: Color(0xFF38BDF8),
                         size: 20,
                       ),

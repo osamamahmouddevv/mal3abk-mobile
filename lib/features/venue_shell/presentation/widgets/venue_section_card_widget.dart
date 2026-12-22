@@ -5,6 +5,7 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// A titled white card used by the venue dashboard sections.
 class VenueSectionCardWidget extends StatelessWidget {
@@ -59,7 +60,7 @@ class VenueSectionCardWidget extends StatelessWidget {
                         ),
                       ),
                       Icon(
-                        Icons.chevron_right_rounded,
+                        AppIcons.chevronRightRounded,
                         size: 18.r,
                         color: AppColors.brandRed,
                         textDirection: TextDirection.ltr,

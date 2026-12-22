@@ -1,23 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../styles/app_colors.dart';
 
 /// 44px white rounded header button (back, close, help...).
 class AppHeaderIconButtonWidget extends StatelessWidget {
   const AppHeaderIconButtonWidget({
-    required this.iconAsset,
+    required this.icon,
     required this.onTap,
     super.key,
     this.iconSize = 22,
-    this.mirrorInLtr = false,
   });
 
-  final String iconAsset;
+  final IconData icon;
   final VoidCallback onTap;
   final double iconSize;
-  final bool mirrorInLtr;
 
   @override
   Widget build(BuildContext context) {
@@ -43,15 +40,10 @@ class AppHeaderIconButtonWidget extends StatelessWidget {
           borderRadius: radius,
           child: Padding(
             padding: EdgeInsets.all(((44 - iconSize) / 2).r),
-            child: Transform.flip(
-              flipX:
-                  mirrorInLtr &&
-                  Directionality.of(context) == TextDirection.ltr,
-              child: SvgPicture.asset(
-                iconAsset,
-                width: iconSize.r,
-                height: iconSize.r,
-              ),
+            child: Icon(
+              icon,
+              size: iconSize.r,
+              color: AppColors.brandNavy,
             ),
           ),
         ),

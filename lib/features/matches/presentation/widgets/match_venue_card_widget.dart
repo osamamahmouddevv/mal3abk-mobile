@@ -16,6 +16,7 @@ import '../../data/models/match_model.dart';
 import '../cubit/match_result_cubit.dart';
 import '../cubit/match_result_state.dart';
 import 'external_venue_contact_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// The pitch outside Mal3abk for a match: how to reach it and whether it is
 /// booked. Any member of either team can mark it booked after calling.
@@ -59,7 +60,11 @@ class MatchVenueCardWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.place_rounded, color: AppColors.brandRed, size: 22.r),
+              Icon(
+                AppIcons.placeRounded,
+                color: AppColors.brandRed,
+                size: 22.r,
+              ),
               vSpace(8),
               Expanded(
                 child: Text(
@@ -99,7 +104,7 @@ class MatchVenueCardWidget extends StatelessWidget {
                         height: 46.h,
                         borderRadius: 12,
                         isLoading: state is MatchResultLoading,
-                        icon: Icon(Icons.check_circle_rounded, size: 18.r),
+                        icon: Icon(AppIcons.checkCircleRounded, size: 18.r),
                         textStyle: AppTextStyles.font15Bold.copyWith(
                           color: AppColors.white,
                         ),

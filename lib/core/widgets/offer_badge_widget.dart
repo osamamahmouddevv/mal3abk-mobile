@@ -4,6 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../app/app_spaces.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
+import '../styles/app_icons.dart';
 
 /// A small gold tag for a running discount ("20% off · until 27 November").
 class OfferBadgeWidget extends StatelessWidget {
@@ -24,7 +25,7 @@ class OfferBadgeWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            Icons.local_offer_rounded,
+            AppIcons.localOfferRounded,
             size: 13.r,
             color: AppColors.goldDark,
           ),

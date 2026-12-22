@@ -13,6 +13,7 @@ import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../data/models/booking_status.dart';
 import '../../data/models/player_booking_detail_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class BookingRejectedBannerWidget extends StatefulWidget {
   const BookingRejectedBannerWidget({required this.booking, super.key});
@@ -72,7 +73,11 @@ class _BookingRejectedBannerWidgetState
         children: [
           Row(
             children: [
-              Icon(Icons.cancel_rounded, color: AppColors.redDark, size: 22.r),
+              Icon(
+                AppIcons.cancelRounded,
+                color: AppColors.redDark,
+                size: 22.r,
+              ),
               vSpace(8),
               Expanded(
                 child: Text(
@@ -123,7 +128,7 @@ class _BookingRejectedBannerWidgetState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Icon(
-                Icons.schedule_rounded,
+                AppIcons.scheduleRounded,
                 color: AppColors.redDark,
                 size: 18.r,
               ),
@@ -228,7 +233,7 @@ class BookingRejectedReceiptCardWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.open_in_new_rounded, size: 18.r),
+              Icon(AppIcons.openInNewRounded, size: 18.r),
             ],
           ),
         ],
@@ -254,7 +259,7 @@ class _ReceiptThumbnail extends StatelessWidget {
         boxShadow: AppShadows.card,
       ),
       child: Icon(
-        image ? Icons.image_outlined : Icons.picture_as_pdf_outlined,
+        image ? AppIcons.imageOutlined : AppIcons.pictureAsPdfOutlined,
         color: AppColors.textSecondary,
         size: 25.r,
       ),

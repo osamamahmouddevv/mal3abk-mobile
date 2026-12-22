@@ -10,6 +10,7 @@ import '../widgets/profile_header_bloc_builder.dart';
 import '../widgets/profile_nav_tile_widget.dart';
 import '../widgets/profile_teams_tile_bloc_builder.dart';
 import '../widgets/profile_venue_owner_card_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class MyProfileScreen extends StatelessWidget {
   const MyProfileScreen({super.key});
@@ -36,7 +37,7 @@ class MyProfileScreen extends StatelessWidget {
                           const ProfileTeamsTileBlocBuilder(),
                           const Divider(height: 1, color: AppColors.border),
                           ProfileNavTileWidget(
-                            icon: Icons.calendar_today_outlined,
+                            icon: AppIcons.calendarTodayOutlined,
                             title: 'profile.booking_history'.tr(
                               context: context,
                             ),
@@ -46,7 +47,7 @@ class MyProfileScreen extends StatelessWidget {
                           ),
                           const Divider(height: 1, color: AppColors.border),
                           ProfileNavTileWidget(
-                            icon: Icons.favorite_border_rounded,
+                            icon: AppIcons.favoriteBorderRounded,
                             title: 'profile.favorite_pitches'.tr(
                               context: context,
                             ),
@@ -56,7 +57,7 @@ class MyProfileScreen extends StatelessWidget {
                           ),
                           const Divider(height: 1, color: AppColors.border),
                           ProfileNavTileWidget(
-                            icon: Icons.notifications_none_rounded,
+                            icon: AppIcons.notificationsNoneRounded,
                             title: 'profile.notifications'.tr(context: context),
                             onTap: () => Navigator.of(
                               context,
@@ -71,7 +72,7 @@ class MyProfileScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           ProfileNavTileWidget(
-                            icon: Icons.settings_outlined,
+                            icon: AppIcons.settingsOutlined,
                             title: 'profile.settings'.tr(context: context),
                             trailing:
                                 (context.locale.languageCode == 'ar'
@@ -84,7 +85,7 @@ class MyProfileScreen extends StatelessWidget {
                           ),
                           const Divider(height: 1, color: AppColors.border),
                           ProfileNavTileWidget(
-                            icon: Icons.help_outline_rounded,
+                            icon: AppIcons.helpOutlineRounded,
                             title: 'profile.help_and_support'.tr(
                               context: context,
                             ),

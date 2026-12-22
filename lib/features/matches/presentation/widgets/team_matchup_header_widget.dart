@@ -7,6 +7,7 @@ import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/initials_avatar_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class TeamMatchupHeaderWidget extends StatelessWidget {
   const TeamMatchupHeaderWidget({
@@ -135,7 +136,7 @@ class TeamMatchupHeaderWidget extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  Icons.place_outlined,
+                  AppIcons.placeOutlined,
                   size: 16.r,
                   color: AppColors.onNavyMuted,
                 ),

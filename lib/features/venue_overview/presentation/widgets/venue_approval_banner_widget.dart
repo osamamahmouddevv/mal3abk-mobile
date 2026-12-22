@@ -11,6 +11,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../venue_shell/presentation/cubit/venue_session_cubit.dart';
 import '../../../venue_shell/presentation/cubit/venue_session_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Explains why the venue is not visible to players yet and links to the
 /// setup to fix it, like the web dashboard's banners.
@@ -29,7 +30,7 @@ class VenueApprovalBannerWidget extends StatelessWidget {
     final (key, icon, bg, border, fg, canEdit) = switch (status) {
       'NeedsInfo' => (
         'needs_info',
-        Icons.warning_amber_rounded,
+        AppIcons.warningAmberRounded,
         AppColors.goldLight,
         AppColors.goldBorder,
         AppColors.goldText,
@@ -37,7 +38,7 @@ class VenueApprovalBannerWidget extends StatelessWidget {
       ),
       'Rejected' => (
         'rejected',
-        Icons.cancel_outlined,
+        AppIcons.cancelOutlined,
         AppColors.redLight,
         AppColors.redBorder,
         AppColors.redText,
@@ -45,7 +46,7 @@ class VenueApprovalBannerWidget extends StatelessWidget {
       ),
       'Submitted' => (
         'submitted',
-        Icons.hourglass_top_rounded,
+        AppIcons.hourglassTopRounded,
         AppColors.tableHead,
         AppColors.borderCard,
         AppColors.brandNavy,
@@ -53,7 +54,7 @@ class VenueApprovalBannerWidget extends StatelessWidget {
       ),
       'Suspended' => (
         'suspended',
-        Icons.pause_circle_outline_rounded,
+        AppIcons.pauseCircleOutlineRounded,
         AppColors.redLight,
         AppColors.redBorder,
         AppColors.redText,
@@ -61,7 +62,7 @@ class VenueApprovalBannerWidget extends StatelessWidget {
       ),
       _ => (
         'draft',
-        Icons.edit_note_rounded,
+        AppIcons.editNoteRounded,
         AppColors.tableHead,
         AppColors.borderCard,
         AppColors.brandNavy,

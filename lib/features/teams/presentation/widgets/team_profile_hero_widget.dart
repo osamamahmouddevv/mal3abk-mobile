@@ -13,6 +13,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/theme/app_system_ui.dart';
 import '../../../../core/utils/media_url.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class TeamProfileHeroWidget extends StatelessWidget {
   const TeamProfileHeroWidget({
@@ -76,7 +77,7 @@ class TeamProfileHeroWidget extends StatelessWidget {
                             borderColor: AppColors.white25,
                             foregroundColor: AppColors.white,
                             icon: Icon(
-                              Icons.edit_outlined,
+                              AppIcons.editOutlined,
                               size: 16.r,
                               color: AppColors.white,
                             ),

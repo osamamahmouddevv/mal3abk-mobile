@@ -5,7 +5,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_assets.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../data/models/player_booking_detail_model.dart';
@@ -69,10 +69,10 @@ class BookingPassActionsWidget extends StatelessWidget {
 
     final actions = [
       if (venue?.hasLocation ?? false)
-        (AppAssets.icDirections, 'directions', directions),
+        (AppIcons.directions, 'directions', directions),
       if (venue?.phoneNumber?.isNotEmpty ?? false)
-        (AppAssets.icPhone, 'call', callVenue),
-      (AppAssets.icShare, 'share', share),
+        (AppIcons.callRounded, 'call', callVenue),
+      (AppIcons.share, 'share', share),
     ];
 
     return Row(
@@ -81,7 +81,7 @@ class BookingPassActionsWidget extends StatelessWidget {
           if (i > 0) vSpace(8),
           Expanded(
             child: BookingQuickActionWidget(
-              iconAsset: icon,
+              icon: icon,
               label: 'booking.details.$key'.tr(context: context),
               onTap: onTap,
             ),

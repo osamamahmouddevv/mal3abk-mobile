@@ -7,6 +7,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/widgets/custom_state_widget.dart';
 import '../cubit/recover_phone_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Asks before restoring, so opening the link alone changes nothing. A link
 /// without a token shows the invalid-link state instead.
@@ -20,7 +21,7 @@ class RecoverPhoneConfirmWidget extends StatelessWidget {
     if (recoveryToken.trim().isEmpty) {
       return CustomStateWidget(
         icon: Icon(
-          Icons.link_off_rounded,
+          AppIcons.linkOffRounded,
           color: AppColors.textSecondary,
           size: 56.sp,
         ),
@@ -35,7 +36,7 @@ class RecoverPhoneConfirmWidget extends StatelessWidget {
 
     return CustomStateWidget(
       icon: Icon(
-        Icons.shield_outlined,
+        AppIcons.shieldOutlined,
         color: AppColors.brandNavy,
         size: 56.sp,
       ),

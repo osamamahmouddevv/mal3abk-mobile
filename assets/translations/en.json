@@ -360,7 +360,15 @@
     "location_unavailable": "Unable to determine your current location. You can enable it in Settings.",
     "sponsored": "Featured pitches",
     "sponsored_badge": "Ad",
-    "sponsored_cta": "Book now"
+    "sponsored_cta": "Book now",
+    "quick_booking": {
+      "nav_action": "Book",
+      "dismiss": "Close quick booking",
+      "title": "Book a pitch",
+      "subtitle": "Find a nearby pitch or return to your bookings",
+      "find_pitch": "Find a pitch",
+      "my_bookings": "My bookings"
+    }
   },
   "explore": {
     "list_title": "Explore Pitches",

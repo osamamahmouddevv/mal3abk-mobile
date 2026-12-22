@@ -11,6 +11,7 @@ import '../../../../core/di/service_locator.dart';
 import '../../../../core/routes/invite_link.dart';
 import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_button.dart';
@@ -100,10 +101,10 @@ class InviteCodeCardWidget extends StatelessWidget {
                         height: 44.h,
                         borderRadius: 10,
                         backgroundColor: AppColors.white,
-                        icon: SvgPicture.asset(
-                          AppAssets.icWhatsapp,
-                          width: 18.r,
-                          height: 18.r,
+                        icon: Icon(
+                          AppIcons.whatsapp,
+                          size: 18.r,
+                          color: AppColors.successGreen,
                         ),
                         textStyle: AppTextStyles.font14Bold.copyWith(
                           color: AppColors.brandNavy,

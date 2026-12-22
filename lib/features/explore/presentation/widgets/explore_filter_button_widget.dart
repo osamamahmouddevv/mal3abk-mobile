@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_text_styles.dart';
 
 class ExploreFilterButtonWidget extends StatelessWidget {
@@ -38,10 +37,10 @@ class ExploreFilterButtonWidget extends StatelessWidget {
               borderRadius: radius,
               child: Padding(
                 padding: EdgeInsets.all(15.r),
-                child: SvgPicture.asset(
-                  AppAssets.icFilter,
-                  width: 20.r,
-                  height: 20.r,
+                child: Icon(
+                  AppIcons.tuneRounded,
+                  size: 20.r,
+                  color: AppColors.brandNavy,
                 ),
               ),
             ),

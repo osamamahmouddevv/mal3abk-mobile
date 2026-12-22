@@ -23,6 +23,7 @@ import 'booking_pass_timeline_widget.dart';
 import 'booking_policy_card_widget.dart';
 import 'booking_rejected_state_widgets.dart';
 import '../../../../core/animations/ball_refresh_indicator.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class BookingDetailsBlocBuilder extends StatelessWidget {
   const BookingDetailsBlocBuilder({required this.bookingId, super.key});
@@ -90,7 +91,7 @@ class BookingDetailsBlocBuilder extends StatelessWidget {
                           'common.venue'.tr(context: context),
                     },
                   ),
-                  icon: const Icon(Icons.star_border),
+                  icon: const Icon(AppIcons.starBorder),
                   label: Text('reviews.submit.title'.tr(context: context)),
                 ),
               ],

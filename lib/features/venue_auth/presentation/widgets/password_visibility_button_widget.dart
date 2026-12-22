@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class PasswordVisibilityButtonWidget extends StatelessWidget {
   const PasswordVisibilityButtonWidget({
@@ -22,7 +23,7 @@ class PasswordVisibilityButtonWidget extends StatelessWidget {
           (obscured ? 'venue_auth.show_password' : 'venue_auth.hide_password')
               .tr(context: context),
       icon: Icon(
-        obscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+        obscured ? AppIcons.visibilityOutlined : AppIcons.visibilityOffOutlined,
         size: 20.r,
         color: AppColors.textMuted,
       ),

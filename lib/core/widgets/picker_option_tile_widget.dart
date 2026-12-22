@@ -4,6 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../app/app_spaces.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
+import '../styles/app_icons.dart';
 
 /// One choice in a picker sheet: the label, and a check when it is the
 /// current choice.
@@ -47,7 +48,7 @@ class PickerOptionTileWidget extends StatelessWidget {
               ),
               if (isSelected)
                 Icon(
-                  Icons.check_circle_rounded,
+                  AppIcons.checkCircleRounded,
                   size: 20.r,
                   color: AppColors.brandNavy,
                 ),

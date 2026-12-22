@@ -1,11 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import 'explore_filter_button_widget.dart';
 
@@ -66,10 +65,10 @@ class ExploreSearchSummaryWidget extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 14.w),
                   child: Row(
                     children: [
-                      SvgPicture.asset(
-                        AppAssets.icSearch,
-                        width: 18.r,
-                        height: 18.r,
+                      Icon(
+                        AppIcons.searchRounded,
+                        size: 18.r,
+                        color: AppColors.brandNavy,
                       ),
                       vSpace(10),
                       Column(

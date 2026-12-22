@@ -8,6 +8,7 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../data/models/external_venue_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Call the pitch outside Mal3abk to book it, or open it in Google Maps.
 class ExternalVenueContactWidget extends StatelessWidget {
@@ -35,7 +36,7 @@ class ExternalVenueContactWidget extends StatelessWidget {
             type: CustomButtonType.outline,
             height: 42.h,
             borderRadius: 12,
-            icon: Icon(Icons.call_rounded, size: 18.r),
+            icon: Icon(AppIcons.callRounded, size: 18.r),
             onTap: () => open(venue.callUri),
           ),
         ),
@@ -46,7 +47,7 @@ class ExternalVenueContactWidget extends StatelessWidget {
             type: CustomButtonType.outline,
             height: 42.h,
             borderRadius: 12,
-            icon: Icon(Icons.map_rounded, size: 18.r),
+            icon: Icon(AppIcons.mapRounded, size: 18.r),
             onTap: () => open(venue.mapUri),
           ),
         ),

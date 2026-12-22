@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 import '../styles/app_colors.dart';
 import 'app_animations.dart';
+import '../styles/app_icons.dart';
 
 /// One big heart, TikTok-style: it pops in under the finger tilted a little,
 /// then floats up and fades out, and tells its parent when it is gone.
@@ -59,7 +60,7 @@ class FlyingHeartWidget extends HookWidget {
           );
         },
         child: Icon(
-          Icons.favorite,
+          AppIcons.favorite,
           size: size,
           color: AppColors.brandRed,
           shadows: [

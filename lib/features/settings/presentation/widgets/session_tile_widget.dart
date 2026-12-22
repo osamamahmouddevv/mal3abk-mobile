@@ -8,6 +8,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/utils/relative_time.dart';
 import '../../../../core/widgets/app_badge_widget.dart';
 import '../../data/models/session_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// One signed-in device: what it is, when it was last used, and a way out.
 class SessionTileWidget extends StatelessWidget {
@@ -54,8 +55,8 @@ class SessionTileWidget extends StatelessWidget {
             ),
             child: Icon(
               session.isApple
-                  ? Icons.phone_iphone_rounded
-                  : Icons.phone_android_rounded,
+                  ? AppIcons.phoneIphoneRounded
+                  : AppIcons.phoneAndroidRounded,
               color: session.isCurrent
                   ? AppColors.successGreen
                   : AppColors.brandNavy,

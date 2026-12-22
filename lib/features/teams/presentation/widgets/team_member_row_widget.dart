@@ -2,11 +2,10 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/app_badge_widget.dart';
 
@@ -83,10 +82,10 @@ class TeamMemberRowWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(10.r),
               child: Padding(
                 padding: EdgeInsets.all(12.r),
-                child: SvgPicture.asset(
-                  AppAssets.icMoreVertical,
-                  width: 20.r,
-                  height: 20.r,
+                child: Icon(
+                  AppIcons.dotsVertical,
+                  size: 20.r,
+                  color: AppColors.textSecondary,
                 ),
               ),
             ),

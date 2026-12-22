@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../core/animations/app_animations.dart';
 import '../../../../core/routes/routes.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/press_scale_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Compact team actions aligned beside the page title.
 class MyTeamsHeaderActionsWidget extends StatelessWidget {
@@ -17,36 +19,60 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        PressScaleWidget(
-          child: Material(
-            color: AppColors.goldLight,
-            borderRadius: BorderRadius.circular(20.r),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(20.r),
-              onTap: () {
-                HapticFeedback.selectionClick();
-                Navigator.of(context).pushNamed(AppRoutes.rankings);
-              },
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 8.h),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.emoji_events_outlined,
-                      size: 14.r,
-                      color: AppColors.goldDark,
+        TweenAnimationBuilder<double>(
+          tween: Tween<double>(begin: 0.88, end: 1),
+          duration: AppAnimations.duration(context, AppAnimations.slow),
+          curve: AppAnimations.spring,
+          builder: (context, focusProgress, child) => Transform.scale(
+            scale: focusProgress,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.goldDark.withValues(
+                      alpha: 0.2 * (1 - focusProgress),
                     ),
-                    Padding(
-                      padding: EdgeInsetsDirectional.only(start: 3.w),
-                      child: Text(
-                        'teams.list.rankings'.tr(context: context),
-                        style: AppTextStyles.font12SemiBold.copyWith(
-                          color: AppColors.goldDark,
+                    blurRadius: 14 * (1 - focusProgress),
+                    spreadRadius: 2 * (1 - focusProgress),
+                  ),
+                ],
+              ),
+              child: child,
+            ),
+          ),
+          child: PressScaleWidget(
+            child: Material(
+              color: AppColors.brandNavy,
+              borderRadius: BorderRadius.circular(20.r),
+              elevation: 2,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20.r),
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  Navigator.of(context).pushNamed(AppRoutes.rankings);
+                },
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 8.h),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        AppIcons.emojiEventsOutlined,
+                        size: 14.r,
+                        color: AppColors.goldDark,
+                      ),
+                      Padding(
+                        padding: EdgeInsetsDirectional.only(start: 3.w),
+                        child: Text(
+                          'teams.list.rankings'.tr(context: context),
+                          style: AppTextStyles.font12SemiBold.copyWith(
+                            color: AppColors.white,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -97,7 +123,11 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.add_rounded, size: 15.r, color: AppColors.white),
+                    Icon(
+                      AppIcons.addRounded,
+                      size: 15.r,
+                      color: AppColors.white,
+                    ),
                     Padding(
                       padding: EdgeInsetsDirectional.only(start: 2.w),
                       child: Text(

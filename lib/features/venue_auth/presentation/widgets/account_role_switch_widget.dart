@@ -6,6 +6,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/animations/app_animations.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Picks who is signing in: a player (phone code) or a venue owner/staff
 /// member (email and password).
@@ -34,13 +35,13 @@ class AccountRoleSwitchWidget extends StatelessWidget {
         child: Row(
           children: [
             _RoleTab(
-              icon: Icons.sports_soccer_rounded,
+              icon: AppIcons.sportsSoccerRounded,
               label: 'venue_auth.role.player'.tr(context: context),
               selected: !isOwner,
               onTap: () => onChanged(false),
             ),
             _RoleTab(
-              icon: Icons.stadium_rounded,
+              icon: AppIcons.stadiumRounded,
               label: 'venue_auth.role.owner'.tr(context: context),
               selected: isOwner,
               onTap: () => onChanged(true),

@@ -10,6 +10,7 @@ import '../../../../core/widgets/custom_button.dart';
 import '../../../auth/presentation/cubit/logout_cubit.dart';
 import '../cubit/splash_cubit.dart';
 import '../cubit/splash_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Unlock buttons under the logo while the app lock is on.
 class SplashLockBlocBuilder extends StatelessWidget {
@@ -31,7 +32,7 @@ class SplashLockBlocBuilder extends StatelessWidget {
                 height: 54.h,
                 borderRadius: 16,
                 icon: Icon(
-                  Icons.fingerprint_rounded,
+                  AppIcons.fingerprintRounded,
                   color: AppColors.white,
                   size: 24.sp,
                 ),

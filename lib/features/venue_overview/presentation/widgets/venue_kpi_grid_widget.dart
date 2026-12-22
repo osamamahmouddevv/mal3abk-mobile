@@ -8,6 +8,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../../venue_shell/presentation/venue_format.dart';
 import '../../data/models/venue_dashboard_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Today's four headline numbers.
 class VenueKpiGridWidget extends StatelessWidget {
@@ -29,7 +30,7 @@ class VenueKpiGridWidget extends StatelessWidget {
 
     final cards = [
       _Kpi(
-        icon: Icons.event_available_rounded,
+        icon: AppIcons.eventAvailableRounded,
         label: t('today_bookings'),
         value: VenueFormat.number(context, dashboard.today.todayBookings),
         hint: 'venue.overview.kpi.confirmed_count'.tr(
@@ -38,7 +39,7 @@ class VenueKpiGridWidget extends StatelessWidget {
         ),
       ),
       _Kpi(
-        icon: Icons.hourglass_top_rounded,
+        icon: AppIcons.hourglassTopRounded,
         label: t('pending_deposit'),
         value: VenueFormat.number(context, dashboard.today.pendingDeposit),
         hint: nextHold.isEmpty
@@ -49,7 +50,7 @@ class VenueKpiGridWidget extends StatelessWidget {
               ),
       ),
       _Kpi(
-        icon: Icons.receipt_long_outlined,
+        icon: AppIcons.receiptLongOutlined,
         label: t('proofs_review'),
         value: VenueFormat.number(
           context,
@@ -58,7 +59,7 @@ class VenueKpiGridWidget extends StatelessWidget {
         hint: t('proofs_hint'),
       ),
       _Kpi(
-        icon: Icons.speed_rounded,
+        icon: AppIcons.speedRounded,
         label: t('occupancy'),
         value: VenueFormat.percent(context, occupancy),
         progress: (occupancy / 100).clamp(0, 1).toDouble(),

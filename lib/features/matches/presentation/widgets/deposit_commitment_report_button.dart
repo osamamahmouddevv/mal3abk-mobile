@@ -6,6 +6,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/network/api_result.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../cubit/challenge_details_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class DepositCommitmentReportButton extends StatelessWidget {
   const DepositCommitmentReportButton({
@@ -36,7 +37,7 @@ class DepositCommitmentReportButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(14.r),
         ),
       ),
-      icon: const Icon(Icons.flag_outlined),
+      icon: const Icon(AppIcons.flagOutlined),
       label: Text('matches.challenge.report_deposit_issue'.tr()),
       onPressed: () => _showReportDialog(context, reportedTeamId),
     );
@@ -111,7 +112,7 @@ class DepositCommitmentReportButton extends StatelessWidget {
                           context: dialogContext,
                           builder: (context) => AlertDialog(
                             icon: const Icon(
-                              Icons.error_outline,
+                              AppIcons.errorOutline,
                               color: AppColors.brandRed,
                             ),
                             content: Text(failure),
@@ -143,7 +144,7 @@ class DepositCommitmentReportButton extends StatelessWidget {
         context: context,
         builder: (context) => AlertDialog(
           icon: const Icon(
-            Icons.check_circle_outline,
+            AppIcons.checkCircleOutline,
             color: AppColors.successGreen,
           ),
           title: Text('matches.challenge.report_sent_title'.tr()),

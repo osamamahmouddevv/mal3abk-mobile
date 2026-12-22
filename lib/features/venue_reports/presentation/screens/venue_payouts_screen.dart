@@ -20,6 +20,7 @@ import '../../../venue_shell/presentation/widgets/venue_section_card_widget.dart
 import '../../data/models/venue_report_models.dart';
 import '../../domain/repos/venue_reports_repo.dart';
 import '../cubit/venue_reports_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// What the platform owes the venue, what it paid and the bookings behind
 /// it, like the web "your payouts" page.
@@ -142,7 +143,7 @@ class VenuePayoutsScreen extends StatelessWidget {
                     title: t('transfers_title'),
                     child: s.payouts.isEmpty
                         ? VenueEmptyLineWidget(
-                            icon: Icons.account_balance_wallet_outlined,
+                            icon: AppIcons.accountBalanceWalletOutlined,
                             text: t('no_transfers'),
                           )
                         : Column(
@@ -170,7 +171,7 @@ class VenuePayoutsScreen extends StatelessWidget {
                     title: t('bookings_title'),
                     child: s.bookings.isEmpty
                         ? VenueEmptyLineWidget(
-                            icon: Icons.receipt_long_outlined,
+                            icon: AppIcons.receiptLongOutlined,
                             text: t('no_bookings'),
                           )
                         : Column(

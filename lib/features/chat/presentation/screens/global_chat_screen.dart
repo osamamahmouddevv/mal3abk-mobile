@@ -22,6 +22,7 @@ import '../widgets/chat_message_list.dart';
 import '../widgets/chat_scope_tabs_widget.dart';
 import '../widgets/chat_settings_sheet_widget.dart';
 import 'chat_settings_args.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class GlobalChatScreen extends StatefulWidget {
   const GlobalChatScreen({super.key, this.teamId});
@@ -134,7 +135,7 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
               borderRadius: BorderRadius.circular(14.r),
             ),
           ),
-          icon: const Icon(Icons.settings_outlined),
+          icon: const Icon(AppIcons.settingsOutlined),
         ),
       ],
     ),
@@ -162,7 +163,7 @@ class _GlobalChatScreenState extends State<GlobalChatScreen> {
             child: Row(
               children: [
                 Icon(
-                  Icons.shield_outlined,
+                  AppIcons.shieldOutlined,
                   color: AppColors.goldDark,
                   size: 20.r,
                 ),
@@ -277,7 +278,7 @@ class _ReplyComposerBanner extends StatelessWidget {
     ),
     child: Row(
       children: [
-        const Icon(Icons.reply_rounded, color: AppColors.brandNavy, size: 18),
+        const Icon(AppIcons.replyRounded, color: AppColors.brandNavy, size: 18),
         SizedBox(width: 7.w),
         Expanded(
           child: Text(
@@ -292,7 +293,10 @@ class _ReplyComposerBanner extends StatelessWidget {
             style: AppTextStyles.font12Regular,
           ),
         ),
-        IconButton(onPressed: onClose, icon: const Icon(Icons.close, size: 18)),
+        IconButton(
+          onPressed: onClose,
+          icon: const Icon(AppIcons.close, size: 18),
+        ),
       ],
     ),
   );

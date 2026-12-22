@@ -2,10 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class HomeNotificationsButtonWidget extends StatefulWidget {
   const HomeNotificationsButtonWidget({
@@ -90,7 +89,11 @@ class _HomeNotificationsButtonWidgetState
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                SvgPicture.asset(AppAssets.icBell, width: 22.r, height: 22.r),
+                Icon(
+                  AppIcons.notificationsRounded,
+                  size: 22.r,
+                  color: AppColors.brandNavy,
+                ),
                 if (_hasUnread)
                   PositionedDirectional(
                     end: -4.r,

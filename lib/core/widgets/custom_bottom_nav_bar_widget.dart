@@ -11,15 +11,21 @@ import 'custom_bottom_nav_bar_item_widget.dart';
 class CustomBottomNavBarItem {
   const CustomBottomNavBarItem({
     required this.title,
-    required this.iconAsset,
+    required this.icon,
+    this.selectedIcon,
     this.badgeCount = 0,
     this.attention = false,
+    this.isAction = false,
+    this.action,
   });
 
   final String title;
-  final String iconAsset;
+  final IconData icon;
+  final IconData? selectedIcon;
   final int badgeCount;
   final bool attention;
+  final bool isAction;
+  final VoidCallback? action;
 }
 
 class CustomBottomNavBarWidget extends StatelessWidget {
@@ -64,36 +70,39 @@ class CustomBottomNavBarWidget extends StatelessWidget {
                     children: [
                       // One pill that glides to the selected tab instead of each tab
                       // fading its own background.
-                      StretchyPillWidget(
-                        index: currentIndex,
-                        itemWidth: itemWidth,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Color.lerp(
+                      if (currentIndex >= 0 &&
+                          currentIndex < items.length &&
+                          !items[currentIndex].isAction)
+                        StretchyPillWidget(
+                          index: currentIndex,
+                          itemWidth: itemWidth,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  Color.lerp(
+                                    AppColors.brandNavy,
+                                    AppColors.white,
+                                    0.12,
+                                  )!,
                                   AppColors.brandNavy,
-                                  AppColors.white,
-                                  0.12,
-                                )!,
-                                AppColors.brandNavy,
+                                ],
+                              ),
+                              borderRadius: BorderRadius.circular(20.r),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.brandNavy.withValues(
+                                    alpha: 0.35,
+                                  ),
+                                  blurRadius: 12.r,
+                                  offset: Offset(0, 4.h),
+                                ),
                               ],
                             ),
-                            borderRadius: BorderRadius.circular(20.r),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.brandNavy.withValues(
-                                  alpha: 0.35,
-                                ),
-                                blurRadius: 12.r,
-                                offset: Offset(0, 4.h),
-                              ),
-                            ],
                           ),
                         ),
-                      ),
                       Row(
                         children: [
                           for (var index = 0; index < items.length; index++)
@@ -101,7 +110,8 @@ class CustomBottomNavBarWidget extends StatelessWidget {
                               child: CustomBottomNavBarItemWidget(
                                 item: items[index],
                                 isSelected: currentIndex == index,
-                                onTap: () => onTap(index),
+                                onTap:
+                                    items[index].action ?? () => onTap(index),
                               ),
                             ),
                         ],

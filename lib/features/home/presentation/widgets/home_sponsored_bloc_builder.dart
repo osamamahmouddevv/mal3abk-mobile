@@ -86,6 +86,7 @@ class SponsoredVenuesStripWidget extends StatelessWidget {
               return Align(
                 alignment: AlignmentDirectional.topStart,
                 child: HomeNearbyPitchCardWidget(
+                  venueId: venue.venueId,
                   imageUrl: venue.coverPhotoUrl,
                   name: venue.name,
                   sponsoredLabel: 'home.sponsored_badge'.tr(context: context),

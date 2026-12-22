@@ -9,6 +9,7 @@ import '../../../../core/widgets/custom_state_widget.dart';
 import '../cubit/recover_phone_cubit.dart';
 import '../cubit/recover_phone_state.dart';
 import 'recover_phone_confirm_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class RecoverPhoneBlocBuilder extends StatelessWidget {
   const RecoverPhoneBlocBuilder({required this.recoveryToken, super.key});
@@ -27,7 +28,7 @@ class RecoverPhoneBlocBuilder extends StatelessWidget {
           ),
           RecoverPhoneSuccess() => CustomStateWidget(
             icon: Icon(
-              Icons.check_circle_rounded,
+              AppIcons.checkCircleRounded,
               color: AppColors.success,
               size: 56.sp,
             ),
@@ -40,7 +41,7 @@ class RecoverPhoneBlocBuilder extends StatelessWidget {
           ),
           RecoverPhoneError(:final message) => CustomStateWidget(
             icon: Icon(
-              Icons.error_outline_rounded,
+              AppIcons.errorOutlineRounded,
               color: AppColors.error,
               size: 56.sp,
             ),

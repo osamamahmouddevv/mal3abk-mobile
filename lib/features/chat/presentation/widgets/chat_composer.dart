@@ -6,6 +6,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ChatComposer extends StatelessWidget {
   const ChatComposer({
@@ -73,7 +74,7 @@ class ChatComposer extends StatelessWidget {
             foregroundColor: AppColors.white,
             minimumSize: Size(48.w, 48.h),
           ),
-          icon: const Icon(Icons.arrow_upward_rounded),
+          icon: const Icon(AppIcons.arrowUpwardRounded),
           onPressed: isSending ? null : onSend,
         ),
       ),

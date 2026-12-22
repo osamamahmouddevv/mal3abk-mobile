@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../styles/app_colors.dart';
-import '../widgets/mal3abak_loading_widget.dart';
 import 'app_animations.dart';
 
 /// The loading shimmer, drawn like a freshly mown pitch: instead of one
@@ -36,17 +35,11 @@ class TurfShimmerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Shimmer(
-          gradient: gradient,
-          period: period,
-          enabled: !AppAnimations.isReduced(context),
-          child: child,
-        ),
-        const IgnorePointer(child: Mal3abakLoadingWidget()),
-      ],
+    return Shimmer(
+      gradient: gradient,
+      period: period,
+      enabled: !AppAnimations.isReduced(context),
+      child: child,
     );
   }
 }

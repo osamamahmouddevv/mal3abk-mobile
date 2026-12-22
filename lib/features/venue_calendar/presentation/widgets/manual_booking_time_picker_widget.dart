@@ -11,6 +11,7 @@ import '../../../venue_shell/presentation/venue_format.dart';
 import '../calendar_layout.dart';
 import '../cubit/manual_booking_cubit.dart';
 import '../cubit/venue_calendar_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Hour, minute and period (morning or night). Hours after 12 at night are
 /// tied to the same night's session, like the web form.
@@ -118,12 +119,12 @@ class ManualBookingTimePickerWidget extends StatelessWidget {
           segments: [
             ButtonSegment(
               value: true,
-              icon: const Icon(Icons.nightlight_round, size: 16),
+              icon: const Icon(AppIcons.nightlightRound, size: 16),
               label: Text(t('night')),
             ),
             ButtonSegment(
               value: false,
-              icon: const Icon(Icons.wb_sunny_rounded, size: 16),
+              icon: const Icon(AppIcons.wbSunnyRounded, size: 16),
               label: Text(t('morning')),
             ),
           ],
@@ -171,7 +172,7 @@ class ManualBookingTimePickerWidget extends StatelessWidget {
           child: Row(
             children: [
               Icon(
-                Icons.schedule_rounded,
+                AppIcons.scheduleRounded,
                 size: 18.r,
                 color: AppColors.brandNavy,
               ),

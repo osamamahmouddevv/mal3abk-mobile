@@ -26,6 +26,7 @@ import '../../domain/repos/matches_repo.dart';
 import '../widgets/challenge_venue_card_widget.dart';
 import '../widgets/pitch_picker_skeleton_widget.dart';
 import 'external_venue_form_screen.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Picks where a challenge is played: a pitch on Mal3abk near the player, one
 /// outside the app that other teams already played at, or a new one.
@@ -126,7 +127,7 @@ class PitchPickerScreen extends HookWidget {
           borderRadius: 20,
           dashedBorder: true,
           borderColor: AppColors.borderInput,
-          icon: Icon(Icons.add_rounded, size: 24.r),
+          icon: Icon(AppIcons.addRounded, size: 24.r),
           onTap: addNew,
         ),
       ),
@@ -137,7 +138,7 @@ class PitchPickerScreen extends HookWidget {
             CustomTextFormField(
               controller: query,
               hintText: t('search_hint'),
-              prefixIcon: const Icon(Icons.search_rounded),
+              prefixIcon: const Icon(AppIcons.searchRounded),
               onChanged: (value) {
                 debounce.value?.cancel();
                 debounce.value = Timer(
@@ -189,7 +190,7 @@ class PitchPickerScreen extends HookWidget {
                   child: Row(
                     children: [
                       Icon(
-                        Icons.place_rounded,
+                        AppIcons.placeRounded,
                         color: AppColors.brandRed,
                         size: 22.r,
                       ),

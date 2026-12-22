@@ -7,6 +7,7 @@ import '../../../../core/extensions/app_display_extensions.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/initials_avatar_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ScoreStepperWidget extends StatelessWidget {
   const ScoreStepperWidget({
@@ -57,7 +58,7 @@ class ScoreStepperWidget extends StatelessWidget {
               IconButton(
                 onPressed: score > 0 ? () => change(score - 1) : null,
                 icon: Icon(
-                  Icons.remove_circle_outline,
+                  AppIcons.removeCircleOutline,
                   color: AppColors.white,
                   size: 26.sp,
                 ),
@@ -77,7 +78,7 @@ class ScoreStepperWidget extends StatelessWidget {
               IconButton(
                 onPressed: score < maxScore ? () => change(score + 1) : null,
                 icon: Icon(
-                  Icons.add_circle_outline,
+                  AppIcons.addCircleOutline,
                   color: AppColors.white,
                   size: 26.sp,
                 ),

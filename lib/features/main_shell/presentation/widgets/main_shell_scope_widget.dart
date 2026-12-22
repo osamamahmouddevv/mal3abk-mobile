@@ -7,6 +7,8 @@ class MainShellScopeWidget extends InheritedWidget {
   const MainShellScopeWidget({
     required this.onSwitchTab,
     required this.exploreRequest,
+    this.homeNavVisible,
+    this.bookingSheetProgress,
     required super.child,
     super.key,
   });
@@ -16,6 +18,8 @@ class MainShellScopeWidget extends InheritedWidget {
   /// A search another tab asked Explore to run (the home "when do you want
   /// to play?" card). Explore applies it and clears it.
   final ValueNotifier<ExploreFilterModel?> exploreRequest;
+  final ValueNotifier<bool>? homeNavVisible;
+  final ValueNotifier<double>? bookingSheetProgress;
 
   static const int homeTab = 0;
   static const int exploreTab = 1;
@@ -29,6 +33,16 @@ class MainShellScopeWidget extends InheritedWidget {
   /// Switches to [index] without registering a rebuild dependency.
   static void switchTab(BuildContext context, int index) =>
       _of(context)?.onSwitchTab(index);
+
+  /// Home may hide the floating nav while the player scrolls quickly down.
+  static void setHomeNavVisible(BuildContext context, bool visible) {
+    final notifier = _of(context)?.homeNavVisible;
+    if (notifier == null || notifier.value == visible) return;
+    notifier.value = visible;
+  }
+
+  static ValueNotifier<double>? bookingSheetProgressOf(BuildContext context) =>
+      _of(context)?.bookingSheetProgress;
 
   /// Opens Explore searching with [filter]'s day and kick-off hour.
   static void openExplore(BuildContext context, ExploreFilterModel filter) {

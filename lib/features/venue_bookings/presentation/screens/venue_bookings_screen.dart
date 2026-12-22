@@ -15,6 +15,7 @@ import '../cubit/venue_bookings_cubit.dart';
 import '../cubit/venue_bookings_state.dart';
 import '../widgets/venue_bookings_csv.dart';
 import '../widgets/venue_bookings_list_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Every booking of the venue with tabs, search and filters, like the web
 /// reservations page.
@@ -35,13 +36,13 @@ class VenueBookingsScreen extends StatelessWidget {
             actions: [
               IconButton(
                 tooltip: 'venue.bookings.export'.tr(context: context),
-                icon: const Icon(Icons.ios_share_rounded),
+                icon: const Icon(AppIcons.iosShareRounded),
                 onPressed: () => _export(context, session),
               ),
               if (session.can(VenuePermissions.bookingsApprove))
                 IconButton(
                   tooltip: 'venue.overview.manual_booking'.tr(context: context),
-                  icon: const Icon(Icons.add_circle_outline_rounded),
+                  icon: const Icon(AppIcons.addCircleOutlineRounded),
                   onPressed: () async {
                     final cubit = context.read<VenueBookingsCubit>();
                     final created = await context.pushNamed<bool>(

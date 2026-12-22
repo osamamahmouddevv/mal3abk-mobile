@@ -20,6 +20,7 @@ import '../cubit/home_feed_cubit.dart';
 import '../cubit/home_feed_state.dart';
 import 'home_hero_pill_widget.dart';
 import 'home_play_time_sheet_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// "When do you want to play?": the player picks a day this week and a
 /// kick-off hour, and the search opens Explore with venues free then.
@@ -27,13 +28,21 @@ import 'home_play_time_sheet_widget.dart';
 /// Until the player picks, the card offers the hour they usually search for,
 /// else the earliest free slot near them, else the next hour ahead.
 class HomeHeroSearchCardWidget extends HookWidget {
-  const HomeHeroSearchCardWidget({super.key});
+  const HomeHeroSearchCardWidget({
+    this.collapseProgress = 0,
+    this.reduceMotion = false,
+    super.key,
+  });
+
+  final double collapseProgress;
+  final bool reduceMotion;
 
   /// The kick-off hour of the player's last search.
   static const String usualHourKey = 'home_usual_play_hour';
 
   @override
   Widget build(BuildContext context) {
+    final collapse = collapseProgress.clamp(0.0, 1.0);
     final lang = context.locale.languageCode;
     final usualHour = useState<int?>(null);
     final picked = useState<PlayTimeModel?>(null);
@@ -71,12 +80,11 @@ class HomeHeroSearchCardWidget extends HookWidget {
       if (next != null) picked.value = next;
     }
 
-    return SizedBox(
-      height: 218.h,
+    return ClipRect(
       child: Stack(
         children: [
           Container(
-            height: 142.h,
+            height: 142.h - (70.h * collapse),
             width: double.infinity,
             decoration: BoxDecoration(
               color: AppColors.brandNavy,
@@ -85,118 +93,192 @@ class HomeHeroSearchCardWidget extends HookWidget {
               ),
             ),
             padding: EdgeInsetsDirectional.fromSTEB(20.w, 8.h, 20.w, 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'home.play_prompt'.tr(context: context),
-                  style: AppTextStyles.font22Bold.copyWith(
-                    color: AppColors.white,
+            child: Opacity(
+              opacity: 1 - collapse,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'home.play_prompt'.tr(context: context),
+                    style: AppTextStyles.font22Bold.copyWith(
+                      color: AppColors.white,
+                    ),
                   ),
-                ),
-                hSpace(4),
-                Text(
-                  'home.hero_subtitle'.tr(context: context),
-                  style: AppTextStyles.font12Regular.copyWith(
-                    color: AppColors.onNavyMuted,
+                  hSpace(4),
+                  Text(
+                    'home.hero_subtitle'.tr(context: context),
+                    style: AppTextStyles.font12Regular.copyWith(
+                      color: AppColors.onNavyMuted,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           PositionedDirectional(
             top: 0,
             end: 20.w,
-            child: Transform.rotate(
-              angle: -0.244346,
-              child: SvgPicture.asset(
-                AppAssets.homeSoccerBall,
-                width: 74.r,
-                height: 74.r,
+            child: Opacity(
+              opacity: 1 - collapse,
+              child: Transform.rotate(
+                angle: -0.244346,
+                child: SvgPicture.asset(
+                  AppAssets.homeSoccerBall,
+                  width: 74.r,
+                  height: 74.r,
+                ),
               ),
             ),
           ),
           PositionedDirectional(
-            top: 76.h,
+            top: 76.h * (1 - collapse),
             start: 12.w,
             end: 12.w,
-            child: Container(
-              padding: EdgeInsets.all(12.r),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(20.r),
-                boxShadow: AppShadows.card,
+            child: IgnorePointer(
+              ignoring: collapse > 0.7,
+              child: Opacity(
+                opacity: 1 - collapse,
+                child: Transform.scale(
+                  scale: reduceMotion ? 1 : 1 - (0.035 * collapse),
+                  alignment: AlignmentDirectional.topCenter,
+                  child: Container(
+                    padding: EdgeInsets.all(12.r),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(20.r),
+                      boxShadow: AppShadows.card,
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: HomeHeroPillWidget(
+                                title: 'home.play_day'.tr(context: context),
+                                label: CairoTime.dayLabel(
+                                  day,
+                                  lang,
+                                  today: 'home.today'.tr(context: context),
+                                  tomorrow: 'home.tomorrow'.tr(
+                                    context: context,
+                                  ),
+                                ),
+                                onTap: pickTime,
+                              ),
+                            ),
+                            Expanded(
+                              child: HomeHeroPillWidget(
+                                title: 'home.play_hour'.tr(context: context),
+                                label: CairoTime.clockLabel(choice.hour, lang),
+                                onTap: pickTime,
+                              ),
+                            ),
+                            Expanded(
+                              child: HomeHeroPillWidget(
+                                title: 'home.pitch_size'.tr(context: context),
+                                label: 'home.all_sizes'.tr(context: context),
+                                onTap: () => MainShellScopeWidget.switchTab(
+                                  context,
+                                  MainShellScopeWidget.exploreTab,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        hSpace(10),
+                        CustomButton(
+                          text: 'home.search_pitch'.tr(context: context),
+                          icon: Icon(
+                            AppIcons.search,
+                            size: 18.r,
+                            color: AppColors.white,
+                          ),
+                          height: 44.h,
+                          borderRadius: 12,
+                          boxShadow: AppShadows.redGlow,
+                          textStyle: AppTextStyles.font16Bold.copyWith(
+                            color: AppColors.white,
+                          ),
+                          onTap: () {
+                            final current = choice.onDay(
+                              choice.dayOffset,
+                              CairoTime.now(),
+                            );
+                            if (picked.value != null) picked.value = current;
+                            usualHour.value = current.hour;
+                            SharedPrefHelper.setData(
+                              usualHourKey,
+                              current.hour.toString(),
+                            ).ignore();
+                            MainShellScopeWidget.openExplore(
+                              context,
+                              ExploreFilterModel(
+                                day: current.dayFrom(CairoTime.today()),
+                                startHour: current.hour,
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: HomeHeroPillWidget(
-                          title: 'home.play_day'.tr(context: context),
-                          label: CairoTime.dayLabel(
-                            day,
-                            lang,
-                            today: 'home.today'.tr(context: context),
-                            tomorrow: 'home.tomorrow'.tr(context: context),
+            ),
+          ),
+          PositionedDirectional(
+            top: 8.h,
+            start: 12.w,
+            end: 12.w,
+            child: IgnorePointer(
+              ignoring: collapse < 0.88,
+              child: Opacity(
+                opacity: collapse,
+                child: Material(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(16.r),
+                  child: InkWell(
+                    onTap: pickTime,
+                    borderRadius: BorderRadius.circular(16.r),
+                    child: Container(
+                      height: 56.h,
+                      padding: EdgeInsetsDirectional.symmetric(
+                        horizontal: 14.w,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16.r),
+                        border: const Border.fromBorderSide(
+                          BorderSide(color: AppColors.borderCard),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            AppIcons.searchRounded,
+                            color: AppColors.brandNavy,
+                            size: 20.r,
                           ),
-                          onTap: pickTime,
-                        ),
-                      ),
-                      Expanded(
-                        child: HomeHeroPillWidget(
-                          title: 'home.play_hour'.tr(context: context),
-                          label: CairoTime.clockLabel(choice.hour, lang),
-                          onTap: pickTime,
-                        ),
-                      ),
-                      Expanded(
-                        child: HomeHeroPillWidget(
-                          title: 'home.pitch_size'.tr(context: context),
-                          label: 'home.all_sizes'.tr(context: context),
-                          onTap: () => MainShellScopeWidget.switchTab(
-                            context,
-                            MainShellScopeWidget.exploreTab,
+                          vSpace(10),
+                          Expanded(
+                            child: Text(
+                              '${CairoTime.dayLabel(
+                                day,
+                                lang,
+                                today: 'home.today'.tr(context: context),
+                                tomorrow: 'home.tomorrow'.tr(context: context),
+                              )} · ${CairoTime.clockLabel(choice.hour, lang)} · ${'home.all_sizes'.tr(context: context)}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.font13SemiBold.copyWith(
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
                           ),
-                        ),
+                        ],
                       ),
-                    ],
-                  ),
-                  hSpace(10),
-                  CustomButton(
-                    text: 'home.search_pitch'.tr(context: context),
-                    icon: Icon(
-                      Icons.search,
-                      size: 18.r,
-                      color: AppColors.white,
                     ),
-                    height: 44.h,
-                    borderRadius: 12,
-                    boxShadow: AppShadows.redGlow,
-                    textStyle: AppTextStyles.font16Bold.copyWith(
-                      color: AppColors.white,
-                    ),
-                    onTap: () {
-                      final current = choice.onDay(
-                        choice.dayOffset,
-                        CairoTime.now(),
-                      );
-                      if (picked.value != null) picked.value = current;
-                      usualHour.value = current.hour;
-                      SharedPrefHelper.setData(
-                        usualHourKey,
-                        current.hour.toString(),
-                      ).ignore();
-                      MainShellScopeWidget.openExplore(
-                        context,
-                        ExploreFilterModel(
-                          day: current.dayFrom(CairoTime.today()),
-                          startHour: current.hour,
-                        ),
-                      );
-                    },
                   ),
-                ],
+                ),
               ),
             ),
           ),

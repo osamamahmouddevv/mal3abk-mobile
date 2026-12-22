@@ -7,6 +7,7 @@ import '../app/app_spaces.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 import 'image_source_option_widget.dart';
+import '../styles/app_icons.dart';
 
 /// What the player chose in [ImageSourceSheetWidget].
 enum ImageSourceChoice { gallery, camera, remove }
@@ -86,7 +87,7 @@ class ImageSourceSheetWidget extends StatelessWidget {
                 children: [
                   Expanded(
                     child: ImageSourceOptionWidget(
-                      icon: Icons.photo_library_rounded,
+                      icon: AppIcons.photoLibraryRounded,
                       label: 'common.image_source.gallery'.tr(context: context),
                       hint: 'common.image_source.gallery_hint'.tr(
                         context: context,
@@ -99,7 +100,7 @@ class ImageSourceSheetWidget extends StatelessWidget {
                   vSpace(12),
                   Expanded(
                     child: ImageSourceOptionWidget(
-                      icon: Icons.photo_camera_rounded,
+                      icon: AppIcons.photoCameraRounded,
                       label: 'common.image_source.camera'.tr(context: context),
                       hint: 'common.image_source.camera_hint'.tr(
                         context: context,
@@ -124,7 +125,7 @@ class ImageSourceSheetWidget extends StatelessWidget {
                     ),
                     textStyle: AppTextStyles.font14SemiBold,
                   ),
-                  icon: Icon(Icons.delete_outline_rounded, size: 20.r),
+                  icon: Icon(AppIcons.deleteOutlineRounded, size: 20.r),
                   label: Text(removeLabel!),
                 ),
               ],

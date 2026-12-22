@@ -6,6 +6,7 @@ import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../data/models/chat_message_model.dart';
 import 'chat_reaction_picker_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 enum ChatMessageActionType { reaction, reply, report, seenBy }
 
@@ -106,7 +107,7 @@ class ChatMessageActionsSheet extends StatelessWidget {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(
-                Icons.reply_rounded,
+                AppIcons.replyRounded,
                 color: AppColors.brandNavy,
               ),
               title: Text(
@@ -120,7 +121,7 @@ class ChatMessageActionsSheet extends StatelessWidget {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(
-                  Icons.done_all_rounded,
+                  AppIcons.doneAllRounded,
                   color: Color(0xFF0284C7),
                 ),
                 title: Text(
@@ -137,7 +138,7 @@ class ChatMessageActionsSheet extends StatelessWidget {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(
-                Icons.flag_outlined,
+                AppIcons.flagOutlined,
                 color: AppColors.brandRed,
               ),
               title: Text(

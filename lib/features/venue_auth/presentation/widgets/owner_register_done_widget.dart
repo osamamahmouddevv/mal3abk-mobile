@@ -10,6 +10,7 @@ import '../../../../core/widgets/alert_banner_widget.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../cubit/owner_register_cubit.dart';
 import '../cubit/owner_register_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// After sign-up: the activation link went to the owner's mobile; once it is
 /// opened they sign in and set up their venue.
@@ -26,7 +27,7 @@ class OwnerRegisterDoneWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Icon(
-              Icons.mark_email_read_outlined,
+              AppIcons.markEmailReadOutlined,
               size: 56.r,
               color: AppColors.pitchGreen,
             ),
@@ -43,7 +44,7 @@ class OwnerRegisterDoneWidget extends StatelessWidget {
             if (state.resent) ...[
               AlertBannerWidget(
                 type: AlertBannerType.info,
-                icon: Icons.check_circle_outline_rounded,
+                icon: AppIcons.checkCircleOutlineRounded,
                 message: t('resent'),
               ),
               hSpace(12),

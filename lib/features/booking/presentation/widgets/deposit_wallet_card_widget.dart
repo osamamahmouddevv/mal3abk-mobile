@@ -2,11 +2,10 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
 import '../../../../core/widgets/custom_button.dart';
@@ -65,11 +64,7 @@ class DepositWalletCardWidget extends StatelessWidget {
                 borderRadius: 10,
                 backgroundColor: AppColors.white,
                 padding: EdgeInsets.symmetric(horizontal: 12.w),
-                icon: SvgPicture.asset(
-                  AppAssets.icCopy,
-                  width: 16.r,
-                  height: 16.r,
-                ),
+                icon: Icon(AppIcons.copyRounded, size: 16.r),
                 textStyle: AppTextStyles.font13SemiBold.copyWith(
                   color: AppColors.brandNavy,
                 ),

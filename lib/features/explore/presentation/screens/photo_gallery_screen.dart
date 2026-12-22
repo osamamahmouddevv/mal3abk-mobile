@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../core/styles/app_assets.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/theme/app_system_ui.dart';
@@ -68,7 +68,7 @@ class PhotoGalleryScreen extends HookWidget {
                   child: Row(
                     children: [
                       VenueHeroButtonWidget(
-                        iconAsset: AppAssets.icClose,
+                        iconData: AppIcons.close,
                         onTap: close,
                       ),
                       const Spacer(),

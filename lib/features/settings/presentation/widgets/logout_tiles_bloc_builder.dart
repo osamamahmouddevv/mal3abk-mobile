@@ -7,6 +7,7 @@ import '../../../../core/widgets/custom_dialog_widget.dart';
 import '../../../auth/presentation/cubit/logout_cubit.dart';
 import '../../../auth/presentation/cubit/logout_state.dart';
 import 'settings_action_tile_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class LogoutTilesBlocBuilder extends StatelessWidget {
   const LogoutTilesBlocBuilder({super.key});
@@ -19,14 +20,14 @@ class LogoutTilesBlocBuilder extends StatelessWidget {
         return Column(
           children: [
             SettingsActionTileWidget(
-              icon: Icons.logout_rounded,
+              icon: AppIcons.logoutRounded,
               title: 'auth.logout'.tr(context: context),
               isLoading: isLoading,
               onTap: () => context.read<LogoutCubit>().logout(),
             ),
             const Divider(height: 1, color: AppColors.border),
             SettingsActionTileWidget(
-              icon: Icons.devices_other_rounded,
+              icon: AppIcons.devicesOtherRounded,
               title: 'settings.logout_all'.tr(context: context),
               isDestructive: true,
               isLoading: isLoading,

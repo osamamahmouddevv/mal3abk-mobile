@@ -5,6 +5,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/custom_button.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class VenueQuickActionsWidget extends StatelessWidget {
   const VenueQuickActionsWidget({
@@ -26,7 +27,7 @@ class VenueQuickActionsWidget extends StatelessWidget {
             type: CustomButtonType.outline,
             height: 46.h,
             borderRadius: 12,
-            icon: Icon(Icons.block_rounded, size: 18.r),
+            icon: Icon(AppIcons.blockRounded, size: 18.r),
             onTap: onBlockSlot,
           ),
         ),
@@ -36,7 +37,7 @@ class VenueQuickActionsWidget extends StatelessWidget {
             text: 'venue.overview.manual_booking'.tr(context: context),
             height: 46.h,
             borderRadius: 12,
-            icon: Icon(Icons.add_rounded, size: 18.r, color: AppColors.white),
+            icon: Icon(AppIcons.addRounded, size: 18.r, color: AppColors.white),
             textStyle: AppTextStyles.font14Bold.copyWith(
               color: AppColors.white,
             ),

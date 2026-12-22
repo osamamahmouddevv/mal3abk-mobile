@@ -1,13 +1,13 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/location/location_service.dart';
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/app_top_snack_bar.dart';
@@ -18,10 +18,13 @@ import 'home_area_sheet_widget.dart';
 import 'home_location_label_bloc_builder.dart';
 import 'home_notifications_button_bloc_builder.dart';
 import 'home_chat_unread_button_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// The area the feed is for (tap to change it) and the notifications bell.
 class HomeLocationHeaderWidget extends StatelessWidget {
-  const HomeLocationHeaderWidget({super.key});
+  const HomeLocationHeaderWidget({this.overlapsContent = false, super.key});
+
+  final bool overlapsContent;
 
   @override
   Widget build(BuildContext context) {
@@ -55,8 +58,20 @@ class HomeLocationHeaderWidget extends StatelessWidget {
       }
     }
 
-    return Container(
-      decoration: const BoxDecoration(color: AppColors.brandNavy),
+    final content = Container(
+      decoration: BoxDecoration(
+        color: overlapsContent
+            ? AppColors.brandNavy.withValues(alpha: 0.9)
+            : AppColors.brandNavy,
+        border: overlapsContent
+            ? Border(
+                bottom: BorderSide(
+                  color: AppColors.white.withValues(alpha: 0.12),
+                  width: 0.5,
+                ),
+              )
+            : null,
+      ),
       padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
       child: Row(
         children: [
@@ -79,7 +94,11 @@ class HomeLocationHeaderWidget extends StatelessWidget {
                           shape: BoxShape.circle,
                         ),
                         padding: EdgeInsets.all(10.r),
-                        child: SvgPicture.asset(AppAssets.icPinSmall),
+                        child: Icon(
+                          AppIcons.mapPinSmall,
+                          size: 20.r,
+                          color: AppColors.brandRed,
+                        ),
                       ),
                       vSpace(10),
                       Flexible(
@@ -100,7 +119,7 @@ class HomeLocationHeaderWidget extends StatelessWidget {
                                 ),
                                 vSpace(2),
                                 Icon(
-                                  Icons.keyboard_arrow_down_rounded,
+                                  AppIcons.keyboardArrowDownRounded,
                                   size: 20.r,
                                   color: AppColors.white,
                                 ),
@@ -119,6 +138,13 @@ class HomeLocationHeaderWidget extends StatelessWidget {
           const HomeChatUnreadButtonWidget(),
           const HomeNotificationsButtonBlocBuilder(),
         ],
+      ),
+    );
+    if (!overlapsContent) return content;
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: content,
       ),
     );
   }

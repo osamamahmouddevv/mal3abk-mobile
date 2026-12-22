@@ -6,6 +6,7 @@ import '../../../../core/routes/routes.dart';
 import '../cubit/profile_cubit.dart';
 import '../cubit/profile_state.dart';
 import 'profile_nav_tile_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ProfileTeamsTileBlocBuilder extends StatelessWidget {
   const ProfileTeamsTileBlocBuilder({super.key});
@@ -14,7 +15,7 @@ class ProfileTeamsTileBlocBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ProfileCubit, ProfileState>(
       builder: (context, state) => ProfileNavTileWidget(
-        icon: Icons.groups_outlined,
+        icon: AppIcons.groupsOutlined,
         title: 'profile.my_teams'.tr(context: context),
         trailing: state is ProfileSuccess && state.overview.teamNames.isNotEmpty
             ? state.overview.teamNames.take(2).join(' · ')

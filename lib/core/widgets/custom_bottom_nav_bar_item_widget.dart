@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../animations/app_animations.dart';
 import '../app/app_spaces.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_text_styles.dart';
 import 'custom_bottom_nav_bar_widget.dart';
+import '../styles/app_icons.dart';
 
 /// One nav bar tab. The selected pill behind it is drawn once by the bar and
 /// glides between tabs; this widget animates its own icon and label.
@@ -27,6 +27,46 @@ class CustomBottomNavBarItemWidget extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(20.r);
+    if (item.isAction) {
+      return Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: SizedBox(
+            height: 52.h,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 32.r,
+                  height: 28.h,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.brandRed,
+                    borderRadius: BorderRadius.circular(11.r),
+                  ),
+                  child: Icon(
+                    item.selectedIcon ?? item.icon,
+                    size: 18.r,
+                    color: AppColors.white,
+                  ),
+                ),
+                hSpace(2),
+                Text(
+                  item.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.font10Bold.copyWith(
+                    color: AppColors.brandRed,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     final color = isSelected ? AppColors.white : AppColors.textSecondary;
     final duration = AppAnimations.duration(context, AppAnimations.base);
     // A short hop of the icon each time this tab becomes the selected one.
@@ -93,14 +133,12 @@ class CustomBottomNavBarItemWidget extends HookWidget {
                         TweenAnimationBuilder<Color?>(
                           tween: ColorTween(end: color),
                           duration: duration,
-                          builder: (_, value, _) => SvgPicture.asset(
-                            item.iconAsset,
-                            width: 22.r,
-                            height: 22.r,
-                            colorFilter: ColorFilter.mode(
-                              value ?? color,
-                              BlendMode.srcIn,
-                            ),
+                          builder: (_, value, _) => Icon(
+                            isSelected
+                                ? item.selectedIcon ?? item.icon
+                                : item.icon,
+                            size: 22.r,
+                            color: value ?? color,
                           ),
                         ),
                         if (item.attention)
@@ -120,7 +158,7 @@ class CustomBottomNavBarItemWidget extends HookWidget {
                                 ),
                               ),
                               child: Icon(
-                                Icons.notifications_active_rounded,
+                                AppIcons.notificationsActiveRounded,
                                 color: AppColors.goldDark,
                                 size: 10.r,
                               ),

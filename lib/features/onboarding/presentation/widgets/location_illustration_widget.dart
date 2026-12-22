@@ -1,10 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 import 'location_distance_badge_widget.dart';
 
 class LocationIllustrationWidget extends StatelessWidget {
@@ -38,10 +37,10 @@ class LocationIllustrationWidget extends StatelessWidget {
               color: AppColors.brandNavy,
               shape: BoxShape.circle,
             ),
-            child: SvgPicture.asset(
-              AppAssets.icLocationPin,
-              width: 30.r,
-              height: 30.r,
+            child: Icon(
+              AppIcons.locationOnRounded,
+              size: 30.r,
+              color: AppColors.white,
             ),
           ),
           Positioned(

@@ -16,6 +16,7 @@ import '../../data/models/venue_setup_form.dart';
 import '../cubit/venue_setup_cubit.dart';
 import '../cubit/venue_setup_state.dart';
 import 'venue_photo_grid_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Step 2: the venue's pitches, each with its surface, size and photos.
 class VenueSetupPitchesStepWidget extends HookWidget {
@@ -67,7 +68,7 @@ class VenueSetupPitchesStepWidget extends HookWidget {
                       ? null
                       : () => cubit.deletePitch(p.id),
                   icon: const Icon(
-                    Icons.delete_outline_rounded,
+                    AppIcons.deleteOutlineRounded,
                     color: AppColors.brandRed,
                   ),
                 ),
@@ -164,7 +165,7 @@ class VenueSetupPitchesStepWidget extends HookWidget {
                     enabled: name.text.trim().isNotEmpty && !state.uploading,
                     isLoading: state.saving,
                     icon: Icon(
-                      Icons.add_rounded,
+                      AppIcons.addRounded,
                       size: 18.r,
                       color: AppColors.white,
                     ),

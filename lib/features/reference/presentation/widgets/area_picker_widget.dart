@@ -8,6 +8,7 @@ import '../../../../core/widgets/custom_text_form_field.dart';
 import '../../../../core/widgets/picker_field_widget.dart';
 import '../../../../core/widgets/searchable_picker_sheet_widget.dart';
 import '../../data/models/localized_item_model.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// A governorate's area picked from a searchable list, plus "another area"
 /// for a district the list doesn't have: picking it opens a field to type the
@@ -50,7 +51,7 @@ class AreaPickerWidget extends HookWidget {
       children: [
         PickerFieldWidget(
           hint: 'reference.area_pick_hint'.tr(context: context),
-          icon: Icons.place_outlined,
+          icon: AppIcons.placeOutlined,
           value: typing.value
               ? 'reference.other_area'.tr(context: context)
               : listedIndex >= 0

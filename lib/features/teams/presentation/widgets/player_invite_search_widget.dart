@@ -16,6 +16,7 @@ import '../../../profile/data/models/player_search_result_model.dart';
 import '../../../profile/domain/repos/profile_repo.dart';
 import '../../domain/repos/teams_repo.dart';
 import 'player_invite_row_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class PlayerInviteSearchWidget extends StatefulWidget {
   const PlayerInviteSearchWidget({
@@ -119,7 +120,7 @@ class _PlayerInviteSearchWidgetState extends State<PlayerInviteSearchWidget> {
           decoration: InputDecoration(
             hintText: 'teams.invite.search_hint'.tr(context: context),
             prefixIcon: Icon(
-              Icons.search_rounded,
+              AppIcons.searchRounded,
               color: AppColors.textSecondary,
               size: 22.r,
             ),
@@ -130,7 +131,7 @@ class _PlayerInviteSearchWidgetState extends State<PlayerInviteSearchWidget> {
                       _controller.clear();
                       _search('');
                     },
-                    icon: const Icon(Icons.close_rounded),
+                    icon: const Icon(AppIcons.closeRounded),
                   ),
             isDense: true,
             contentPadding: EdgeInsets.symmetric(

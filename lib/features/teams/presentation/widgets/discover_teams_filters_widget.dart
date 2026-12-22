@@ -12,6 +12,7 @@ import '../../../reference/data/models/governorate_model.dart';
 import '../../../reference/presentation/cubit/governorates_cubit.dart';
 import '../../../reference/presentation/widgets/governorate_area_picker_bloc_builder.dart';
 import '../../data/models/team_discovery_filters.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class DiscoverTeamsFiltersWidget extends StatelessWidget {
   const DiscoverTeamsFiltersWidget({
@@ -28,7 +29,7 @@ class DiscoverTeamsFiltersWidget extends StatelessWidget {
     final tooltip = 'teams.list.filters'.tr(context: context);
     return IconButton(
       tooltip: tooltip,
-      icon: const Icon(Icons.tune_rounded),
+      icon: const Icon(AppIcons.tuneRounded),
       style: IconButton.styleFrom(
         minimumSize: Size(48.w, 44.h),
         padding: EdgeInsets.zero,
@@ -184,7 +185,7 @@ class DiscoverTeamsFilterSheetState extends State<DiscoverTeamsFilterSheet> {
               hSpace(12),
               PickerFieldWidget(
                 hint: 'teams.list.age_filter'.tr(context: context),
-                icon: Icons.groups_2_outlined,
+                icon: AppIcons.groups2Outlined,
                 value: minAge == null || maxAge == null
                     ? null
                     : '$minAge - $maxAge',
@@ -193,7 +194,7 @@ class DiscoverTeamsFilterSheetState extends State<DiscoverTeamsFilterSheet> {
               hSpace(10),
               PickerFieldWidget(
                 hint: 'teams.list.rating_filter'.tr(context: context),
-                icon: Icons.star_border_rounded,
+                icon: AppIcons.starBorderRounded,
                 value: minRating?.round().toString(),
                 onTap: pickRating,
               ),

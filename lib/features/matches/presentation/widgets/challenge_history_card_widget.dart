@@ -10,6 +10,7 @@ import '../../../../core/utils/cairo_time.dart';
 import '../../../../core/widgets/custom_card_widget.dart';
 import '../../data/models/challenge_event_model.dart';
 import '../cubit/challenge_history_cubit.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ChallengeHistoryCardWidget extends StatelessWidget {
   const ChallengeHistoryCardWidget({required this.challengeId, super.key});
@@ -24,7 +25,7 @@ class ChallengeHistoryCardWidget extends StatelessWidget {
         ChallengeHistoryError() => CustomCardWidget(
           child: Row(
             children: [
-              const Icon(Icons.history_rounded, color: AppColors.textMuted),
+              const Icon(AppIcons.historyRounded, color: AppColors.textMuted),
               vSpace(8),
               Expanded(
                 child: Text(

@@ -11,6 +11,7 @@ import '../../../../core/widgets/custom_button.dart';
 import '../../../reference/data/models/governorate_model.dart';
 import '../../../reference/presentation/cubit/governorates_cubit.dart';
 import '../../../reference/presentation/widgets/governorate_area_picker_bloc_builder.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// The place the player picked: a governorate code and, optionally, an area.
 /// A null city means all of Egypt, unless [nearMe] asks for the player's own
@@ -95,7 +96,7 @@ class HomeAreaSheetWidget extends HookWidget {
                 onPressed: () => Navigator.of(
                   context,
                 ).pop((city: null, area: null, nearMe: true)),
-                icon: const Icon(Icons.my_location),
+                icon: const Icon(AppIcons.myLocation),
                 label: Text('home.use_my_location'.tr(context: context)),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.brandNavy,

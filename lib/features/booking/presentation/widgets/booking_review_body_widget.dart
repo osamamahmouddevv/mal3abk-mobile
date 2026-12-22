@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../../core/app/app_spaces.dart';
-import '../../../../core/styles/app_assets.dart';
+import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/widgets/fade_slide_in_widget.dart';
 import '../../../../core/widgets/icon_note_widget.dart';
 import '../../../explore/presentation/cubit/pitch_booking_state.dart';
@@ -63,7 +64,8 @@ class BookingReviewBodyWidget extends StatelessWidget {
         ),
         hSpace(14),
         IconNoteWidget(
-          iconAsset: AppAssets.icClockGold,
+          icon: AppIcons.clock,
+          iconColor: AppColors.goldDark,
           text: 'booking.hold_notice'.tr(context: context),
         ),
         hSpace(14),

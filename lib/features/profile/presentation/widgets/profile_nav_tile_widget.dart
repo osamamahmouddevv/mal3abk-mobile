@@ -4,6 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ProfileNavTileWidget extends StatelessWidget {
   const ProfileNavTileWidget({
@@ -33,8 +34,8 @@ class ProfileNavTileWidget extends StatelessWidget {
           ],
           Icon(
             Directionality.of(context) == TextDirection.rtl
-                ? Icons.arrow_back_ios_new_rounded
-                : Icons.arrow_forward_ios_rounded,
+                ? AppIcons.arrowBackIosNewRounded
+                : AppIcons.arrowForwardIosRounded,
             size: 14.sp,
             color: AppColors.textSecondary,
           ),

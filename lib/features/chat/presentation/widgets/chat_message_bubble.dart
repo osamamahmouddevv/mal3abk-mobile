@@ -9,6 +9,7 @@ import '../../data/models/chat_message_model.dart';
 import 'chat_message_actions_sheet.dart';
 import 'chat_reaction_picker_widget.dart';
 import 'chat_reply_preview_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class ChatMessageBubble extends StatelessWidget {
   const ChatMessageBubble({
@@ -136,7 +137,7 @@ class ChatMessageBubble extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  Icons.done_all_rounded,
+                                  AppIcons.doneAllRounded,
                                   size: 14.r,
                                   color: message.seenCount > 0
                                       ? const Color(0xFF38BDF8)

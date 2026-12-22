@@ -8,6 +8,7 @@ import '../../../../core/styles/app_text_styles.dart';
 import '../../../venue_shell/presentation/venue_format.dart';
 import '../cubit/venue_setup_cubit.dart';
 import '../cubit/venue_setup_state.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class VenueSetupStepsHeaderWidget extends StatelessWidget {
   const VenueSetupStepsHeaderWidget({required this.state, super.key});
@@ -42,7 +43,7 @@ class VenueSetupStepsHeaderWidget extends StatelessWidget {
                             : AppColors.lightSurfaceDeep,
                         child: n < state.step
                             ? Icon(
-                                Icons.check_rounded,
+                                AppIcons.checkRounded,
                                 size: 16.r,
                                 color: AppColors.white,
                               )

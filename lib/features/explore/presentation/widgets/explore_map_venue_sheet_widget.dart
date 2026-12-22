@@ -12,6 +12,7 @@ import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/venue_thumbnail_widget.dart';
 import '../../data/models/map_venue_pin_model.dart';
 import '../screens/pitch_and_time_screen.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// The tapped venue: price, next free slot, and ways into it.
 class ExploreMapVenueSheetWidget extends StatelessWidget {
@@ -89,7 +90,7 @@ class ExploreMapVenueSheetWidget extends StatelessWidget {
               ),
               IconButton(
                 onPressed: onClose,
-                icon: const Icon(Icons.close_rounded),
+                icon: const Icon(AppIcons.closeRounded),
                 visualDensity: VisualDensity.compact,
               ),
             ],

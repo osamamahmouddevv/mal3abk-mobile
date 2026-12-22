@@ -5,6 +5,7 @@ import '../../../../core/app/app_spaces.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import 'booking_type_choice_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 class BookingTypeSelectorWidget extends StatelessWidget {
   const BookingTypeSelectorWidget({
@@ -34,7 +35,7 @@ class BookingTypeSelectorWidget extends StatelessWidget {
               child: BookingTypeChoiceWidget(
                 label: 'booking.individual_booking'.tr(context: context),
                 selected: !bookingForTeam,
-                icon: Icons.person_outline_rounded,
+                icon: AppIcons.personOutlineRounded,
                 onTap: () => onChanged(false),
               ),
             ),
@@ -44,7 +45,7 @@ class BookingTypeSelectorWidget extends StatelessWidget {
                 label: 'booking.team_booking'.tr(context: context),
                 selected: bookingForTeam,
                 enabled: teamBookingEnabled,
-                icon: Icons.groups_2_outlined,
+                icon: AppIcons.groups2Outlined,
                 onTap: () => onChanged(true),
               ),
             ),

@@ -17,6 +17,7 @@ import '../../../venue_shell/presentation/widgets/venue_section_card_widget.dart
 import '../../data/models/venue_schedule_models.dart';
 import '../cubit/venue_schedule_cubit.dart';
 import '../screens/venue_schedule_screen.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// Upcoming closed days and special hours, public holidays, and adding one.
 class ScheduleClosuresTabWidget extends HookWidget {
@@ -62,7 +63,7 @@ class ScheduleClosuresTabWidget extends HookWidget {
                 children: [
                   if (state.special.exceptions.isEmpty)
                     VenueEmptyLineWidget(
-                      icon: Icons.event_busy_outlined,
+                      icon: AppIcons.eventBusyOutlined,
                       text: t('none'),
                     ),
                   for (final x in state.special.exceptions)
@@ -108,7 +109,7 @@ class ScheduleClosuresTabWidget extends HookWidget {
                                 );
                               },
                         icon: const Icon(
-                          Icons.close_rounded,
+                          AppIcons.closeRounded,
                           color: AppColors.brandRed,
                         ),
                       ),
@@ -139,7 +140,7 @@ class ScheduleClosuresTabWidget extends HookWidget {
                               retry: () => run(true),
                             );
                           },
-                    icon: const Icon(Icons.celebration_outlined),
+                    icon: const Icon(AppIcons.celebrationOutlined),
                     label: Text(
                       'venue.schedule.closures.holidays'.tr(
                         context: context,

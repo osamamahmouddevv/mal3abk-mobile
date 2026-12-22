@@ -360,7 +360,15 @@
     "location_unavailable": "تعذر تحديد موقعك الحالي. يمكنك تفعيل الموقع من الإعدادات.",
     "sponsored": "ملاعب مميزة",
     "sponsored_badge": "إعلان",
-    "sponsored_cta": "احجز دلوقتي"
+    "sponsored_cta": "احجز دلوقتي",
+    "quick_booking": {
+      "nav_action": "احجز",
+      "dismiss": "إغلاق الحجز السريع",
+      "title": "احجز ملعبك",
+      "subtitle": "اختار ملعب قريب أو ارجع لحجوزاتك",
+      "find_pitch": "دور على ملعب",
+      "my_bookings": "حجوزاتي"
+    }
   },
   "explore": {
     "list_title": "استكشف الملاعب",

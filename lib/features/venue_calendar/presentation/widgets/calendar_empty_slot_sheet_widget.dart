@@ -10,6 +10,7 @@ import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
 import '../../../../core/widgets/sheet_drag_handle_widget.dart';
 import '../../../venue_shell/presentation/venue_format.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// What to do with a free hour: book it manually or block it.
 class EmptySlotChoice {
@@ -129,7 +130,7 @@ class CalendarEmptySlotSheetWidget extends HookWidget {
                     ),
                     IconButton.outlined(
                       onPressed: hours.value > 1 ? () => hours.value-- : null,
-                      icon: const Icon(Icons.remove_rounded),
+                      icon: const Icon(AppIcons.removeRounded),
                     ),
                     SizedBox(
                       width: 44.w,
@@ -141,7 +142,7 @@ class CalendarEmptySlotSheetWidget extends HookWidget {
                     ),
                     IconButton.outlined(
                       onPressed: hours.value < 24 ? () => hours.value++ : null,
-                      icon: const Icon(Icons.add_rounded),
+                      icon: const Icon(AppIcons.addRounded),
                     ),
                   ],
                 ),

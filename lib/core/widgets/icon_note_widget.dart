@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../app/app_spaces.dart';
 import '../styles/app_colors.dart';
@@ -9,13 +8,15 @@ import '../styles/app_text_styles.dart';
 /// Light gray note box with a leading 18px icon.
 class IconNoteWidget extends StatelessWidget {
   const IconNoteWidget({
-    required this.iconAsset,
+    required this.icon,
     required this.text,
     super.key,
+    this.iconColor = AppColors.brandNavy,
   });
 
-  final String iconAsset;
+  final IconData icon;
   final String text;
+  final Color iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +31,7 @@ class IconNoteWidget extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsets.only(top: 1.h),
-            child: SvgPicture.asset(iconAsset, width: 18.r, height: 18.r),
+            child: Icon(icon, size: 18.r, color: iconColor),
           ),
           vSpace(9),
           Expanded(

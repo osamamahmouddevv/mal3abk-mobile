@@ -1,12 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/app/app_spaces.dart';
 import '../../../../core/routes/routes.dart';
-import '../../../../core/styles/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
+import '../../../../core/styles/app_icons.dart';
 import '../../../../core/styles/app_shadows.dart';
 import '../../../../core/styles/app_text_styles.dart';
 import '../../../../core/widgets/bottom_action_bar_widget.dart';
@@ -66,10 +65,10 @@ class DepositInstructionsBottomBarWidget extends StatelessWidget {
                   height: 50.h,
                   borderRadius: 14,
                   boxShadow: AppShadows.redGlow,
-                  icon: SvgPicture.asset(
-                    AppAssets.icUploadWhite,
-                    width: 18.r,
-                    height: 18.r,
+                  icon: Icon(
+                    AppIcons.upload,
+                    size: 18.r,
+                    color: AppColors.white,
                   ),
                   textStyle: AppTextStyles.font15Bold.copyWith(
                     color: AppColors.white,

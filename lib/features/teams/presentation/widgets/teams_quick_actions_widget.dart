@@ -9,6 +9,7 @@ import '../../../../core/widgets/fade_slide_in_widget.dart';
 import '../cubit/my_teams_cubit.dart';
 import '../cubit/my_teams_state.dart';
 import 'teams_action_card_widget.dart';
+import '../../../../core/styles/app_icons.dart';
 
 /// "New team" and "join by code" as two cards under the teams title.
 class TeamsQuickActionsWidget extends StatelessWidget {
@@ -28,7 +29,7 @@ class TeamsQuickActionsWidget extends StatelessWidget {
                   child: FadeSlideInWidget(
                     child: TeamsActionCardWidget(
                       filled: true,
-                      icon: Icons.add_rounded,
+                      icon: AppIcons.addRounded,
                       title: 'teams.list.new_team'.tr(context: context),
                       hint: 'teams.list.new_team_hint'.tr(context: context),
                       onTap: () =>
@@ -41,7 +42,7 @@ class TeamsQuickActionsWidget extends StatelessWidget {
                   child: FadeSlideInWidget(
                     index: 1,
                     child: TeamsActionCardWidget(
-                      icon: Icons.vpn_key_outlined,
+                      icon: AppIcons.vpnKeyOutlined,
                       title: 'teams.list.join_code'.tr(context: context),
                       hint: 'teams.list.join_code_hint'.tr(context: context),
                       onTap: () => Navigator.of(
@@ -57,7 +58,7 @@ class TeamsQuickActionsWidget extends StatelessWidget {
           FadeSlideInWidget(
             index: 2,
             child: TeamsActionCardWidget(
-              icon: Icons.forum_outlined,
+              icon: AppIcons.forumOutlined,
               title: 'teams.list.global_chat'.tr(context: context),
               hint: 'teams.list.global_chat_hint'.tr(context: context),
               onTap: () {
