@@ -121,23 +121,23 @@ class DiscoverTeamCardWidget extends StatelessWidget {
                       ],
                     ),
                     hSpace(6),
-                    Row(
-                      children: [
-                        Text(
-                          'teams.list.last_five'.tr(context: context),
-                          style: AppTextStyles.font10Regular.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
+                    if (team.lastFiveResults.isEmpty)
+                      Text(
+                        'teams.list.not_played_yet'.tr(context: context),
+                        style: AppTextStyles.font10Regular.copyWith(
+                          color: AppColors.textMuted,
                         ),
-                        vSpace(5),
-                        if (team.lastFiveResults.isEmpty)
+                      )
+                    else
+                      Row(
+                        children: [
                           Text(
-                            '—',
+                            'teams.list.last_five'.tr(context: context),
                             style: AppTextStyles.font10Regular.copyWith(
-                              color: AppColors.textMuted,
+                              color: AppColors.textSecondary,
                             ),
-                          )
-                        else
+                          ),
+                          vSpace(5),
                           ...team.lastFiveResults.take(5).map((result) {
                             final normalizedResult = result.toLowerCase();
                             final (
@@ -193,8 +193,8 @@ class DiscoverTeamCardWidget extends StatelessWidget {
                               ),
                             );
                           }),
-                      ],
-                    ),
+                        ],
+                      ),
                   ],
                 ),
               ),

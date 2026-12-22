@@ -23,24 +23,27 @@ class MyTeamsHeaderActionsWidget extends StatelessWidget {
           tween: Tween<double>(begin: 0.88, end: 1),
           duration: AppAnimations.duration(context, AppAnimations.slow),
           curve: AppAnimations.spring,
-          builder: (context, focusProgress, child) => Transform.scale(
-            scale: focusProgress,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.goldDark.withValues(
-                      alpha: 0.2 * (1 - focusProgress),
+          builder: (context, focusProgress, child) {
+            final glowProgress = (1 - focusProgress).clamp(0.0, 1.0);
+            return Transform.scale(
+              scale: focusProgress,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20.r),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.goldDark.withValues(
+                        alpha: 0.2 * glowProgress,
+                      ),
+                      blurRadius: 14 * glowProgress,
+                      spreadRadius: 2 * glowProgress,
                     ),
-                    blurRadius: 14 * (1 - focusProgress),
-                    spreadRadius: 2 * (1 - focusProgress),
-                  ),
-                ],
+                  ],
+                ),
+                child: child,
               ),
-              child: child,
-            ),
-          ),
+            );
+          },
           child: PressScaleWidget(
             child: Material(
               color: AppColors.brandNavy,
